@@ -89,8 +89,9 @@
 
     "about.title": "Nysgerrig og praktisk.",
     "about.p1":
-      "Jeg har altid villet vide, <em>hvorfor</em> ting virker, og bagefter, om de kunne virke bedre. " +
-      "Software er stedet, hvor den nysgerrighed får lov at bygge noget.",
+      "Jeg kan lide at forstå, hvorfor og hvordan ting virker, og bagefter finde ud af, om de kan gøres " +
+      "<em>smartere</em> for dem, der bruger dem. Softwareudvikling lader mig gøre begge dele: " +
+      "være nysgerrig og samtidig bruge min kreativitet.",
     "about.semester":
       'Jeg er på mit <span data-semester="ordinal">3.</span> semester nu og ' +
       '<span data-studying="long">lærer C# og .NET, bygger en CPU af logiske gates i DigiSim og dykker ned i ' +
