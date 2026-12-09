@@ -1,14 +1,14 @@
 // Front-page scenery. The landscape stays pinned behind the whole page and changes as you scroll:
-// each [data-scene] marker hands over to the next scene, which wipes in over the previous one.
-// Within a scene, scrolling flies the camera slowly forward (near layers grow more than far ones).
+// each [data-scene] marker hands over to the next scene, which fades in over the previous one.
+// Each scene is one flat picture per theme (tools/flatten-scene.mjs): no layers, no camera moves,
+// so it looks the same on every screen and graphics card.
 // A veil in the page colour keeps text readable: it follows how much of the screen is taken up by
 // content, so text always sits on a calm background, while the hero and each .scene-break
 // (where there is no text) show the landscape in full.
 // The canvas adds the "air" for each scene: drifting petals or violet fireflies at night; by day,
 // sunlit motes, plus gulls over the terrace.
-// Only the theme you are looking at is fetched, scene by scene as you near it. Phones skip the
-// animated overlays, the camera flight and the air (they keep the wipes between scenes), and narrow screens aim their slice of each 16:9 scene at its data-focus point
-// instead of at the calm middle.
+// Only the theme you are looking at is fetched, scene by scene as you near it. Phones skip the air,
+// and narrow screens aim their slice of each 16:9 scene at its data-focus point instead of the middle.
 (function () {
   "use strict";
 
@@ -19,15 +19,9 @@
   var skipMotion = reduceMotion || window.matchMedia("(max-width: 760px)").matches;
 
   var chapters = Array.prototype.map.call(scene.querySelectorAll(".scene-chapter"), function (el) {
-    return {
-      el: el,
-      wanted: false,
-      loaded: {},
-      layers: Array.prototype.map.call(el.querySelectorAll(".scene-layer"), function (layer) {
-        return { el: layer, depth: 1 - (parseFloat(layer.dataset.speed) || 0) };
-      }),
-    };
+    return { el: el, wanted: false, loaded: {} };
   });
+  var sets = Array.prototype.slice.call(scene.querySelectorAll(".scene-set"));
   var markers = Array.prototype.slice.call(document.querySelectorAll("[data-scene]"));
   var content = Array.prototype.slice.call(document.querySelectorAll("main > section:not(.hero), .site-footer"));
   // The portfolio rises into the bottom of the hero stage; that overlap doesn't count as text on
@@ -37,7 +31,6 @@
   var ctx = canvas && canvas.getContext("2d");
 
   var active = 1;
-  var pointer = { x: 0, tx: 0 };
 
   function theme() {
     return root.dataset.theme === "light" ? "day" : "night";
@@ -49,40 +42,27 @@
     var set = theme();
     if (chapter.loaded[set]) return;
     chapter.loaded[set] = true;
-    chapter.el.querySelectorAll(".scene-" + set + " image[data-href]").forEach(function (img) {
-      if (skipMotion && img.hasAttribute("data-motion")) return;
-      img.setAttribute("href", img.getAttribute("data-href"));
-    });
+    var el = chapter.el.querySelector(".scene-" + set + "[data-src]");
+    if (el) el.style.backgroundImage = 'url("' + el.dataset.src + '")';
   }
 
   // Narrower than 16:9, the screen sees only a slice of each scene: centre it on the scene's focus.
   function aim() {
-    var view = Math.min(2560, (1440 * (scene.offsetWidth + 64)) / Math.max(1, scene.offsetHeight));
-    scene.querySelectorAll(".scene-set").forEach(function (set) {
-      var x = Math.max(0, Math.min(2560 - view, (parseFloat(set.dataset.focus) || 0.5) * 2560 - view / 2));
-      var box = view >= 2560 ? "0 0 2560 1440" : x.toFixed(0) + " 0 " + view.toFixed(0) + " 1440";
-      set.querySelectorAll("svg").forEach(function (svg) {
-        svg.setAttribute("viewBox", box);
-      });
+    var w = scene.offsetWidth, h = scene.offsetHeight;
+    var iw = 2560 * Math.max(w / 2560, h / 1440);
+    sets.forEach(function (set) {
+      var f = parseFloat(set.dataset.focus) || 0.5;
+      var p = iw - w < 1 ? 0.5 : Math.max(0, Math.min(1, (f * iw - w / 2) / (iw - w)));
+      set.style.setProperty("--scene-x", (p * 100).toFixed(1) + "%");
     });
   }
 
-  // Cross-fading the themes briefly doubles the landscape layers. Past the graphics memory limit the
-  // browser drops some for a frame (a blink), so only the current scene is kept during the fade.
-  var soloTimer = 0;
-  function solo() {
-    chapters.forEach(function (c, i) {
-      c.el.style.visibility = soloTimer && i !== active - 1 ? "hidden" : "";
-    });
-  }
-
-  // ---------- Scroll: which scene, how far into it, how much veil ----------
+  // ---------- Scroll: which scene and how much veil ----------
   // All positions are measured first and all styles written after, so the browser lays the page out
-  // once per frame instead of once per layer.
+  // once per frame.
   function place() {
     var vh = window.innerHeight;
     var y = window.scrollY;
-    var end = document.documentElement.scrollHeight - vh;
     var tops = markers.map(function (m) {
       return m.getBoundingClientRect().top;
     });
@@ -92,9 +72,6 @@
       var r = el.getBoundingClientRect();
       covered += Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, floor));
     });
-    var markerTop = function (i) {
-      return tops[i] + y;
-    };
 
     var next = 1;
     markers.forEach(function (m, i) {
@@ -106,24 +83,6 @@
       chapters.forEach(function (c, i) {
         c.el.classList.toggle("is-shown", i < active);
         c.el.classList.toggle("is-covered", i < active - 1);
-      });
-      if (soloTimer) solo();
-    }
-
-    if (!skipMotion) {
-      markers.forEach(function (m, i) {
-        var n = Number(m.dataset.scene), c = chapters[n - 1];
-        if (!c || Math.abs(n - active) > 1) return;
-        var start = i === 0 ? 0 : markerTop(i) - vh;
-        var stop = i + 1 < markers.length ? markerTop(i + 1) : end;
-        var p = Math.min(1, Math.max(0, (y - start) / Math.max(1, stop - start)));
-        for (var k = 0; k < c.layers.length; k++) {
-          var l = c.layers[k];
-          var scale = 1 + p * l.depth * 0.32;
-          var dy = (i === 0 ? -Math.min(1, y / vh) * l.depth * 36 : 0) + p * l.depth * 60;
-          var dx = -pointer.x * l.depth * 24;
-          l.el.style.transform = "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0) scale(" + scale.toFixed(4) + ")";
-        }
       });
     }
 
@@ -270,10 +229,6 @@
   function frame(t) {
     requestAnimationFrame(frame);
     if (document.hidden) return;
-    if (Math.abs(pointer.tx - pointer.x) > 0.001) {
-      pointer.x += (pointer.tx - pointer.x) * 0.06;
-      place();
-    }
     var m = mode();
     if (m !== lastMode) {
       lastMode = m;
@@ -308,16 +263,7 @@
     chapters.forEach(function (c) {
       if (c.wanted) load(c);
     });
-    clearTimeout(soloTimer);
-    soloTimer = setTimeout(function () {
-      soloTimer = 0;
-      solo();
-    }, 1000);
-    solo();
   }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-  window.addEventListener("pointermove", function (e) {
-    pointer.tx = (e.clientX / window.innerWidth) * 2 - 1;
-  }, { passive: true });
   // Fetch the later scenes once the page has settled, so they are ready before you reach them.
   window.addEventListener("load", function () {
     setTimeout(function () {

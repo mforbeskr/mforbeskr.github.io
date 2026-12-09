@@ -475,6 +475,12 @@ main {
   font-weight: 500;
   line-height: 1.4;
   transition: color 0.25s, border-color 0.25s, background-color 0.25s, box-shadow 0.25s, transform 0.25s var(--ease-out);
+  cursor: default;
+}
+
+/* Inside a linked card the tag opens the link too, so it keeps the hand */
+a .chip {
+  cursor: pointer;
 }
 
 .chip:hover {
@@ -806,13 +812,14 @@ main {
   height: 100%;
 }
 
-/* Three scenes are stacked; a later one fades in over the previous as its part of the page arrives,
-   settling from a slight zoom so the handover feels like a slow camera move rather than a cut. */
+/* Three scenes are stacked, each one flat picture per theme; a later scene fades in over the
+   previous as its part of the page arrives. Nothing moves or scales: a plain cross-fade between still
+   pictures looks the same on every screen and graphics card. */
 .scene-chapter {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 1.6s ease, visibility 0s;
+  transition: opacity 1.2s ease, visibility 0s;
 }
 
 .scene-chapter.is-shown {
@@ -822,45 +829,21 @@ main {
 /* Once fully covered, a scene stops being painted */
 .scene-chapter.is-covered {
   visibility: hidden;
-  transition: opacity 1.6s ease, visibility 0s 1.6s;
+  transition: opacity 1.2s ease, visibility 0s 1.2s;
 }
 
+/* scene.js sets the picture (data-src) and, on screens narrower than 16:9, aims it at its focus */
 .scene-set {
   position: absolute;
   inset: 0;
-  transform: scale(1.05);
-  transition: opacity 0.9s ease, visibility 0.9s, transform 2.4s var(--ease-out);
-}
-
-.scene-chapter.is-shown > .scene-set {
-  transform: none;
+  background: var(--scene-x, 50%) 100% / cover no-repeat;
+  transition: opacity 0.9s ease, visibility 0.9s;
 }
 
 :root[data-theme="light"] .scene-night,
 :root[data-theme="dark"] .scene-day {
   opacity: 0;
   visibility: hidden;
-}
-
-/* Layers are a little wider than the screen so the pointer drift never shows an edge */
-.scene-layer {
-  position: absolute;
-  inset: 0 -32px;
-  transform-origin: 50% 66%;
-  will-change: transform;
-}
-
-.scene-layer svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-/* Keeps the animated overlay on its own layer so the static landscape under it isn't repainted */
-.scene-motion {
-  will-change: transform;
 }
 
 /* Gaps between parts of the page where the new landscape has the screen to itself */
