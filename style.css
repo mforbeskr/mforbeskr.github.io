@@ -3173,10 +3173,13 @@ img.cloth-hidden {
     overflow: hidden;
   }
 
+  /* The row clips extra tags, so it gets room around the chips for the hover glow and lift */
   #work .project .chips {
     flex-wrap: nowrap;
     overflow: hidden;
     min-width: 0;
+    padding: 0.6rem 0 0.6rem 0.6rem;
+    margin: -0.6rem 0 -0.6rem -0.6rem;
   }
 
   /* Small cards show fewer tags so none gets cut off */
