@@ -842,6 +842,20 @@ a .chip {
   transition: opacity 0.9s ease, visibility 0.9s;
 }
 
+/* The scene's animated overlay (stars, falling water), lined up with the picture, and above it the
+   rest of the scene that stands in front of it (.scene-top: palms, trees). The overlay is its own
+   layer, so only it is redrawn as it animates, never the pictures around it. */
+.scene-motion,
+.scene-top {
+  position: absolute;
+  inset: 0;
+  background: var(--scene-x, 50%) 100% / cover no-repeat;
+}
+
+.scene-motion {
+  will-change: transform;
+}
+
 :root[data-theme="light"] .scene-night,
 :root[data-theme="dark"] .scene-day {
   opacity: 0;

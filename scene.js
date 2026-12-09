@@ -47,7 +47,14 @@
     if (chapter.loaded[set]) return;
     chapter.loaded[set] = true;
     var el = chapter.el.querySelector(".scene-" + set + "[data-src]");
-    if (el) el.style.backgroundImage = 'url("' + el.dataset.src + '")';
+    if (!el) return;
+    el.style.backgroundImage = 'url("' + el.dataset.src + '")';
+    // The animated overlay (stars, falling water) is desktop only, like the rest of the motion
+    var fx = el.querySelector(".scene-motion[data-src]");
+    if (fx && !skipMotion) fx.style.backgroundImage = 'url("' + fx.dataset.src + '")';
+    // What stands in front of the overlay (palms, trees), so the overlay stays behind them
+    var top = el.querySelector(".scene-top[data-src]");
+    if (top) top.style.backgroundImage = 'url("' + top.dataset.src + '")';
   }
 
   // Narrower than 16:9, the screen sees only a slice of each scene: centre it on the scene's focus.
