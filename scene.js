@@ -7,7 +7,9 @@
 // (where there is no text) show the landscape in full.
 // The canvas adds the "air" for each scene: drifting petals or violet fireflies at night; by day,
 // sunlit motes, plus gulls over the terrace.
-// Only the theme you are looking at is fetched, scene by scene as you near it. Phones skip the air,
+// On desktop the picture drifts a little with the cursor: one flat picture sliding sideways, never
+// tied to scrolling, so it stays smooth.
+// Only the theme you are looking at is fetched, scene by scene as you near it. Phones skip the air and drift,
 // and narrow screens aim their slice of each 16:9 scene at its data-focus point instead of the middle.
 (function () {
   "use strict";
@@ -31,6 +33,8 @@
   var ctx = canvas && canvas.getContext("2d");
 
   var active = 1;
+  // Pointer position, -1 (left edge) to 1 (right edge): target and eased value
+  var pan = { x: 0, tx: 0 };
 
   function theme() {
     return root.dataset.theme === "light" ? "day" : "night";
@@ -48,7 +52,8 @@
 
   // Narrower than 16:9, the screen sees only a slice of each scene: centre it on the scene's focus.
   function aim() {
-    var w = scene.offsetWidth, h = scene.offsetHeight;
+    if (!sets.length) return;
+    var w = sets[0].offsetWidth, h = sets[0].offsetHeight;
     var iw = 2560 * Math.max(w / 2560, h / 1440);
     sets.forEach(function (set) {
       var f = parseFloat(set.dataset.focus) || 0.5;
@@ -229,6 +234,10 @@
   function frame(t) {
     requestAnimationFrame(frame);
     if (document.hidden) return;
+    if (Math.abs(pan.tx - pan.x) > 0.001) {
+      pan.x += (pan.tx - pan.x) * 0.06;
+      scene.style.setProperty("--pan", (-pan.x * 22).toFixed(1) + "px");
+    }
     var m = mode();
     if (m !== lastMode) {
       lastMode = m;
@@ -282,6 +291,9 @@
   (window.whenSettled || function (fn) { fn(); })(function () {
     resize();
     new ResizeObserver(resize).observe(scene);
+    window.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "mouse") pan.tx = (e.clientX / window.innerWidth) * 2 - 1;
+    }, { passive: true });
     requestAnimationFrame(frame);
   });
 })();

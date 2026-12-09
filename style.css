@@ -813,8 +813,8 @@ a .chip {
 }
 
 /* Three scenes are stacked, each one flat picture per theme; a later scene fades in over the
-   previous as its part of the page arrives. Nothing moves or scales: a plain cross-fade between still
-   pictures looks the same on every screen and graphics card. */
+   previous as its part of the page arrives. Nothing scales or moves with the scroll (only a small
+   sideways cursor drift): a plain cross-fade between flat pictures looks the same on every screen. */
 .scene-chapter {
   position: absolute;
   inset: 0;
@@ -833,10 +833,12 @@ a .chip {
 }
 
 /* scene.js sets the picture (data-src) and, on screens narrower than 16:9, aims it at its focus */
+/* A little wider than the screen, so the cursor drift (--pan, desktop only) never shows an edge */
 .scene-set {
   position: absolute;
-  inset: 0;
+  inset: 0 -24px;
   background: var(--scene-x, 50%) 100% / cover no-repeat;
+  transform: translate3d(var(--pan, 0px), 0, 0);
   transition: opacity 0.9s ease, visibility 0.9s;
 }
 
