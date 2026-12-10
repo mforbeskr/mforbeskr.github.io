@@ -31,7 +31,7 @@
   var quoteWords = quote ? splitWords(quote, "qw") : [];
 
   // Give list items their place in line so CSS can stagger them.
-  document.querySelectorAll(".skill-words, .check-list, .dots").forEach(function (list) {
+  document.querySelectorAll(".skill-words, .check-list").forEach(function (list) {
     Array.prototype.forEach.call(list.children, function (item, i) {
       item.style.setProperty("--i", i);
     });

@@ -141,11 +141,11 @@
 
                         <h3 data-i18n="cv.languages">Languages</h3>
                         <ul class="lang-list">
-                            <li><span data-i18n="cv.danish">Danish</span> <span class="dots" role="img" aria-label="Native" data-i18n-attr="aria-label:cv.native"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></li>
-                            <li><span data-i18n="cv.english">English</span> <span class="dots" role="img" aria-label="Fluent, written and spoken" data-i18n-attr="aria-label:cv.fluent"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></li>
-                            <li><span data-i18n="cv.spanish">Spanish</span> <span class="dots" role="img" aria-label="Good" data-i18n-attr="aria-label:cv.good"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li>
-                            <li><span data-i18n="cv.norwegian">Norwegian</span> <span class="dots" role="img" aria-label="Good" data-i18n-attr="aria-label:cv.good"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li>
-                            <li><span data-i18n="cv.german">German</span> <span class="dots" role="img" aria-label="Basic understanding" data-i18n-attr="aria-label:cv.basic"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></li>
+                            <li><span data-i18n="cv.danish">Danish</span> <span class="lang-level" data-i18n="cv.native">Native</span></li>
+                            <li><span data-i18n="cv.english">English</span> <span class="lang-level" data-i18n="cv.fluent">Fluent</span></li>
+                            <li><span data-i18n="cv.spanish">Spanish</span> <span class="lang-level" data-i18n="cv.good">Good</span></li>
+                            <li><span data-i18n="cv.norwegian">Norwegian</span> <span class="lang-level" data-i18n="cv.good">Good</span></li>
+                            <li><span data-i18n="cv.german">German</span> <span class="lang-level" data-i18n="cv.basic">Basic</span></li>
                         </ul>
                     </div>
                 </aside>
@@ -177,6 +177,7 @@
 
                         <section class="reveal" id="skills" data-rail="Skills" data-i18n-attr="data-rail:rail.skills" aria-labelledby="skills-heading">
                             <h2 id="skills-heading" data-i18n="cv.skills">Technical skills</h2>
+                            <p class="skill-core"><span data-i18n="cv.core">Core stack</span> Java, C#, TypeScript, React, Spring Boot, .NET, PostgreSQL</p>
                             <div class="skill-groups">
                                 <div class="skill-group">
                                     <h3 data-i18n="cv.skillLangs">Programming Languages</h3>
@@ -187,6 +188,8 @@
                                         <li>JavaScript</li>
                                         <li>TypeScript</li>
                                         <li>PowerShell</li>
+                                        <li>HTML5</li>
+                                        <li>CSS3</li>
                                     </ul>
                                 </div>
                                 <div class="skill-group">
@@ -203,9 +206,6 @@
                                         <li>Unity</li>
                                         <li>JavaFX</li>
                                         <li>Node.js</li>
-                                        <li>Vite</li>
-                                        <li>HTML5</li>
-                                        <li>CSS3</li>
                                     </ul>
                                 </div>
                                 <div class="skill-group">
@@ -218,7 +218,9 @@
                                         <li>gRPC</li>
                                         <li>Git</li>
                                         <li>Figma</li>
+                                        <li>Blender</li>
                                         <li>Microsoft Office</li>
+                                        <li>Vite</li>
                                     </ul>
                                 </div>
                                 <div class="skill-group">
@@ -246,7 +248,6 @@
                                         <li>Rider</li>
                                         <li>VS Code</li>
                                         <li>DataGrip</li>
-                                        <li>Blender</li>
                                     </ul>
                                 </div>
                             </div>
@@ -257,28 +258,25 @@
                             <div class="strengths">
                                 <div class="strength">
                                     <h3 data-i18n="cv.s1Title">Fast learner</h3>
-                                    <p data-i18n="cv.s1">I went from HTML one-pagers to a full-stack mobile app, picking up React Native and
-                                        Supabase along the way. "Learning by doing" is the true philosophy.</p>
+                                    <p data-i18n="cv.s1">Alongside my studies I taught myself React Native and Supabase well enough to ship Tackly to
+                                        both app stores, and this semester I picked up C# and Blazor fast enough to build much of KIN's frontend.</p>
                                 </div>
                                 <div class="strength">
                                     <h3 data-i18n="cv.s2Title">Organiser &amp; team player</h3>
-                                    <p data-i18n="cv.s2">I like helping a group work well together: A clear plan, clear roles and a good
-                                        atmosphere. I first practised that coordinating a team of 25 people in an online game, and it's
-                                        what made the Product Owner role feel natural to me.
-                                        I do not stop working on something with
-                                        my name-print on, before I'm satisfied, even if I'm the one who has to shoulder the
-                                        heavy burden. A perfectionist, some might say!</p>
+                                    <p data-i18n="cv.s2">I like giving a group a clear plan, clear roles and a good atmosphere, which I first practised
+                                        coordinating 25 people in an online game. It made the Product Owner role on LearnHub feel natural,
+                                        and I don't let go of my work until it's right.</p>
                                 </div>
                                 <div class="strength">
                                     <h3 data-i18n="cv.s3Title">Communicator</h3>
-                                    <p data-i18n="cv.s3">I can translate various technical problems into language every stakeholder
-                                        understands, a skill sharpened supporting PayPal's international customers and now on the
-                                        board of my homeowners' association, where I handle residents' inquiries and organise general meetings.</p>
+                                    <p data-i18n="cv.s3">I explain technical problems in words everyone understands. I practised it with PayPal's
+                                        international customers, and now on the board of my homeowners' association, where I handle
+                                        residents' inquiries and organise general meetings.</p>
                                 </div>
                                 <div class="strength">
                                     <h3 data-i18n="cv.s4Title">Calm under pressure</h3>
-                                    <p data-i18n="cv.s4">Trained rescue specialist and communications officer on call-outs, so a failing build or a tight deadline doesn't rattle
-                                        me. I take ownership and keep a cool head to make the best of a given situation.</p>
+                                    <p data-i18n="cv.s4">As a trained rescue specialist I was the communications officer on call-outs, keeping the
+                                        overview while a lot happened at once. A failing build or a tight deadline doesn't rattle me.</p>
                                 </div>
                             </div>
                         </section>
@@ -313,7 +311,8 @@
                                         <li data-i18n="cv.kin1">Building an event platform in a team of four: a Blazor frontend, an ASP.NET Core
                                             user service with JWT login and a Spring Boot event service over gRPC, each with its own PostgreSQL database.
                                         </li>
-                                        <li data-i18n="cv.kin2">Set up the Blazor frontend.</li>
+                                        <li data-i18n="cv.kin2">Built much of the Blazor frontend: navbar, home and events pages, event cards and a shared login and sign-up layout.</li>
+                                        <li data-i18n="cv.kin3">Also worked on browsing public events end to end, event DTOs and JWT, logging on both servers, and the C1/C2 architecture diagrams.</li>
                                     </ul>
                                 </li>
                                 <li>

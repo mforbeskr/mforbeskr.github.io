@@ -13,6 +13,7 @@
  *   tags                -> used by the filters: personal, school, web, java, csharp, app
  *   url                 -> leave out for a card that isn't a link (e.g. a private repo)
  *   link                -> text next to the arrow, e.g. "Visit", "GitHub", "Play"
+ *   more: { link, url } -> a second button next to the first, e.g. a showcase repo
  *   media, one of:
  *     { type: "image", src, alt, contain }                 screenshot or picture
  *     { type: "logo", src, alt, name, className }          logo on a plain tile
@@ -69,6 +70,7 @@ window.SITE = {
       desc: "A Danish peer-to-peer marketplace for equestrian equipment; a mobile app in Expo / React Native on Supabase, plus a separate React admin panel for moderation, support and role-based access. It's live on the App Store and Google Play.",
       chips: ["React Native", "TypeScript", "Supabase"],
       link: "Visit",
+      more: { link: "Showcase", url: "https://github.com/4bestudio/tackly-showcase" },
       media: { type: "image", src: "assets/tackly-feature.jpg", alt: "Tackly: Giv dit rideudstyr nye eventyr", width: 1024, height: 500 },
       da: {
         badge: "Live i App Store og på Google Play",
@@ -77,12 +79,13 @@ window.SITE = {
     },
     {
       title: "Jumpo",
+      url: "https://github.com/4bestudio/jumpo-showcase",
       tags: ["personal", "csharp", "app"],
       featured: true,
       badge: "Mobile game · In development",
       desc: "A vertical climber for phones in Unity: auto-jump upwards through levels and chapters, with seeded platforms, checkpoints, portals into mini-game realms, a shop, skill points and save slots. More chapters are on the way.",
       chips: ["Unity", "C#", "URP"],
-      link: "Private repo",
+      link: "Showcase",
       media: { type: "image", src: "assets/jumpo-banner.png", alt: "Jumpo: Climb to explore realms", width: 1600, height: 1000 },
       da: {
         badge: "Mobilspil · Under udvikling",
@@ -112,8 +115,9 @@ window.SITE = {
       featured: true,
       badge: "Barbershop · Roskilde",
       desc: "Website for a barbershop in Roskilde: services, prices, opening hours and integrated online booking.",
-      chips: ["HTML", "CSS", "Freelance"],
+      chips: ["Freelance", "HTML", "CSS"],
       link: "Visit",
+      more: { link: "Showcase", url: "https://github.com/4bestudio/hosqilej-showcase" },
       media: { type: "logo", src: "assets/hosqilej.png", alt: "Hos Qilej logo", className: "tile-qilej" },
       da: {
         desc: "Hjemmeside for en barbershop i Roskilde: ydelser, priser, åbningstider og integreret onlinebooking.",
@@ -213,7 +217,7 @@ window.SITE = {
       },
     },
     {
-      title: "Distributed Systems - Slaughterhouse",
+      title: "Distributed Systems: Slaughterhouse",
       url: "https://github.com/mforbeskr/DSY_Project",
       tags: ["school", "java"],
       badge: "In progress",

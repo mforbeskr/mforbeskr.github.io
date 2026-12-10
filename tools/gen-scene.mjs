@@ -1304,6 +1304,10 @@ const LAYERS = ["sky", "far", "mid", "near", "front"];
 // Where each scene's interest lies (0 = left edge, 1 = right edge). Narrow screens only see a slice
 // of the 16:9 art, so scene.js aims that slice here instead of at the calm middle.
 const FOCUS = { night: [0.8, 0.8, 0.5], day: [0.8, 0.18, 0.5] };
+// Which scene each chapter shows, per theme. Every scene is still drawn and flattened, so one that
+// isn't listed here stays in assets/scene, ready to swap back in. Light mode skips scene 2 and dark
+// mode skips scene 3; the scene after it covers both chapters.
+const SHOW = { night: [1, 2, 2], day: [1, 3, 3] };
 
 // The page shows one flat picture per scene (tools/flatten-scene.mjs bakes the layers together):
 // a stack of full-screen layers flickered on some graphics cards. A scene's animated overlay (stars,
@@ -1319,8 +1323,8 @@ function sceneMarkup(indent) {
   for (let k = 0; k < 3; k++) {
     out += `${i(1)}<div class="scene-chapter${k === 0 ? " is-shown" : ""}" data-chapter="${k + 1}">`;
     for (const set of Object.keys(SETS)) {
-      const fx = motionFile(set, k + 1), top = `${set}-${k + 1}-top.webp`;
-      out += `${i(2)}<div class="scene-set scene-${set}" data-src="assets/scene/${set}-${k + 1}.webp" data-focus="${FOCUS[set][k]}">` +
+      const n = SHOW[set][k], fx = motionFile(set, n), top = `${set}-${n}-top.webp`;
+      out += `${i(2)}<div class="scene-set scene-${set}" data-src="assets/scene/${set}-${n}.webp" data-focus="${FOCUS[set][n - 1]}">` +
         (fx ? `<div class="scene-motion" data-src="assets/scene/${fx}"></div>` : "") +
         (fs.existsSync(path.join(OUT, top)) ? `<div class="scene-top" data-src="assets/scene/${top}"></div>` : "") + `</div>`;
     }

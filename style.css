@@ -1548,6 +1548,28 @@ a .chip {
   gap: 0.35rem;
 }
 
+/* Two buttons on one card: the first one covers the card, the second sits on top of it */
+.project-links {
+  display: inline-flex;
+  gap: 0.9rem;
+}
+
+.project-links a {
+  text-decoration: none;
+}
+
+.project-main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.project-links a:not(.project-main) {
+  position: relative;
+  z-index: 2;
+}
+
 .project .chip {
   font-size: 0.75rem;
   padding: 0.2rem 0.6rem;
@@ -1957,10 +1979,26 @@ a .chip {
 }
 
 .skill-words li {
-  font-size: 0.95rem;
-  font-weight: 500;
+  font-size: 0.9rem;
+  font-weight: 400;
   line-height: 1.9;
   white-space: nowrap;
+}
+
+/* The stack a recruiter should see first, above the full lists */
+.skill-core {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 1.25rem;
+}
+
+.skill-core span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-right: 0.6rem;
 }
 
 .strengths {
@@ -2046,20 +2084,9 @@ a .chip {
   gap: 0.5rem;
 }
 
-.dots {
-  display: inline-flex;
-  gap: 4px;
-}
-
-.dots i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--border);
-}
-
-.dots i.on {
-  background: var(--accent);
+.lang-level {
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
 .cert-list {
@@ -2688,14 +2715,6 @@ html[data-dir="back"]::view-transition-new(page) {
   transform: translateY(4px);
 }
 
-.dots i {
-  transition: opacity 0.35s ease calc(0.3s + var(--i, 0) * 90ms);
-}
-
-.reveal-ready .reveal:not(.in) .dots i.on {
-  opacity: 0.2;
-}
-
 .story-ready .timeline::before {
   background: var(--border);
 }
@@ -3004,7 +3023,6 @@ img.cloth-hidden {
   .reveal-ready .reveal .word > span,
   .skill-words li,
   .check-list li,
-  .dots i,
   .resume-main h2::after {
     opacity: 1 !important;
     transform: none !important;
@@ -3012,6 +3030,11 @@ img.cloth-hidden {
 
   .timeline::after {
     display: none;
+  }
+
+  /* "pretty" wrapping left a half-empty line in the Danish profile on paper */
+  #profile p {
+    text-wrap: wrap;
   }
 
   /* Keep headings with what follows, and entries in one piece */
@@ -3184,7 +3207,8 @@ img.cloth-hidden {
   /* Small cards show fewer tags so none gets cut off */
   #work .project[data-span="5"] .chip:nth-child(n + 2),
   #work .project[data-span="6"] .chip:nth-child(n + 3),
-  #work .project[data-span="7"] .chip:nth-child(n + 3) {
+  #work .project[data-span="7"] .chip:nth-child(n + 3),
+  #work .project.has-links .chip:nth-child(n + 3) {
     display: none;
   }
 

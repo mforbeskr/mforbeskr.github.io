@@ -59,6 +59,7 @@
     "link.Visit": "Besøg",
     "link.Play": "Spil",
     "link.Private repo": "Privat repo",
+    "link.Showcase": "Showcase",
     "video.play": "Afspil video",
     "video.close": "Luk",
     "github.noDesc": "Ingen beskrivelse endnu.",
@@ -77,8 +78,8 @@
     "home.h1": "Jeg trives i rummet mellem koden og de mennesker, den er bygget til.",
     "home.lead":
       'Jeg læser til softwareingeniør på <span data-semester="ordinal">3.</span> semester på VIA University Colleges ' +
-      "fleksible onlinestudie, hvilket giver mig høj frihed i hverdagen. Jeg er glad for full-stack-udvikling og softwarearkitektur, men allermest " +
-      "brænder jeg for at bygge software, der løser reelle behov. Intet, jeg bygger, starter som kode, men som et billede i mit hoved.",
+      "fleksible onlinestudie, hvilket giver mig stor frihed i hverdagen. Jeg er glad for full-stack-udvikling og softwarearkitektur, men allermest " +
+      "brænder jeg for at bygge software, der løser reelle behov.",
     "home.seeWork": "Se mit arbejde",
     "home.readCv": "Læs mit CV",
     "home.badge": "Softwareingeniør",
@@ -90,8 +91,8 @@
     "about.title": "Nysgerrig og praktisk.",
     "about.p1":
       "Jeg kan lide at forstå, hvorfor og hvordan ting virker, og bagefter finde ud af, om de kan gøres " +
-      "<em>smartere</em> for dem, der bruger dem. Softwareudvikling lader mig gøre begge dele: " +
-      "være nysgerrig og samtidig bruge min kreativitet.",
+      "<em>smartere</em> for dem, der bruger dem. Softwareudvikling lader mig gøre begge dele, " +
+      "nemlig at være nysgerrig og samtidig bruge min kreativitet.",
     "about.semester":
       'Jeg er på mit <span data-semester="ordinal">3.</span> semester nu og ' +
       '<span data-studying="long">lærer C# og .NET, bygger en CPU af logiske gates i DigiSim og dykker ned i ' +
@@ -105,8 +106,8 @@
       '<a href="https://play.google.com/store/apps/details?id=dk.equilo.app" target="_blank" rel="noopener">Google Play</a> ' +
       "under mit eget firma. Over 70 mennesker bruger den allerede.",
     "about.cta":
-      '<p class="about-cta-ask">Har du brug for en hjemmeside eller en lille app?</p>' +
-      '<p class="about-cta-go">Jeg hjælper gerne, så bare ' +
+      '<p class="about-cta-ask">Leder I efter en studentermedhjælper?</p>' +
+      '<p class="about-cta-go">Jeg vil rigtig gerne være en del af jeres team, så bare ' +
       '<a class="reach-out" href="mailto:mforbeskr@outlook.dk">skriv til mig!</a></p>',
     "about.po":
       "På vores projekt på 2. semester, " +
@@ -114,13 +115,13 @@
       "var jeg Product Owner og holdt styr på kravene og fremdriften, og hele gruppen fik topkarakter. " +
       "Jeg elskede rollen, og det er en retning, " +
       "jeg gerne vil blive ved med at udvikle mig i.",
-    "about.quote": "Jeg bygger bro mellem kode og mennesker.",
+    "about.quote": "Intet, jeg bygger, starter som kode, men som et billede i mit hoved.",
     "about.people":
       "Jeg er typen, der ser ansigter i badeværelsesfliserne, og mine medstuderende ville nok kalde mig kreativ, " +
       "empatisk og visuelt tænkende. I gruppearbejde kan jeg godt lide at skitsere idéer, så alle kan se sammenhængen.",
     "about.ai":
       "Jeg bruger AI-værktøjer som Claude Code hver dag. Hvert projekt har sin egen CLAUDE.md og en løbende backlog, " +
-      "så jeg (eller en agent) kan samle op præcis, hvor sidste session sluttede. Ansvaret er dog mit: jeg sørger for, " +
+      "så jeg (eller en agent) kan samle op præcis, hvor sidste session sluttede. Ansvaret er dog mit, jeg sørger for, " +
       "at koden faktisk hænger sammen og virker.",
 
     "filter.aria": "Filtrér projekter",
@@ -151,8 +152,9 @@
       "Basketball og træning holder mig sund og rydder hovedet, især i travle perioder med studier eller arbejde.",
 
     "contact.text":
-      "Er du interesseret i et samarbejde, feedback, eller vil du bare vende en idé? Jeg er altid ivrig " +
-      "efter at lære, bidrage og vokse gennem praktiske udfordringer fra den virkelige verden.",
+      "Søger I hjælp 2-3 dage om ugen, eller har I brug for en hjemmeside eller en lille app bygget gennem mit " +
+      "firma? Jeg hører meget gerne fra jer.",
+    "contact.cv": "Hent mit CV",
     "contact.email": "Send mig en mail",
     "contact.linkedin": "Forbind på LinkedIn",
     "home.footer": "Softwareingeniørstuderende på VIA University College, bosat i Hedehusene.",
@@ -170,9 +172,11 @@
     "cv.norwegian": "Norsk",
     "cv.german": "Tysk",
     "cv.native": "Modersmål",
-    "cv.fluent": "Flydende i skrift og tale",
+    "cv.fluent": "Flydende",
     "cv.good": "Godt",
-    "cv.basic": "Grundlæggende forståelse",
+    "cv.basic": "Grundlæggende",
+    "cv.core": "Kernestack",
+    "cv.phone": "Telefon",
     "cv.h1": "Softwareingeniørstuderende",
     "cv.pdf": "Download CV som PDF",
     "cv.pdfHref": "assets/Magnus-Forbes-Kjaer-Rasmussen-CV-da.pdf",
@@ -185,8 +189,9 @@
     "cv.profile": "Profil",
     "cv.profile1":
       "Jeg lærer bedst ved selv at udvikle, så ved siden af studiet har jeg lavet et par full-stack-projekter på " +
-      "egen hånd, blandt andet en markedsplads-app med rigtige brugere. Det har lært mig meget, og nu søger jeg et " +
-      "team, hvor jeg kan lære af erfarne udviklere og være med til at bygge noget større.",
+      "egen hånd, blandt andet en markedsplads-app med rigtige brugere. Den praktiske erfaring har givet mig et solidt " +
+      "fundament, og nu søger jeg et team, hvor jeg kan vokse sammen med erfarne udviklere og være med til at " +
+      "skalere meningsfulde projekter.",
     "cv.profile2":
       "Jeg går mest op i menneskerne på den anden side af skærmen. Som Product Owner på LearnHub fandt jeg ud af, " +
       "hvor meget jeg nyder at være bindeleddet mellem brugere og udviklere, og jeg spørger hellere én gang for " +
@@ -203,24 +208,21 @@
     "cv.strengths": "Personlige styrker",
     "cv.s1Title": "Lærer hurtigt",
     "cv.s1":
-      "Jeg gik fra HTML-one-pagers til en full-stack mobilapp og lærte React Native og Supabase undervejs. " +
-      "»Learning by doing« er den sande filosofi.",
+      "Ved siden af studiet lærte jeg mig selv React Native og Supabase godt nok til at udgive Tackly i begge " +
+      "app-butikker, og dette semester lærte jeg C# og Blazor hurtigt nok til at bygge en stor del af KIN's frontend.",
     "cv.s2Title": "Organisator &amp; holdspiller",
     "cv.s2":
-      "Jeg kan godt lide at hjælpe en gruppe med at fungere godt sammen: en klar plan, klare roller og en " +
-      "god stemning. Det øvede jeg først ved at koordinere et hold på 25 personer i et onlinespil, og det er det, " +
-      "der gjorde Product Owner-rollen naturlig for mig. Jeg slipper ikke noget, der har mit navn på, før " +
-      "jeg er tilfreds, heller ikke selvom det er mig, der skal bære det tunge læs. En perfektionist, vil " +
-      "nogle måske sige!",
+      "Jeg kan godt lide at give en gruppe en klar plan, klare roller og en god stemning, hvilket jeg først øvede ved " +
+      "at koordinere 25 personer i et onlinespil. Det gjorde Product Owner-rollen på LearnHub naturlig, og jeg slipper " +
+      "ikke mit arbejde, før det er i orden.",
     "cv.s3Title": "Formidler",
     "cv.s3":
-      "Jeg kan oversætte tekniske problemer til et sprog, alle interessenter forstår, en evne, jeg har " +
-      "skærpet i supporten af PayPals internationale kunder og nu i bestyrelsen i min ejerforening, hvor jeg " +
-      "håndterer henvendelser fra beboerne og arrangerer generalforsamlinger.",
+      "Jeg forklarer tekniske problemer, så alle kan forstå dem. Det har jeg øvet i supporten af PayPals internationale " +
+      "kunder og nu i bestyrelsen i min ejerforening, hvor jeg håndterer henvendelser fra beboerne og arrangerer generalforsamlinger.",
     "cv.s4Title": "Rolig under pres",
     "cv.s4":
-      "Uddannet redningsspecialist og kommunikationsansvarlig under indsatser, så et fejlende build eller en stram deadline slår mig ikke ud. Jeg " +
-      "tager ejerskab og bevarer det kolde hoved for at få det bedste ud af situationen.",
+      "Som uddannet redningsspecialist var jeg kommunikationsansvarlig under indsatser og holdt overblikket, mens meget " +
+      "skete på én gang. Et fejlende build eller en stram deadline slår mig ikke ud.",
     "cv.experience": "Erfaring",
     "cv.tacklyRole": "Stifter &amp; full-stack-udvikler",
     "cv.tacklyOrg": 'Egen virksomhed · <a href="https://4bestudio.com/" target="_blank" rel="noopener">4bestudio</a>',
@@ -241,7 +243,8 @@
     "cv.kin1":
       "Bygger en eventplatform i et team på fire: en Blazor-frontend, en brugerservice i ASP.NET Core med JWT-login " +
       "og en eventservice i Spring Boot over gRPC, hver med sin egen PostgreSQL-database.",
-    "cv.kin2": "Satte Blazor-frontenden op.",
+    "cv.kin2": "Byggede en stor del af Blazor-frontenden: navbar, forside og eventsider, eventkort og et fælles layout til login og oprettelse.",
+    "cv.kin3": "Arbejdede også på visning af offentlige events hele vejen igennem, event-DTO'er og JWT, logning på begge servere og C1/C2-arkitekturdiagrammerne.",
     "cv.learnhubOrg":
       '<a href="https://github.com/mforbeskr/SEP2-Project-LearnHub" target="_blank" rel="noopener">LearnHub</a> ' +
       "· VIA University College, 2. semester",
