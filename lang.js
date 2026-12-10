@@ -66,18 +66,18 @@
     "showAll": "Vis alle {n} projekter",
     "showFewer": "Vis færre",
 
-    "home.title": "Magnus Forbes Kjær-Rasmussen · Softwareingeniør-trainee",
-    "home.desc": "Magnus Forbes Kjær-Rasmussen, softwareingeniør-trainee på VIA University College, bosat i Hedehusene. Full-stack-, Java- og webudvikling.",
+    "home.title": "Magnus Forbes Kjær-Rasmussen, softwareingeniørstuderende",
+    "home.desc": "Magnus Forbes Kjær-Rasmussen, softwareingeniørstuderende på VIA University College, bosat i Hedehusene. Full-stack-, Java- og webudvikling.",
     "rail.intro": "Intro",
     "rail.about": "Om mig",
     "rail.portfolio": "Portfolio",
     "rail.hobbies": "Hobbyer",
     "rail.contact": "Kontakt",
-    "home.status": '<span class="status-dot" aria-hidden="true"></span>Åben for en traineestilling · ca. 2 dage om ugen',
+    "home.status": '<span class="status-dot" aria-hidden="true"></span>Søger job, 2-3 dage om ugen',
     "home.h1": "Jeg trives i rummet mellem koden og de mennesker, den er bygget til.",
     "home.lead":
-      'Softwareingeniørstuderende på <span data-semester="ordinal">3.</span> semester på VIA University Colleges ' +
-      "fleksible traineeuddannelse. Jeg er glad for full-stack-udvikling og softwarearkitektur, men allermest " +
+      'Jeg læser til softwareingeniør på <span data-semester="ordinal">3.</span> semester på VIA University Colleges ' +
+      "fleksible onlinestudie, hvilket giver mig høj frihed i hverdagen. Jeg er glad for full-stack-udvikling og softwarearkitektur, men allermest " +
       "brænder jeg for at bygge software, der løser reelle behov.",
     "home.seeWork": "Se mit arbejde",
     "home.readCv": "Læs mit CV",
@@ -145,9 +145,9 @@
       "efter at lære, bidrage og vokse gennem praktiske udfordringer fra den virkelige verden.",
     "contact.email": "Send mig en mail",
     "contact.linkedin": "Forbind på LinkedIn",
-    "home.footer": "Softwareingeniør-trainee på VIA University College · Hedehusene, Danmark ·",
+    "home.footer": "Softwareingeniørstuderende på VIA University College, bosat i Hedehusene.",
 
-    "cv.title": "CV · Magnus Forbes Kjær-Rasmussen",
+    "cv.title": "CV Magnus Forbes Kjær-Rasmussen",
     "cv.desc": "CV for Magnus Forbes Kjær-Rasmussen, softwareingeniørstuderende på VIA University College. Kompetencer, uddannelse og erfaring.",
     "cv.sideAria": "Personlige oplysninger",
     "cv.role": "Softwareingeniør · VIA UC",
@@ -174,13 +174,13 @@
     "rail.before": "Før tech",
     "cv.profile": "Profil",
     "cv.profile1":
-      "Ved siden af studiet udvikler jeg forskellig software gennem mit eget lille firma og har indtil videre bygget " +
-      "en marketplace-app der er live i App Store og på Google Play, et mobilspil i Unity og en hjemmeside for en kunde. " +
-      "Jeg arbejder full-stack, fra databasedesign og REST API'er i Spring Boot og .NET til " +
-      "React-frontends, og jeg er bedst, hvor tekniske beslutninger møder det brugerne faktisk har brug for.",
+      "Jeg lærer bedst ved selv at udvikle, så ved siden af studiet har jeg lavet et par full-stack-projekter på " +
+      "egen hånd, blandt andet en markedsplads-app med rigtige brugere. De har lært mig meget, og nu søger jeg et " +
+      "team, hvor jeg kan lære af erfarne udviklere og være med til at bygge noget større.",
     "cv.profile2":
-      "Jeg nyder den menneskelige side af software lige så meget: at omsætte ønsker til klare krav og " +
-      "holde et team på vej i samme retning, som jeg gjorde som Product Owner på LearnHub.",
+      "Jeg går mest op i menneskerne på den anden side af skærmen. Som Product Owner på LearnHub fandt jeg ud af, " +
+      "hvor meget jeg nyder at være bindeleddet mellem brugere og udviklere, og jeg spørger hellere én gang for " +
+      "meget end én gang for lidt.",
     "cv.skills": "Tekniske kompetencer",
     "cv.skillLangs": "Kodesprog",
     "cv.skillWeb": "Web &amp; frameworks",
@@ -238,7 +238,7 @@
     "cv.learnhub1": "Havde ansvaret for backlog, krav og fremdrift i et team på fire, der byggede en læringsplatform i Spring Boot og React.",
     "cv.learnhub2": "Fik rigtig god feedback fra medstuderende og undervisere.",
     "cv.education": "Uddannelse",
-    "cv.degree": "Professionsbachelor som softwareingeniør (ingeniørtrainee)",
+    "cv.degree": "Professionsbachelor som softwareingeniør (online)",
     "cv.degreeOrg": "VIA University College · online / fleksibel model",
     "cv.degreeWhen": "2025 til nu",
     "cv.degree1": "Fokus: full-stack-udvikling, objektorienteret programmering, databaser, softwarearkitektur og agile metoder.",
@@ -246,7 +246,7 @@
       'Lige nu på <span data-semester="ordinal">3.</span> semester: ' +
       '<span data-studying="short">C# &amp; .NET, en CPU i DigiSim samt algoritmer &amp; kompleksitet</span>.',
     "cv.degree3":
-      "Traineemodel: Online undervisning gør, at jeg kan arbejde omkring to dage om ugen i en virksomhed og " +
+      "Onlinestudie: Den fleksible form gør, at jeg kan arbejde 2-3 dage om ugen i en virksomhed og " +
       "skrive mine semester- og bachelorprojekter i dens teknologier.",
     "cv.eduDtuRole": "Fysik B",
     "cv.eduDtuOrg": "DTU Adgangskursus · Ballerup Campus",
@@ -292,7 +292,7 @@
     "cv.jobWarehouseRole": "Lagermedarbejder",
     "cv.jobClean0Role": "Rengøringsassistent",
     "cv.jobClean0When": "2013 til 2015",
-    "cv.footer": "Softwareingeniørstuderende på VIA University College · Hedehusene, Danmark ·",
+    "cv.footer": "Softwareingeniørstuderende på VIA University College, bosat i Hedehusene.",
   };
 
   window.I18N = {
