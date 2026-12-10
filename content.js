@@ -39,6 +39,14 @@ window.SITE = {
         long: "lærer C# og .NET, bygger en CPU af logiske gates i DigiSim og dykker ned i algoritmer og tidskompleksitet",
       },
     },
+    4: {
+      short: "DevOps & Cloud",
+      long: "learning DevOps and cloud",
+      da: {
+        short: "DevOps & Cloud",
+        long: "lærer DevOps og cloud",
+      },
+    },
   },
 
   studyingFallback: {

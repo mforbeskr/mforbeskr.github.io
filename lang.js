@@ -78,7 +78,7 @@
     "home.lead":
       'Jeg læser til softwareingeniør på <span data-semester="ordinal">3.</span> semester på VIA University Colleges ' +
       "fleksible onlinestudie, hvilket giver mig høj frihed i hverdagen. Jeg er glad for full-stack-udvikling og softwarearkitektur, men allermest " +
-      "brænder jeg for at bygge software, der løser reelle behov.",
+      "brænder jeg for at bygge software, der løser reelle behov. Intet, jeg bygger, starter som kode, men som et billede i mit hoved.",
     "home.seeWork": "Se mit arbejde",
     "home.readCv": "Læs mit CV",
     "home.badge": "Softwareingeniør",
@@ -103,7 +103,7 @@
       "en komplet markedspladsapp til rideudstyr, live i " +
       '<a href="https://apps.apple.com/dk/app/tackly-k%C3%B8b-s%C3%A6lg-rideudstyr/id6827721554?l=da" target="_blank" rel="noopener">App Store</a> og på ' +
       '<a href="https://play.google.com/store/apps/details?id=dk.equilo.app" target="_blank" rel="noopener">Google Play</a> ' +
-      "under mit eget firma.",
+      "under mit eget firma. Over 70 mennesker bruger den allerede.",
     "about.cta":
       '<p class="about-cta-ask">Har du brug for en hjemmeside eller en lille app?</p>' +
       '<p class="about-cta-go">Jeg hjælper gerne, så bare ' +
@@ -111,9 +111,17 @@
     "about.po":
       "På vores projekt på 2. semester, " +
       '<a class="brand-word brand-learnhub" href="https://github.com/mforbeskr/SEP2-Project-LearnHub" target="_blank" rel="noopener">LearnHub</a>, ' +
-      "var jeg Product Owner og holdt styr på kravene og fremdriften. Jeg elskede det, og det er en retning, " +
+      "var jeg Product Owner og holdt styr på kravene og fremdriften, og hele gruppen fik topkarakter. " +
+      "Jeg elskede rollen, og det er en retning, " +
       "jeg gerne vil blive ved med at udvikle mig i.",
     "about.quote": "Jeg bygger bro mellem kode og mennesker.",
+    "about.people":
+      "Jeg er typen, der ser ansigter i badeværelsesfliserne, og mine medstuderende ville nok kalde mig kreativ, " +
+      "empatisk og visuelt tænkende. I gruppearbejde kan jeg godt lide at skitsere idéer, så alle kan se sammenhængen.",
+    "about.ai":
+      "Jeg bruger AI-værktøjer som Claude Code hver dag. Hvert projekt har sin egen CLAUDE.md og en løbende backlog, " +
+      "så jeg (eller en agent) kan samle op præcis, hvor sidste session sluttede. Ansvaret er dog mit: jeg sørger for, " +
+      "at koden faktisk hænger sammen og virker.",
 
     "filter.aria": "Filtrér projekter",
     "filter.all": "Alle",
@@ -124,8 +132,9 @@
     "hobby.musicTitle": "Musik",
     "hobby.musicTag": "At lytte og at skabe",
     "hobby.music":
-      "Et kreativt frirum, der er en god kontrast til programmeringens strukturerede natur, og en stor del " +
-      "af, hvordan jeg slapper af og lader op.",
+      "Jeg har optaget musik i amatørstudier gennem årene, og jeg drømmer stadig om at lægge stemme til min egen " +
+      "fjollede tegnefilm en dag. Det er et kreativt frirum, der er en god kontrast til programmeringens struktur, " +
+      "og en stor del af, hvordan jeg slapper af og lader op.",
     "hobby.familyTitle": "Familie &amp; venner",
     "hobby.familyTag": "De mennesker, der betyder mest",
     "hobby.family":
@@ -133,7 +142,8 @@
       "At balancere familie, hobbyer og faglig udvikling er noget, jeg går meget op i.",
     "hobby.gamingTag": "Strategi og teamwork",
     "hobby.gaming":
-      "En hobby gennem mange år, som har formet min måde at tænke strategi og teamwork på. I tre år drev jeg " +
+      "En hobby, siden jeg var barn, som har formet min måde at tænke strategi og teamwork på, og jeg følger " +
+      "også gerne med i e-sport. I tre år drev jeg " +
       "en World of Warcraft-guild og koordinerede dens raidhold på 25 spillere, hvilket gav mig meget øvelse " +
       "i at få en stor gruppe til at arbejde mod det samme mål.",
     "hobby.ballTag": "Fokus, energi og balance",
@@ -175,7 +185,7 @@
     "cv.profile": "Profil",
     "cv.profile1":
       "Jeg lærer bedst ved selv at udvikle, så ved siden af studiet har jeg lavet et par full-stack-projekter på " +
-      "egen hånd, blandt andet en markedsplads-app med rigtige brugere. De har lært mig meget, og nu søger jeg et " +
+      "egen hånd, blandt andet en markedsplads-app med rigtige brugere. Det har lært mig meget, og nu søger jeg et " +
       "team, hvor jeg kan lære af erfarne udviklere og være med til at bygge noget større.",
     "cv.profile2":
       "Jeg går mest op i menneskerne på den anden side af skærmen. Som Product Owner på LearnHub fandt jeg ud af, " +
@@ -205,21 +215,22 @@
     "cv.s3Title": "Formidler",
     "cv.s3":
       "Jeg kan oversætte tekniske problemer til et sprog, alle interessenter forstår, en evne, jeg har " +
-      "skærpet i supporten af PayPals internationale kunder og i min hverdag.",
+      "skærpet i supporten af PayPals internationale kunder og nu i bestyrelsen i min ejerforening, hvor jeg " +
+      "håndterer henvendelser fra beboerne og arrangerer generalforsamlinger.",
     "cv.s4Title": "Rolig under pres",
     "cv.s4":
-      "Uddannet redningsspecialist, så et fejlende build eller en stram deadline slår mig ikke ud. Jeg " +
+      "Uddannet redningsspecialist og kommunikationsansvarlig under indsatser, så et fejlende build eller en stram deadline slår mig ikke ud. Jeg " +
       "tager ejerskab og bevarer det kolde hoved for at få det bedste ud af situationen.",
     "cv.experience": "Erfaring",
     "cv.tacklyRole": "Stifter &amp; full-stack-udvikler",
     "cv.tacklyOrg": 'Egen virksomhed · <a href="https://4bestudio.com/" target="_blank" rel="noopener">4bestudio</a>',
     "cv.tacklyWhen": "2026 til nu",
     "cv.tackly1":
-      '<a href="https://tackly.dk/" target="_blank" rel="noopener">Tackly</a>: bygger en peer-to-peer-markedsplads for rideudstyr, en mobilapp i Expo / React Native.',
+      '<a href="https://tackly.dk/" target="_blank" rel="noopener">Tackly</a>: designer og bygger en peer-to-peer-markedsplads for rideudstyr, en mobilapp i Expo / React Native.',
     "cv.tackly2": "Har bygget et separat adminpanel i React til moderation, support og rollebaseret adgang.",
     "cv.tackly3":
-      'Lanceret i <a href="https://apps.apple.com/dk/app/id6827721554" target="_blank" rel="noopener">App Store</a> og på ' +
-      '<a href="https://play.google.com/store/apps/details?id=dk.equilo.app" target="_blank" rel="noopener">Google Play</a>!',
+      'Live i <a href="https://apps.apple.com/dk/app/id6827721554" target="_blank" rel="noopener">App Store</a> og på ' +
+      '<a href="https://play.google.com/store/apps/details?id=dk.equilo.app" target="_blank" rel="noopener">Google Play</a> med over 70 brugere. Jeg driver den selv, inklusive databasen.',
     "cv.jumpo1": "Jumpo: et klatrespil til mobilen i Unity og C#, under udvikling og ikke udgivet endnu.",
     "cv.qilej1":
       '<a href="https://www.hosqilej.dk/" target="_blank" rel="noopener">Hos Qilej</a>: en kundehjemmeside til en barbershop i Roskilde ' +
@@ -236,7 +247,8 @@
       "· VIA University College, 2. semester",
     "cv.learnhubWhen": "Forår 2026",
     "cv.learnhub1": "Havde ansvaret for backlog, krav og fremdrift i et team på fire, der byggede en læringsplatform i Spring Boot og React.",
-    "cv.learnhub2": "Fik rigtig god feedback fra medstuderende og undervisere.",
+    "cv.learnhub2": "Designede mockups i Figma, ligesom på vores projekt på 1. semester.",
+    "cv.learnhub3": "Hele gruppen fik topkarakter (12) og rigtig god feedback fra medstuderende og undervisere.",
     "cv.education": "Uddannelse",
     "cv.degree": "Professionsbachelor som softwareingeniør (online)",
     "cv.degreeOrg": "VIA University College · online / fleksibel model",
@@ -246,7 +258,7 @@
       'Lige nu på <span data-semester="ordinal">3.</span> semester: ' +
       '<span data-studying="short">C# &amp; .NET, en CPU i DigiSim samt algoritmer &amp; kompleksitet</span>.',
     "cv.degree3":
-      "Onlinestudie: Den fleksible form gør, at jeg kan arbejde 2-3 dage om ugen i en virksomhed og " +
+      "Onlinestudie: Den fleksible form gør, at jeg kan arbejde 2-3 dage om ugen, primært tirsdag til torsdag, i en virksomhed og " +
       "skrive mine semester- og bachelorprojekter i dens teknologier.",
     "cv.eduDtuRole": "Fysik B",
     "cv.eduDtuOrg": "DTU Adgangskursus · Ballerup Campus",
@@ -276,8 +288,8 @@
     "cv.jobHomecareWhen": "2021, 2023 og 2025",
     "cv.jobForkliftRole": "Truckfører, pluk &amp; pak",
     "cv.jobForkliftWhen": "nov. 2024 til mar. 2025",
-    "cv.jobHospitalRole": "Serviceassistent, plejeassistent &amp; dataregistrant",
-    "cv.jobHospitalOrg": "Roskilde Sygehus · tre afdelinger",
+    "cv.jobHospitalRole": "Forskningsdataregistrant, service- &amp; plejeassistent",
+    "cv.jobHospitalOrg": "Roskilde Sygehus · patientdata under GDPR",
     "cv.jobHospitalWhen": "aug. 2022 til jun. 2024",
     "cv.jobLifeguardRole": "Livredder, sommervikar",
     "cv.jobLifeguardWhen": "apr. 2022 til maj 2022",
