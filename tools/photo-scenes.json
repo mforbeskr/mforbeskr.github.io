@@ -1,0 +1,495 @@
+{
+  "day-1": {
+    "background": "day-1.webp",
+    "focus": 0.78,
+    "layers": [
+      {
+        "src": "day-1-rays.svg",
+        "box": [
+          1531,
+          0,
+          2235,
+          643
+        ],
+        "fx": true
+      },
+      {
+        "src": "day-1-sparkle.svg",
+        "box": [
+          306,
+          911,
+          2052,
+          1140
+        ],
+        "fx": true
+      },
+      {
+        "src": "day-1-waterfall.svg",
+        "box": [
+          2018,
+          324,
+          2131,
+          880
+        ],
+        "fx": true
+      },
+      {
+        "src": "day-1-spray.svg",
+        "box": [
+          1914,
+          765,
+          2235,
+          941
+        ],
+        "fx": true
+      },
+      {
+        "src": "day-1-palm-frond.webp",
+        "box": [
+          2032,
+          0,
+          2560,
+          297
+        ],
+        "sway": {
+          "kind": "swing",
+          "origin": [
+            100.0,
+            0.0
+          ],
+          "deg": 2.1,
+          "s": 6.0,
+          "delay": -1.6
+        }
+      },
+      {
+        "src": "day-1-left-planter-base.webp",
+        "box": [
+          0,
+          985,
+          274,
+          1325
+        ]
+      },
+      {
+        "src": "day-1-left-planter.webp",
+        "box": [
+          0,
+          326,
+          330,
+          989
+        ],
+        "sway": {
+          "kind": "bend",
+          "origin": [
+            48.7,
+            99.7
+          ],
+          "deg": 1.35,
+          "s": 6.5,
+          "delay": -1.2
+        }
+      },
+      {
+        "src": "day-1-aloe-pot.webp",
+        "box": [
+          281,
+          924,
+          594,
+          1282
+        ]
+      },
+      {
+        "src": "day-1-right-planter-base.webp",
+        "box": [
+          2084,
+          1149,
+          2560,
+          1359
+        ]
+      },
+      {
+        "src": "day-1-right-planter.webp",
+        "box": [
+          2070,
+          692,
+          2560,
+          1153
+        ],
+        "sway": {
+          "kind": "bend",
+          "origin": [
+            47.8,
+            99.5
+          ],
+          "deg": 1.05,
+          "s": 7.5,
+          "delay": -7.0
+        }
+      }
+    ]
+  },
+  "day-3": {
+    "background": "day-3.webp",
+    "focus": 0.5,
+    "layers": [
+      {
+        "src": "day-3-sparkle.svg",
+        "box": [
+          919,
+          857,
+          1700,
+          1056
+        ],
+        "fx": true
+      },
+      {
+        "src": "day-3-waterfall.svg",
+        "box": [
+          842,
+          630,
+          913,
+          857
+        ],
+        "fx": true
+      },
+      {
+        "src": "day-3-spray.svg",
+        "box": [
+          796,
+          788,
+          980,
+          888
+        ],
+        "fx": true
+      },
+      {
+        "src": "day-3-vase-branches-base.webp",
+        "box": [
+          132,
+          935,
+          277,
+          1267
+        ]
+      },
+      {
+        "src": "day-3-vase-branches.webp",
+        "box": [
+          0,
+          341,
+          388,
+          939
+        ],
+        "sway": {
+          "kind": "bend",
+          "origin": [
+            51.3,
+            99.6
+          ],
+          "deg": 1.5,
+          "s": 6.0,
+          "delay": -0.5
+        }
+      },
+      {
+        "src": "day-3-desk.webp",
+        "box": [
+          215,
+          980,
+          1531,
+          1440
+        ]
+      },
+      {
+        "src": "day-3-aloe.webp",
+        "box": [
+          411,
+          978,
+          623,
+          1268
+        ]
+      },
+      {
+        "src": "day-3-cup.webp",
+        "box": [
+          582,
+          1165,
+          714,
+          1268
+        ]
+      }
+    ]
+  },
+  "night-1": {
+    "background": "night-1.webp",
+    "focus": 0.75,
+    "layers": [
+      {
+        "src": "night-1-stars.svg",
+        "box": [
+          0,
+          0,
+          2560,
+          796
+        ],
+        "fx": true
+      },
+      {
+        "src": "night-1-halo.svg",
+        "box": [
+          1623,
+          168,
+          2297,
+          719
+        ],
+        "fx": true
+      },
+      {
+        "src": "night-1-mist.svg",
+        "box": [
+          582,
+          826,
+          2560,
+          1010
+        ],
+        "fx": true
+      },
+      {
+        "src": "night-1-glitter.svg",
+        "box": [
+          1761,
+          956,
+          2174,
+          1440
+        ],
+        "fx": true
+      },
+      {
+        "src": "night-1-big-tree.webp",
+        "box": [
+          0,
+          94,
+          908,
+          791
+        ],
+        "sway": {
+          "kind": "bend",
+          "origin": [
+            35.7,
+            97.4
+          ],
+          "deg": 0.83,
+          "s": 8.0,
+          "delay": -2.8
+        }
+      },
+      {
+        "src": "night-1-small-tree.webp",
+        "box": [
+          8,
+          873,
+          456,
+          1202
+        ],
+        "sway": {
+          "kind": "bend",
+          "origin": [
+            38.5,
+            90.5
+          ],
+          "deg": 1.2,
+          "s": 6.5,
+          "delay": -0.9
+        }
+      },
+      {
+        "src": "night-1-top-branch.webp",
+        "box": [
+          2015,
+          0,
+          2560,
+          383
+        ],
+        "sway": {
+          "kind": "swing",
+          "origin": [
+            100.0,
+            8.0
+          ],
+          "deg": 1.65,
+          "s": 7.0,
+          "delay": -0.2
+        }
+      },
+      {
+        "src": "night-1-grass-left.webp",
+        "box": [
+          0,
+          1150,
+          1017,
+          1440
+        ],
+        "sway": {
+          "kind": "bend",
+          "origin": [
+            50.0,
+            100.0
+          ],
+          "deg": 2.4,
+          "s": 4.6,
+          "delay": -0.2
+        }
+      },
+      {
+        "src": "night-1-grass-right.webp",
+        "box": [
+          2118,
+          1090,
+          2560,
+          1440
+        ],
+        "sway": {
+          "kind": "bend",
+          "origin": [
+            50.0,
+            100.0
+          ],
+          "deg": 2.4,
+          "s": 4.6,
+          "delay": -3.2
+        }
+      }
+    ]
+  },
+  "night-2": {
+    "background": "night-2.webp",
+    "focus": 0.62,
+    "layers": [
+      {
+        "src": "night-2-stars.svg",
+        "box": [
+          459,
+          0,
+          2327,
+          643
+        ],
+        "fx": true
+      },
+      {
+        "src": "night-2-mist.svg",
+        "box": [
+          413,
+          849,
+          2327,
+          995
+        ],
+        "fx": true
+      },
+      {
+        "src": "night-2-glitter.svg",
+        "box": [
+          1807,
+          964,
+          2251,
+          1408
+        ],
+        "fx": true
+      },
+      {
+        "src": "night-2-bamboo.webp",
+        "box": [
+          0,
+          0,
+          692,
+          1193
+        ],
+        "sway": {
+          "kind": "bend",
+          "origin": [
+            44.3,
+            100.3
+          ],
+          "deg": 0.68,
+          "s": 9.0,
+          "delay": -2.6
+        }
+      },
+      {
+        "src": "night-2-blossom-tree.webp",
+        "box": [
+          2029,
+          0,
+          2560,
+          1016
+        ],
+        "sway": {
+          "kind": "bend",
+          "origin": [
+            93.7,
+            100.5
+          ],
+          "deg": 0.9,
+          "s": 8.0,
+          "delay": -4.5
+        }
+      },
+      {
+        "src": "night-2-lantern.webp",
+        "box": [
+          126,
+          713,
+          508,
+          1435
+        ]
+      },
+      {
+        "src": "night-2-lantern.svg",
+        "box": [
+          168,
+          796,
+          475,
+          1117
+        ],
+        "fx": true
+      },
+      {
+        "src": "night-2-reeds-left.webp",
+        "box": [
+          0,
+          1055,
+          950,
+          1440
+        ],
+        "sway": {
+          "kind": "bend",
+          "origin": [
+            50.0,
+            100.0
+          ],
+          "deg": 1.95,
+          "s": 5.2,
+          "delay": -2.6
+        }
+      },
+      {
+        "src": "night-2-reeds-right.webp",
+        "box": [
+          2159,
+          920,
+          2560,
+          1440
+        ],
+        "sway": {
+          "kind": "bend",
+          "origin": [
+            50.0,
+            100.0
+          ],
+          "deg": 1.95,
+          "s": 5.2,
+          "delay": -3.5
+        }
+      }
+    ]
+  }
+}

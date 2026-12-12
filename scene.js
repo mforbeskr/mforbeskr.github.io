@@ -1,7 +1,9 @@
 // Front-page scenery. The landscape stays pinned behind the whole page and changes as you scroll:
 // each [data-scene] marker hands over to the next scene, which fades in over the previous one.
-// Each scene is one flat picture per theme (tools/flatten-scene.mjs): no layers, no camera moves,
-// so it looks the same on every screen and graphics card.
+// A scene is a background picture plus a few small layers on a 16:9 frame (tools/scene-markup.mjs):
+// animated effects (stars, mist, falling water) and cut-out foreground pieces, some of which sway
+// gently. No camera moves and no full-screen layers moving at their own pace, so it looks the same
+// on every screen and graphics card.
 // A veil in the page colour keeps text readable: it follows how much of the screen is taken up by
 // content, so text always sits on a calm background, while the hero and each .scene-break
 // (where there is no text) show the landscape in full.
@@ -49,7 +51,13 @@
     var el = chapter.el.querySelector(".scene-" + set + "[data-src]");
     if (!el) return;
     el.style.backgroundImage = 'url("' + el.dataset.src + '")';
-    // The animated overlay (stars, falling water) is desktop only, like the rest of the motion
+    // Photo scenes: the foreground pieces always (they are part of the picture), the animated
+    // effects (data-fx) on desktop only, like the rest of the motion
+    Array.prototype.forEach.call(el.querySelectorAll(".scene-layer[data-src]"), function (layer) {
+      if (skipMotion && layer.hasAttribute("data-fx")) return;
+      layer.style.backgroundImage = 'url("' + layer.dataset.src + '")';
+    });
+    // Drawn scenes: the animated overlay (stars, falling water), desktop only
     var fx = el.querySelector(".scene-motion[data-src]");
     if (fx && !skipMotion) fx.style.backgroundImage = 'url("' + fx.dataset.src + '")';
     // What stands in front of the overlay (palms, trees), so the overlay stays behind them
@@ -66,6 +74,7 @@
       var f = parseFloat(set.dataset.focus) || 0.5;
       var p = iw - w < 1 ? 0.5 : Math.max(0, Math.min(1, (f * iw - w / 2) / (iw - w)));
       set.style.setProperty("--scene-x", (p * 100).toFixed(1) + "%");
+      set.style.setProperty("--scene-p", p.toFixed(3));
     });
   }
 

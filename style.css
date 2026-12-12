@@ -749,7 +749,7 @@ a .chip {
   }
 }
 
-/* ---------- Home: scenery (scene.js, art from tools/gen-scene.mjs) ---------- */
+/* ---------- Home: scenery (scene.js, art from tools/gen-scene.mjs and tools/photo-scenes.json) ---------- */
 /* The stage tucks up under the see-through nav so the sky runs to the top edge.
    No isolation here: the pinned scene's z-index -1 must place it behind the whole page, not just
    behind the hero (an isolated stage would be painted over every plain section after it). */
@@ -812,9 +812,9 @@ a .chip {
   height: 100%;
 }
 
-/* Three scenes are stacked, each one flat picture per theme; a later scene fades in over the
-   previous as its part of the page arrives. Nothing scales or moves with the scroll (only a small
-   sideways cursor drift): a plain cross-fade between flat pictures looks the same on every screen. */
+/* Three scenes are stacked, each a picture per theme plus a few small layers on it; a later scene
+   fades in over the previous as its part of the page arrives. Nothing scales or moves with the
+   scroll (only a small sideways cursor drift): a plain cross-fade looks the same on every screen. */
 .scene-chapter {
   position: absolute;
   inset: 0;
@@ -854,6 +854,67 @@ a .chip {
 
 .scene-motion {
   will-change: transform;
+}
+
+/* Photo scenes: the 16:9 frame the background picture fills (cover, bottom, aimed by scene.js via
+   --scene-p), so the effects and foreground pieces placed on it in % line up with the picture */
+.scene-set:has(.scene-frame) {
+  container-type: size;
+}
+
+.scene-frame {
+  position: absolute;
+  bottom: 0;
+  left: calc((100cqw - max(100cqw, 177.7778cqh)) * var(--scene-p, 0.5));
+  width: max(100cqw, 177.7778cqh);
+  aspect-ratio: 16 / 9;
+}
+
+.scene-layer {
+  position: absolute;
+  background: center / 100% 100% no-repeat;
+}
+
+/* Effects are redrawn as they animate: each on its own small layer, never the picture around it */
+.scene-layer[data-fx] {
+  will-change: transform;
+}
+
+/* Branches, trees and grass sway a little: bend from their foot, or swing from where they hang */
+.sway-bend,
+.sway-swing {
+  transform-origin: var(--o);
+  animation: scene-bend var(--d) ease-in-out var(--l) infinite alternate;
+  will-change: transform;
+}
+
+.sway-swing {
+  animation-name: scene-swing;
+}
+
+@keyframes scene-bend {
+  from { transform: skewX(calc(var(--a) * -1)); }
+  to { transform: skewX(var(--a)); }
+}
+
+@keyframes scene-swing {
+  from { transform: rotate(calc(var(--a) * -1)); }
+  to { transform: rotate(var(--a)); }
+}
+
+/* Nothing sways in a scene you can't see, nor on phones */
+.scene-chapter.is-covered .scene-layer,
+:root[data-theme="light"] .scene-night .scene-layer,
+:root[data-theme="dark"] .scene-day .scene-layer {
+  animation-play-state: paused;
+}
+
+@media (max-width: 760px) {
+  .sway-bend,
+  .sway-swing {
+    animation: none;
+    will-change: auto;
+  }
 }
 
 :root[data-theme="light"] .scene-night,
