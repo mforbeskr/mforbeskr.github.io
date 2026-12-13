@@ -1996,6 +1996,13 @@ a .chip {
   margin-bottom: 0;
 }
 
+/* The smallest phones: "Softwareingeniør-" alone would push the card wider than the screen */
+@media (max-width: 359px) {
+  .cv-header h1 {
+    font-size: 1.6rem;
+  }
+}
+
 /* Just an icon and "PDF", tucked into the card's top-right corner above the headline */
 .cv-print {
   position: absolute;
