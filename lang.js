@@ -113,13 +113,13 @@
       "var jeg Product Owner og holdt styr på kravene og fremdriften, og hele gruppen fik topkarakter. " +
       "Jeg elskede rollen, og det er en retning, " +
       "jeg gerne vil blive ved med at udvikle mig i.",
-    "about.quote": "Intet, jeg bygger, starter som kode, men som et billede i mit hoved.",
+    "about.quote": "Intet jeg bygger starter som kode, men som et billede i mit hoved.",
     "about.people":
-      "Jeg er typen, der ser ansigter i badeværelsesfliserne, og mine medstuderende ville nok kalde mig kreativ, " +
+      "Jeg er typen der ser ansigter i badeværelsesfliserne, og mine medstuderende ville nok kalde mig kreativ, " +
       "empatisk og visuelt tænkende. I gruppearbejde kan jeg godt lide at skitsere idéer, så alle kan se sammenhængen.",
     "about.ai":
-      "Jeg bruger AI-værktøjer som Claude Code hver dag. Hvert projekt har sin egen CLAUDE.md og en løbende backlog, " +
-      "så jeg (eller en agent) kan samle op præcis, hvor sidste session sluttede. Ansvaret er dog mit, jeg sørger for, " +
+      "Jeg bruger AI-værktøjer som Claude Code og ChatGPT. Hvert projekt har sin egen CLAUDE.md og en løbende backlog, " +
+      "så jeg (eller en agent) kan samle op præcis hvor sidste session sluttede. Ansvaret er dog mit. Jeg sørger for, " +
       "at koden faktisk hænger sammen og virker.",
 
     "work.eyebrow": "Portfolio",
@@ -138,27 +138,30 @@
     "filter.school": "Skole",
 
     "hobbies.eyebrow": "Hobbyer",
-    "hobbies.title": "Væk fra skærmen",
-    "hobby.musicTitle": "Musik",
-    "hobby.musicTag": "At lytte og at skabe",
+    "hobbies.title": "Ud over koden",
+    "hobby.musicTitle": "Musik &amp; kreativitet",
+    "hobby.musicTag": "Afkobling og opladning",
     "hobby.music":
-      "Jeg har optaget musik i amatørstudier gennem årene, og jeg drømmer stadig om at lægge stemme til min egen " +
-      "fjollede tegnefilm en dag. Det er et kreativt frirum, der er en god kontrast til programmeringens struktur, " +
-      "og en stor del af, hvordan jeg slapper af og lader op.",
+      "Jeg spiller indimellem piano i hjemmet, og jeg har lavet musik i forskellige amatørstudier for nogle år " +
+      "siden. Jeg har længe haft en lidt sjov drøm om at lægge stemme til min egen hjemmelavede, fjollede " +
+      "tegnefilm en dag... Jeg kan lide at være kreativ og ser det som et frirum, der står i kontrast til " +
+      "programmering. Det er en stor del af hvordan jeg slapper af og lader op i min fritid.",
     "hobby.familyTitle": "Familie &amp; venner",
-    "hobby.familyTag": "De mennesker, der betyder mest",
+    "hobby.familyTag": "Dynamik",
     "hobby.family":
       "Jeg bor med min kæreste og vores lille søn, som har givet hverdagen en ny og meningsfuld dimension. " +
-      "At balancere familie, hobbyer og faglig udvikling er noget, jeg går meget op i.",
+      "At balancere familie og hobbyer med min faglige udvikling er vigtigt for mig.",
     "hobby.gamingTag": "Strategi og teamwork",
     "hobby.gaming":
-      "En hobby, siden jeg var barn, som har formet min måde at tænke strategi og teamwork på, og jeg følger " +
-      "også gerne med i e-sport. I tre år drev jeg " +
-      "en World of Warcraft-guild og koordinerede dens raidhold på 25 spillere, hvilket gav mig meget øvelse " +
-      "i at få en stor gruppe til at arbejde mod det samme mål.",
-    "hobby.ballTag": "Fokus, energi og balance",
+      "En hobby siden jeg var barn som har formet min måde at tænke strategi og teamwork på, og jeg følger " +
+      "også gerne med i e-sport. I fire år var jeg raidlead " +
+      "for min egen guild i WoW, og styrede raids med 25 spillere, hvilket var sjovt men samtidig gav mig øvelse " +
+      "i at få en stor gruppe til at arbejde mod det samme mål, og i at udnytte de styrker jeg opdagede hos " +
+      "forskellige individer i gruppen.",
+    "hobby.ballTag": "Fokus og energi",
     "hobby.ball":
-      "Basketball og træning holder mig sund og rydder hovedet, især i travle perioder med studier eller arbejde.",
+      "Jeg nyder basketball og at træne calisthenics udendørs såvel som indendørs. Især i travle perioder med " +
+      "studier eller arbejde bruger jeg det til at rydde hovedet.",
 
     "contact.eyebrow": "Kontakt",
     "contact.title": "Lad os tage en snak.",
