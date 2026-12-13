@@ -101,8 +101,8 @@
       'til <a class="brand-word brand-tackly" href="https://tackly.dk/" target="_blank" rel="noopener">Tackly</a>, ' +
       "en komplet markedspladsapp til rideudstyr, live i " +
       '<a href="https://apps.apple.com/dk/app/tackly-k%C3%B8b-s%C3%A6lg-rideudstyr/id6827721554?l=da" target="_blank" rel="noopener">App Store</a> og på ' +
-      '<a href="https://play.google.com/store/apps/details?id=dk.equilo.app" target="_blank" rel="noopener">Google Play</a> ' +
-      "under mit eget firma. Over 70 mennesker bruger den allerede.",
+      '<a href="https://play.google.com/store/apps/details?id=dk.equilo.app" target="_blank" rel="noopener">Google Play</a>. ' +
+      "Over 70 mennesker bruger den allerede.",
     "about.cta":
       '<p class="about-cta-ask">Leder I efter en studentermedhjælper?</p>' +
       '<p class="about-cta-go">Jeg vil rigtig gerne være en del af jeres team, så bare ' +
@@ -124,7 +124,7 @@
 
     "work.eyebrow": "Portfolio",
     "work.title": "Det har jeg bygget",
-    "work.lead": "Apps, hjemmesider og spil fra mit eget firma, plus projekterne fra studiet.",
+    "work.lead": "Apps, hjemmesider, spil samt projekterne fra studiet.",
     "gh.total": "bidrag det seneste år",
     "gh.week": "denne uge",
     "gh.best": "dage, længste stribe",
@@ -166,8 +166,8 @@
     "contact.eyebrow": "Kontakt",
     "contact.title": "Lad os tage en snak.",
     "contact.text":
-      "Søger I hjælp 2-3 dage om ugen, eller har I brug for en hjemmeside eller en lille app bygget gennem mit " +
-      "firma? Jeg hører meget gerne fra jer.",
+      "Søger I hjælp 2-3 dage om ugen, eller har I brug for at få bygget en hjemmeside eller en lille app? " +
+      "Jeg hører meget gerne fra jer.",
     "contact.cv": "Hent mit CV",
     "contact.email": "Send mig en mail",
     "contact.linkedin": "Forbind på LinkedIn",

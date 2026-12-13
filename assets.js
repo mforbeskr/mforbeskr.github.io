@@ -4,7 +4,7 @@
 (function () {
   var VERSIONS = {
     "style.css": 106,
-    "lang.js": 26,
+    "lang.js": 27,
     "content.js": 31,
     "script.js": 28,
     "scene.js": 22,
