@@ -191,7 +191,7 @@
     "cv.good": "Godt",
     "cv.basic": "Grundlæggende",
     "cv.phone": "Telefon",
-    "cv.h1": "Softwareingeniørstuderende",
+    "cv.h1": "Softwareingeniør\u00ADstuderende",
     "cv.pdf": "Download CV som PDF",
     "cv.pdfHref": "assets/Magnus-Forbes-Kjaer-Rasmussen-CV-da.pdf",
     "rail.profile": "Profil",
