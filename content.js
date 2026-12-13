@@ -208,7 +208,7 @@ window.SITE = {
       link: "GitHub",
       media: {
         type: "tile",
-        name: ".NET Forum",
+        name: "DNP Project",
         sub: "C# · .NET",
         colors: ["#7c4dff", "#512bd4"],
         icon: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
@@ -219,7 +219,7 @@ window.SITE = {
       },
     },
     {
-      title: "Distributed Systems: Slaughterhouse",
+      title: "Distributed System",
       url: "https://github.com/mforbeskr/DSY_Project",
       tags: ["school", "java"],
       badge: "In progress",
@@ -228,7 +228,7 @@ window.SITE = {
       link: "GitHub",
       media: {
         type: "tile",
-        name: "Distributed Systems",
+        name: "DSY Project",
         sub: "gRPC service",
         colors: ["#2b8a8a", "#164a4f"],
         icon: '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5 10.8 16M16 7.5 13.2 16M8.5 6h7"/>',
