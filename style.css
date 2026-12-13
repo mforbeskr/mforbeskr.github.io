@@ -3715,6 +3715,14 @@ img.cloth-hidden {
 
 }
 
+/* Small laptops: the narrowest cards fit only about 20 characters a line, so the one-liners get a third line */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #work .project-body p:not(.project-badge) {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+}
+
 /* ---------- Brand-word hover: a small dark "website" preview (render.js) ---------- */
 .peek {
   --load: 600ms;
