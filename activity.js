@@ -169,17 +169,21 @@
     }
   }
 
+  // The newest 6, printed oldest first like a terminal, so the latest sits just above the cursor
   function showLog(events) {
-    var out = [];
+    var picked = [];
     events
       .slice()
       .sort(function (a, b) { return a.created_at < b.created_at ? 1 : -1; })
       .forEach(function (e) {
-        if (out.length >= 6) return;
+        if (picked.length >= 6) return;
         var l = line(e);
-        if (l) out.push('<li style="--n:' + out.length + '"><span class="when">' + ago(e.created_at) + "</span><span class=\"what\">" + l + "</span></li>");
+        if (l) picked.push({ at: e.created_at, html: l });
       });
-    if (!out.length) return false;
+    if (!picked.length) return false;
+    var out = picked.reverse().map(function (p, i) {
+      return '<li style="--n:' + i + '"><span class="when">' + ago(p.at) + '</span><span class="what">' + p.html + "</span></li>";
+    });
     lines.innerHTML = out.join("") + '<li class="gh-cursor" style="--n:' + out.length + '"><span class="when"></span><span class="what">$ <i></i></span></li>';
     return true;
   }
