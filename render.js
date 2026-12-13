@@ -17,8 +17,15 @@
     return out;
   }
 
-  var ARROW =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>';
+  // Card links are icons: GitHub for repos and showcases, a globe for websites, a lock for a private repo
+  var ICONS = {
+    github:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>',
+    web:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 4 6 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-6-4-9.5s1.4-6.9 4-9.5z"/></svg>',
+    lock:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>',
+  };
 
   function esc(value) {
     return String(value).replace(/[&<>"]/g, function (c) {
@@ -77,42 +84,75 @@
     return '<div class="project-media placeholder" aria-hidden="true">&lt;/&gt;</div>';
   }
 
+  function iconLink(url, link, title) {
+    var label = t("link." + link, link);
+    var icon = /^https:\/\/github\.com\//.test(url) ? ICONS.github : ICONS.web;
+    return '<a class="project-icon" href="' + esc(url) + '" target="_blank" rel="noopener" title="' + esc(label) + '" aria-label="' +
+      esc(label + ": " + title) + '">' + icon + "</a>";
+  }
+
+  // The card itself is not a link (it was unclear where a click went, and the button text crowded the tags):
+  // only its icons are, plus the picture of a video card, which plays the film.
   function card(p, index, allowWide) {
     var classes = "card project spotlight reveal" + (allowWide && p.wide ? " project-featured" : "");
-    // No url (e.g. a private repo): same card, just not a link and no arrow.
-    // A card with a second button (more) can't be one big link, since links can't nest: it becomes a
-    // div whose first button stretches over the whole card, with the second button on top.
-    var two = !!(p.url && p.more && p.more.url);
-    var tag = p.url && !two ? "a" : "div";
-    if (two) classes += " has-links";
     var delay = index % 3 ? ' style="--delay: ' + (index % 3) * 0.05 + 's"' : "";
     var chips = p.chips.map(function (c) {
       return '<li class="chip">' + esc(c) + "</li>";
     }).join("");
+    var links = "";
+    if (p.url) links += iconLink(p.url, p.link, p.title);
+    if (p.more && p.more.url) links += iconLink(p.more.url, p.more.link, p.title);
+    if (!links && p.link) {
+      var note = t("link." + p.link, p.link);
+      links = '<span class="project-icon is-note" role="img" title="' + esc(note) + '" aria-label="' + esc(note) + '">' + ICONS.lock + "</span>";
+    }
     return (
-      "<" + tag + ' class="' + classes + '" data-tags="' + esc(p.tags.join(" ")) + '"' + (p.featured ? " data-featured" : "") + delay +
-      (p.url && !two ? ' href="' + esc(p.url) + '" target="_blank" rel="noopener"' : "") + ">" +
+      '<div class="' + classes + '" data-tags="' + esc(p.tags.join(" ")) + '"' + (p.featured ? " data-featured" : "") + delay + ">" +
       media(p.media) +
       '<div class="project-body">' +
       (p.badge ? '<p class="project-badge">' + esc(p.badge) + "</p>" : "") +
       "<h3>" + esc(p.title) + "</h3>" +
       "<p>" + esc(p.desc) + "</p>" +
       '<div class="project-foot"><ul class="chips">' + chips + "</ul>" +
-      (two
-        ? '<span class="project-links">' +
-          '<a class="project-link project-main" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(t("link." + p.link, p.link)) + " " + ARROW + "</a>" +
-          '<a class="project-link" href="' + esc(p.more.url) + '" target="_blank" rel="noopener">' + esc(t("link." + p.more.link, p.more.link)) + " " + ARROW + "</a>" +
-          "</span>"
-        : p.link ? '<span class="project-link">' + esc(t("link." + p.link, p.link)) + (p.url ? " " + ARROW : "") + "</span>" : "") + "</div>" +
-      "</div></" + tag + ">"
+      (links ? '<span class="project-links">' + links + "</span>" : "") +
+      "</div></div></div>"
     );
   }
+
+  // Desktop cards keep their tags on one line: tags that don't fit whole are hidden rather than cut off
+  var chipObserver = "ResizeObserver" in window
+    ? new ResizeObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var list = entry.target.querySelector(".chips");
+          if (!list) return;
+          var items = list.children;
+          for (var i = 0; i < items.length; i++) items[i].hidden = false;
+          if (getComputedStyle(list).flexWrap !== "nowrap") return;
+          var right = list.getBoundingClientRect().right;
+          for (var j = 0; j < items.length; j++) {
+            if (items[j].getBoundingClientRect().right > right + 0.5) {
+              for (var k = j; k < items.length; k++) items[k].hidden = true;
+              break;
+            }
+          }
+        });
+      })
+    : null;
+  function fitChips() {
+    if (!chipObserver) return;
+    document.querySelectorAll("[data-projects] .project-foot:not([data-fit])").forEach(function (foot) {
+      foot.setAttribute("data-fit", "");
+      chipObserver.observe(foot);
+    });
+  }
+  document.addEventListener("projects:added", fitChips);
 
   document.querySelectorAll("[data-projects]").forEach(function (grid) {
     grid.innerHTML = site.projects.map(function (p, i) {
       return card(localized(p), i, true);
     }).join("");
   });
+  fitChips();
 
   var videoDialog = null;
   document.addEventListener("click", function (e) {
