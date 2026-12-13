@@ -32,27 +32,27 @@ if (!browser) throw new Error("No Edge or Chrome found; set BROWSER=/path/to/bro
 // Same palette and fonts as the site's light theme.
 const html = `<!DOCTYPE html>
 <html><head><meta charset="UTF-8"/>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Playfair+Display:wght@800&display=block"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Playfair+Display:wght@800&display=block"/>
 <style>
   * { box-sizing: border-box; margin: 0; }
   html, body { width: ${WIDTH}px; height: ${HEIGHT}px; overflow: hidden; }
   body {
     display: flex; align-items: center; gap: 64px; padding: 0 64px 0 64px;
     background: radial-gradient(900px 500px at 85% 0%, #fff1e6, transparent 70%), #fbfaf6;
-    color: #1c1a17; font-family: Inter, sans-serif;
+    color: #1c1a17; font-family: Lora, serif;
   }
   img {
     flex-shrink: 0; width: 420px; height: 525px; object-fit: cover; border-radius: 30px;
     box-shadow: 0 2px 4px rgb(40 30 15 / 0.06), 0 30px 60px -24px rgb(40 30 15 / 0.35);
   }
   h1 { font-family: "Playfair Display", serif; font-weight: 800; font-size: 74px; line-height: 1.08; white-space: nowrap; }
-  p { margin-top: 30px; color: #c2410c; font-size: 38px; font-weight: 600; line-height: 1.25; }
+  p { margin-top: 30px; color: #c2410c; font-size: 38px; font-weight: 600; line-height: 1.25; white-space: nowrap; }
 </style></head>
 <body>
   <img src="${pathToFileURL(path.join(REPO, "assets/img/portrait.jpg")).href}" alt=""/>
   <div>
     <h1>Magnus Forbes<br/>Kjær-Rasmussen</h1>
-    <p>Software Engineering</p>
+    <p>Software Engineering Student</p>
   </div>
 </body></html>`;
 
