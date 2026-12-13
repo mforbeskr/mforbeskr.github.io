@@ -2632,11 +2632,10 @@ a .chip {
 }
 
 /* ---------- Hobbies: neon signs on the wall ---------- */
-/* No cards: each hobby is a neon sign hanging straight on the scenery, with its words beside it behind
-   a thin light strip. The sign is three layers (script.js): the unlit glass tube, the coloured glow and
-   the white-hot core. Hover lights the tubes one after another, a soft pool of the
-   sign's colour blooms behind it, the strip and the title light up; touch screens light each sign as
-   it scrolls into view. */
+/* No cards: before hover each hobby is only its words. Hover draws a neon sign into the empty spot
+   beside them (on touch screens also a light strip next to the words): two layers (script.js), the
+   coloured glow and the white-hot core, drawn one tube after another while a soft pool of the sign's
+   colour blooms behind it and the title lights up. Touch screens light each sign as it scrolls into view. */
 @property --lit {
   syntax: "<number>";
   inherits: true;
@@ -2687,10 +2686,9 @@ a .chip {
   stroke-linejoin: round;
 }
 
-/* Unlit: dark glass tubes */
-.hobby-art .art-base * {
-  stroke: color-mix(in srgb, var(--text) 22%, transparent);
-  stroke-width: 3.2;
+/* No glass tubes: the light draws itself in from nothing, without showing the shape first */
+.hobby-art .art-base {
+  display: none;
 }
 
 /* Lit: the gas glows in the sign's colour, with a thin white-hot core down the middle */
@@ -2708,11 +2706,14 @@ a .chip {
   stroke-width: 1.1;
 }
 
+/* Each tube stays invisible until its own turn, so its round end never shows as a dot ahead of time */
 .hobby-art .art-glow *,
 .hobby-art .art-core * {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  transition: stroke-dashoffset 0.5s cubic-bezier(0.6, 0, 0.3, 1) calc(var(--i, 0) * 0.07s);
+  opacity: 0;
+  /* going dark: the tube hides only once it has drawn back */
+  transition: stroke-dashoffset 0.5s cubic-bezier(0.6, 0, 0.3, 1) calc(var(--i, 0) * 0.07s), opacity 0s linear calc(var(--i, 0) * 0.07s + 0.5s);
 }
 
 /* Hidden while unlit: a round line cap would otherwise leave a glowing dot where each tube starts */
@@ -2731,6 +2732,8 @@ a .chip {
 .hobby:is(:hover, :focus-within, .is-lit) .art-glow *,
 .hobby:is(:hover, :focus-within, .is-lit) .art-core * {
   stroke-dashoffset: 0;
+  opacity: 1;
+  transition: stroke-dashoffset 0.5s cubic-bezier(0.6, 0, 0.3, 1) calc(var(--i, 0) * 0.07s), opacity 0s linear calc(var(--i, 0) * 0.07s);
 }
 
 /* Once every tube is lit, the sign hums softly */
@@ -2743,36 +2746,31 @@ a .chip {
   50% { opacity: 0.86; }
 }
 
-/* The words, behind a thin strip that lights up in the sign's colour */
+/* The words */
 .hobby-text {
   position: relative;
-  padding-left: 1.2rem;
 }
 
-.hobby-text::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.2rem;
-  bottom: 0.2rem;
-  width: 2px;
-  border-radius: 2px;
-  background: color-mix(in srgb, var(--text) 14%, transparent);
-}
+/* Touch screens only: the strip lights up beside the words together with the sign */
+@media (hover: none) {
+  .hobby-text {
+    padding-left: 1.2rem;
+  }
 
-.hobby-text::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.2rem;
-  bottom: 0.2rem;
-  width: 2px;
-  border-radius: 2px;
-  background: var(--glow);
-  box-shadow: 0 0 6px var(--glow), 0 0 14px color-mix(in srgb, var(--glow) 60%, transparent);
-  transform: scaleY(var(--lit));
-  transform-origin: top;
-  opacity: var(--lit);
+  .hobby-text::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.2rem;
+    bottom: 0.2rem;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--glow);
+    box-shadow: 0 0 6px var(--glow), 0 0 14px color-mix(in srgb, var(--glow) 60%, transparent);
+    transform: scaleY(var(--lit));
+    transform-origin: top;
+    opacity: var(--lit);
+  }
 }
 
 .hobby h3 {
@@ -2814,10 +2812,6 @@ a .chip {
 /* Light: the glow kept tighter so it reads on a bright page */
 :root[data-theme="light"] .hobby-art .art-glow {
   filter: drop-shadow(0 0 2px var(--glow)) drop-shadow(0 0 7px color-mix(in srgb, var(--glow) 70%, transparent));
-}
-
-:root[data-theme="light"] .hobby-art .art-base * {
-  stroke: color-mix(in srgb, var(--text) 26%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
