@@ -73,11 +73,12 @@
     "rail.portfolio": "Portfolio",
     "rail.hobbies": "Hobbyer",
     "rail.contact": "Kontakt",
-    "home.h1": "Jeg trives i rummet mellem koden og de mennesker, den er bygget til.",
+    "home.hello": "Hej!",
+    "home.motto": "Jeg trives i rummet mellem koden og de mennesker, den er bygget til.",
     "home.lead":
-      'Jeg læser til softwareingeniør på <span data-semester="ordinal">3.</span> semester på VIA University Colleges ' +
-      "fleksible onlinestudie, hvilket giver mig stor frihed i hverdagen. Jeg er glad for full-stack-udvikling og softwarearkitektur, men allermest " +
-      "brænder jeg for at bygge software, der løser reelle behov.",
+      'Mit navn er Magnus Forbes Kjær-Rasmussen, og jeg læser til softwareingeniør på <span data-semester="ordinal">3.</span> semester ' +
+      "på VIA University College. Min årgang er frontrunners for den fleksible onlinestudiemodel, hvilket giver mig stor frihed i hverdagen. " +
+      "Jeg er glad for full-stack-udvikling og softwarearkitektur, men allermest brænder jeg for at bygge software, der løser reelle behov.",
     "home.seeWork": "Se mit arbejde",
     "home.readCv": "Læs mit CV",
     "facts.aria": "Hurtige fakta",
@@ -123,7 +124,7 @@
       "at koden faktisk hænger sammen og virker.",
 
     "work.eyebrow": "Portfolio",
-    "work.title": "Det har jeg bygget",
+    "work.title": "Se hvad jeg har bygget",
     "work.lead": "Apps, hjemmesider, spil samt projekterne fra studiet.",
     "gh.total": "bidrag det seneste år",
     "gh.week": "denne uge",

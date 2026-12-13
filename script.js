@@ -122,6 +122,19 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    // The nav is invisible at the top. On the front page the scenery decides when it frosts over
+    // (when the second scene starts fading in, .scene-onward from scene.js); on pages without
+    // scenery it frosts as soon as you scroll.
+    var bar = document.querySelector(".site-nav");
+    if (bar && !document.querySelector(".scene")) {
+      var frost = function () {
+        bar.classList.toggle("is-solid", window.scrollY > 8);
+      };
+      frost();
+      window.addEventListener("scroll", frost, { passive: true });
+      window.addEventListener("resize", frost);
+    }
+
     var toggle = document.querySelector(".theme-toggle");
     if (toggle) {
       var labelToggle = function () {
@@ -178,6 +191,44 @@
       window.addEventListener("scroll", sweep, { passive: true });
       window.addEventListener("hashchange", sweep);
       window.addEventListener("load", sweep);
+
+      // The hero's "Hello!" writes itself in from the left, wipes off to the right once you scroll
+      // down, and comes back in from the left when you scroll up again (see .hero-hello in style.css).
+      var hello = document.querySelector(".hero-hello");
+      if (hello) {
+        var helloGone = null;
+        var placeHello = function (instant) {
+          // leaves as soon as you start scrolling; a little slack before it comes back, so it
+          // doesn't flicker at the edge
+          var away = window.scrollY > (helloGone ? 8 : 24);
+          if (away === helloGone) return;
+          if (instant) hello.classList.add("no-anim");
+          if (away) {
+            hello.classList.remove("is-written");
+            hello.classList.add("is-gone");
+          } else {
+            if (helloGone) {
+              // back to the left edge unseen, then write in from there
+              hello.classList.add("no-anim");
+              hello.classList.remove("is-gone");
+              void hello.offsetWidth;
+              if (!instant) hello.classList.remove("no-anim");
+            }
+            hello.classList.add("is-written");
+          }
+          if (instant) {
+            void hello.offsetWidth;
+            hello.classList.remove("no-anim");
+          }
+          helloGone = away;
+        };
+        // Opened further down the page: it waits out of sight without playing anything
+        if (window.scrollY > 24) placeHello(true);
+        setTimeout(function () {
+          placeHello(false);
+          window.addEventListener("scroll", function () { placeHello(false); }, { passive: true });
+        }, 250);
+      }
     }
 
     document.addEventListener("pointermove", function (e) {

@@ -105,6 +105,8 @@
         c.el.classList.toggle("is-shown", i < active);
         c.el.classList.toggle("is-covered", i < active - 1);
       });
+      // Past the first scene: the nav frosts over from here on (style.css, .site-nav)
+      root.classList.toggle("scene-onward", active > 1);
     }
 
     // Fully veiled once text fills half the screen.
