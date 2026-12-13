@@ -3606,6 +3606,11 @@ img.cloth-hidden {
   background: linear-gradient(135deg, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.08) 30%, transparent 55%, rgb(181 102 255 / 0.35));
 }
 
+/* Light mode keeps plain white cards: there the ring read as a white chip in the corner of dark pictures */
+:root[data-theme="light"] #work .project::after {
+  display: none;
+}
+
 /* Dark hover: a soft violet edge and inner glow, the counterpart of the orange edge in light mode */
 :root[data-theme="dark"] #work .project:hover {
   border-color: color-mix(in srgb, var(--neon) 55%, transparent);
