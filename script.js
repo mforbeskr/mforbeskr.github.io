@@ -188,52 +188,57 @@
       card.style.setProperty("--my", e.clientY - r.top + "px");
     });
 
-    // Portfolio filters (tagged GitHub repos are added to the same grid later, see render.js)
+    // Portfolio filters (tagged GitHub repos are added to the same grid later, see render.js).
+    // Freelance is the default view and "All" sits last in the row; under any other filter a
+    // button below the grid offers the full list.
     var filters = document.querySelectorAll(".filter");
-    var grid = document.querySelector("[data-projects].is-collapsed");
+    var grid = document.querySelector("#work [data-projects]");
     var showAll = document.querySelector("[data-show-all]");
-    var expanded = false;
     function allProjects() {
       return document.querySelectorAll("[data-projects] .project[data-tags]");
     }
-    // The grid starts with the featured projects; a filter or "Show all" opens it up.
-    function setCollapsed(filtering) {
+    function filterButton(tag) {
+      for (var i = 0; i < filters.length; i++) if (filters[i].dataset.filter === tag) return filters[i];
+      return null;
+    }
+    function updateShowAll(tag) {
       if (!grid || !showAll) return;
-      var more = grid.children.length - grid.querySelectorAll("[data-featured]").length;
-      grid.classList.toggle("is-collapsed", !expanded && !filtering && more > 0);
-      showAll.parentElement.hidden = filtering || more === 0;
-      showAll.setAttribute("aria-expanded", String(expanded));
-      showAll.textContent = expanded
-        ? t("showFewer", "Show fewer")
-        : t("showAll", "Show all {n} projects").replace("{n}", grid.children.length);
-      layoutProjects(filtering);
+      var total = grid.children.length;
+      var shown = Array.prototype.filter.call(grid.children, function (p) {
+        return !p.hidden;
+      }).length;
+      showAll.parentElement.hidden = tag === "all" || shown === total;
+      showAll.textContent = t("showAll", "Show all {n} projects").replace("{n}", total);
     }
     // Mixed card sizes on a 24-column grid (style.css: --span on wide screens, data-wide/data-fill on
-    // two-column screens). With "All", the featured cards keep fixed slots in priority order: 1st biggest
-    // with the 2nd beside it, then 3rd (bottom left), 4th, and the 5th and 6th as an equal pair.
-    // Everything else gets mixed rows of 3 or 4. No card is narrower than 5/24 of the row.
+    // two-column screens). Under "All", the featured cards keep fixed slots in priority order: 1st biggest
+    // with the 2nd beside it, then 3rd (bottom left), 4th, and the 5th and 6th as an equal pair. Under a
+    // filter, the first two cards open as a big pair. Everything else gets mixed rows of 3 or 4.
+    // No card is narrower than 5/24 of the row.
     var FEATURED_SLOTS = [14, 10, 8, 6, 5, 5];
     var ROWS = [[6, 6, 6, 6], [8, 5, 5, 6], [10, 7, 7], [5, 7, 6, 6], [8, 8, 8], [6, 5, 5, 8], [7, 7, 10]];
     var EVEN = [[24], [12, 12], [8, 8, 8], [6, 6, 6, 6]];
-    function layoutProjects(filtering) {
+    function layoutProjects(tag) {
       if (!grid) return;
-      var collapsed = grid.classList.contains("is-collapsed");
       var cards = Array.prototype.filter.call(grid.children, function (p) {
         p.removeAttribute("data-span");
         p.removeAttribute("data-wide");
         p.removeAttribute("data-fill");
         p.style.removeProperty("--span");
-        return !p.hidden && (!collapsed || p.hasAttribute("data-featured"));
+        return !p.hidden;
       });
       var spans = [];
       var i = 0;
-      if (!filtering) {
+      if (tag === "all") {
         while (i < cards.length && i < FEATURED_SLOTS.length && cards[i].hasAttribute("data-featured")) spans.push(FEATURED_SLOTS[i++]);
         // Fewer featured cards than slots (e.g. one was unfeatured): mixed rows for all of them instead
         if (i < FEATURED_SLOTS.length && i < cards.length) {
           spans = [];
           i = 0;
         }
+      } else if (cards.length >= 4) {
+        spans = [14, 10];
+        i = 2;
       }
       for (var row = 0; i < cards.length; row++) {
         var left = cards.length - i;
@@ -254,6 +259,7 @@
       });
       if (halves.length % 2) halves[halves.length - 1].dataset.fill = "";
     }
+    // Projects marked for "All" only carry no filter tags (content.js, render.js), so every filter skips them.
     function applyFilter(btn) {
       var tag = btn.dataset.filter;
       filters.forEach(function (b) {
@@ -263,41 +269,36 @@
         p.hidden = tag !== "all" && p.dataset.tags.split(" ").indexOf(tag) === -1;
       });
       currentFilter = btn;
-      setCollapsed(tag !== "all");
+      updateShowAll(tag);
+      layoutProjects(tag);
     }
     var currentFilter = null;
     // GitHub repos arrive after the page has loaded: filter them and update the count.
     document.addEventListener("projects:added", function () {
       if (currentFilter) applyFilter(currentFilter);
-      else setCollapsed(false);
     });
-    setCollapsed(false);
     if (showAll) {
       showAll.addEventListener("click", function () {
-        var before = showAll.getBoundingClientRect().top;
-        expanded = !expanded;
-        setCollapsed(false);
-        // "Show fewer": the page shrinks above the button, so scroll with it. The button stays under
-        // the pointer, right below the closed-up grid, instead of leaving you far down the page.
-        if (!expanded) {
-          window.scrollBy({ top: showAll.getBoundingClientRect().top - before, behavior: "instant" });
-        }
+        var all = filterButton("all");
+        if (all) all.click();
       });
     }
     // Links elsewhere on the page (like the quick-facts cards) can jump to the portfolio pre-filtered.
     document.querySelectorAll("[data-filter-link]").forEach(function (link) {
       link.addEventListener("click", function () {
-        var btn = document.querySelector('.filter[data-filter="' + link.dataset.filterLink + '"]');
+        var btn = filterButton(link.dataset.filterLink);
         if (btn) btn.click();
       });
     });
 
-    var initialFilter = new URLSearchParams(location.search).get("filter");
+    // The page opens on Freelance; ?filter=all (or another filter) in a link opens that one instead.
+    var DEFAULT_FILTER = "personal";
+    var initialButton = filterButton(new URLSearchParams(location.search).get("filter") || DEFAULT_FILTER) || filterButton(DEFAULT_FILTER);
+    if (initialButton) applyFilter(initialButton);
     filters.forEach(function (btn) {
-      if (btn.dataset.filter === initialFilter) applyFilter(btn);
       btn.addEventListener("click", function () {
         var url = new URL(location.href);
-        if (btn.dataset.filter === "all") url.searchParams.delete("filter");
+        if (btn.dataset.filter === DEFAULT_FILTER) url.searchParams.delete("filter");
         else url.searchParams.set("filter", btn.dataset.filter);
         history.replaceState(null, "", url);
         if (reduceMotion) return applyFilter(btn);
@@ -328,6 +329,31 @@
       });
     });
     var flights = [];
+
+    // Hobby neon signs: each icon is written once in the HTML; here it becomes three layers, the unlit
+    // glass tube, the coloured glow and the white-hot core, and every tube gets its place in the
+    // lighting order (--i). Hover lights a sign; on touch screens it lights as it scrolls into view.
+    document.querySelectorAll(".hobby-art .neon").forEach(function (tube) {
+      Array.prototype.forEach.call(tube.children, function (el, i) {
+        el.style.setProperty("--i", i);
+      });
+      tube.classList.add("art-base");
+      ["art-glow", "art-core"].forEach(function (cls) {
+        var copy = tube.cloneNode(true);
+        copy.setAttribute("class", "neon " + cls);
+        tube.parentNode.appendChild(copy);
+      });
+    });
+    if (window.matchMedia("(hover: none)").matches && "IntersectionObserver" in window) {
+      var signs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) e.target.classList.add("is-lit");
+        });
+      }, { threshold: 0.6 });
+      document.querySelectorAll(".hobby").forEach(function (h) {
+        signs.observe(h);
+      });
+    }
 
     document.querySelectorAll("[data-year]").forEach(function (el) {
       el.textContent = new Date().getFullYear();

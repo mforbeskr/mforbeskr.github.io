@@ -167,6 +167,7 @@
   }
 
   function tagsFor(repo) {
+    if ((site.github.allOnly || []).indexOf(repo.name) !== -1) return [];
     var tags = repo.topics.filter(function (t) {
       return t === "school" || t === "personal" || t === "app";
     });

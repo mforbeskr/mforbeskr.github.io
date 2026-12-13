@@ -10,7 +10,8 @@
  *                          1st biggest, 2nd tall on the right, 3rd and 4th under the 1st, 5th and 6th as a pair
  *                          (script.js layoutProjects); the rest get mixed sizes under "Show all"
  *   wide: true          -> takes two columns
- *   tags                -> used by the filters: personal, school, web, java, csharp, app
+ *   tags                -> used by the filters: personal (shown as "Freelance"), school, web, java, csharp, app;
+ *                          an empty list shows the project under "All" only
  *   url                 -> leave out for a card that isn't a link (e.g. a private repo)
  *   link                -> text next to the arrow, e.g. "Visit", "GitHub", "Play"
  *   more: { link, url } -> a second button next to the first, e.g. a showcase repo
@@ -29,7 +30,8 @@ window.SITE = {
   studyStart: "2025-08-01",
   semesters: 7,
 
-  github: { user: "mforbeskr", topic: "portfolio" },
+  // allOnly: repos shown under "All" only, whatever their topics say
+  github: { user: "mforbeskr", topic: "portfolio", allOnly: ["WoW_Addons", "kattis"] },
 
   studying: {
     3: {
@@ -240,7 +242,7 @@ window.SITE = {
     {
       title: "Kattis Solutions",
       url: "https://github.com/mforbeskr/kattis",
-      tags: ["personal", "java"],
+      tags: [], // shown under "All" only
       desc: "My solutions to algorithmic programming problems from Kattis, practising problem-solving in Java.",
       chips: ["Java", "Algorithms"],
       link: "GitHub",
@@ -248,6 +250,18 @@ window.SITE = {
       da: {
         desc: "Mine løsninger på algoritmiske programmeringsopgaver fra Kattis, som træning i problemløsning i Java.",
         chips: ["Java", "Algoritmer"],
+      },
+    },
+    {
+      title: "WoW Addons",
+      url: "https://github.com/mforbeskr/WoW_Addons",
+      tags: [], // shown under "All" only
+      desc: "Small World of Warcraft addons I build for myself and my friends, like a gear optimiser and a range gauge.",
+      chips: ["Lua", "Addons"],
+      link: "GitHub",
+      media: { type: "tile", name: "WoW Addons", sub: "Lua", colors: ["#1f6f8b", "#0f2a3d"], icon: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>' },
+      da: {
+        desc: "Små World of Warcraft-addons, jeg bygger til mig selv og mine venner, fx en gear-optimizer og en afstandsmåler.",
       },
     },
     {

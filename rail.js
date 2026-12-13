@@ -18,19 +18,8 @@
       a.innerHTML =
         '<span class="rail-text"><span class="rail-label"></span></span><span class="rail-tick" aria-hidden="true"></span>';
       a.querySelector(".rail-label").textContent = section.dataset.rail;
-      // Jump without putting #section in the address, so a copied URL is just the page.
       a.addEventListener("click", function (e) {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        e.preventDefault();
-        var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var far = Math.abs(section.getBoundingClientRect().top) > window.innerHeight * 1.5;
-        if (!section.hasAttribute("tabindex")) section.setAttribute("tabindex", "-1");
-        if (smooth && far) {
-          veilJump(section, i);
-          return;
-        }
-        window.scrollTo({ top: landing(section, i), behavior: smooth ? "smooth" : "instant" });
-        section.focus({ preventScroll: true });
+        go(e, section, i);
       });
       li.appendChild(a);
       list.appendChild(li);
@@ -38,6 +27,31 @@
     });
     nav.appendChild(list);
     document.body.appendChild(nav);
+
+    // Jump without putting #section in the address, so a copied URL is just the page.
+    function go(e, section, i) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var far = Math.abs(section.getBoundingClientRect().top) > window.innerHeight * 1.5;
+      if (!section.hasAttribute("tabindex")) section.setAttribute("tabindex", "-1");
+      if (smooth && far) {
+        veilJump(section, i);
+        return;
+      }
+      window.scrollTo({ top: landing(section, i), behavior: smooth ? "smooth" : "instant" });
+      section.focus({ preventScroll: true });
+    }
+
+    // Links in the page marked data-rail-jump (like "See my work" in the hero) travel like the rail
+    // does and land their section in the same spot.
+    document.querySelectorAll("a[data-rail-jump]").forEach(function (link) {
+      var i = sections.indexOf(document.getElementById((link.getAttribute("href") || "").slice(1)));
+      if (i < 0) return;
+      link.addEventListener("click", function (e) {
+        go(e, sections[i], i);
+      });
+    });
 
     // Long jumps don't glide through the page (that plays every scene change, zoom, reveal and picture
     // on the way). The page fades to its background for a moment, jumps while hidden with all

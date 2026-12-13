@@ -88,7 +88,6 @@
 <div class="page">
     <main id="main">
         <div class="container cv-wrap">
-            <p class="status cv-status reveal" data-i18n="home.status"><span class="status-dot" aria-hidden="true"></span>Open for work, 2-3 days a week</p>
             <article class="cv">
                 <aside class="cv-side reveal" aria-label="Personal details" data-i18n-attr="aria-label:cv.sideAria">
                     <div class="cv-side-inner">
@@ -177,16 +176,15 @@
 
                         <section class="reveal" id="skills" data-rail="Skills" data-i18n-attr="data-rail:rail.skills" aria-labelledby="skills-heading">
                             <h2 id="skills-heading" data-i18n="cv.skills">Technical skills</h2>
-                            <p class="skill-core"><span data-i18n="cv.core">Core stack</span> Java, C#, TypeScript, React, Spring Boot, .NET, PostgreSQL</p>
                             <div class="skill-groups">
                                 <div class="skill-group">
                                     <h3 data-i18n="cv.skillLangs">Programming Languages</h3>
                                     <ul class="skill-words">
-                                        <li>Java</li>
-                                        <li>C#</li>
+                                        <li class="is-core">Java</li>
+                                        <li class="is-core">C#</li>
+                                        <li class="is-core">TypeScript</li>
                                         <li>Python</li>
                                         <li>JavaScript</li>
-                                        <li>TypeScript</li>
                                         <li>PowerShell</li>
                                         <li>HTML5</li>
                                         <li>CSS3</li>
@@ -195,11 +193,11 @@
                                 <div class="skill-group">
                                     <h3 data-i18n="cv.skillWeb">Web &amp; frameworks</h3>
                                     <ul class="skill-words">
-                                        <li>React</li>
+                                        <li class="is-core">React</li>
+                                        <li class="is-core">Spring Boot</li>
+                                        <li class="is-core">.NET</li>
                                         <li>React Native</li>
                                         <li>Expo</li>
-                                        <li>Spring Boot</li>
-                                        <li>.NET</li>
                                         <li>EF Core</li>
                                         <li>ASP.NET Core</li>
                                         <li>Blazor</li>
@@ -211,8 +209,8 @@
                                 <div class="skill-group">
                                     <h3 data-i18n="cv.skillDb">Databases &amp; tools</h3>
                                     <ul class="skill-words">
+                                        <li class="is-core">PostgreSQL</li>
                                         <li>SQL</li>
-                                        <li>PostgreSQL</li>
                                         <li>Supabase</li>
                                         <li>REST APIs</li>
                                         <li>gRPC</li>

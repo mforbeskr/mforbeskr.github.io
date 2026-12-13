@@ -65,7 +65,6 @@
     "github.noDesc": "Ingen beskrivelse endnu.",
     "github.updated": "Opdateret",
     "showAll": "Vis alle {n} projekter",
-    "showFewer": "Vis færre",
 
     "home.title": "Magnus Forbes Kjær-Rasmussen, softwareingeniørstuderende",
     "home.desc": "Magnus Forbes Kjær-Rasmussen, softwareingeniørstuderende på VIA University College, bosat i Hedehusene. Full-stack-, Java- og webudvikling.",
@@ -74,7 +73,6 @@
     "rail.portfolio": "Portfolio",
     "rail.hobbies": "Hobbyer",
     "rail.contact": "Kontakt",
-    "home.status": '<span class="status-dot" aria-hidden="true"></span>Søger job, 2-3 dage om ugen',
     "home.h1": "Jeg trives i rummet mellem koden og de mennesker, den er bygget til.",
     "home.lead":
       'Jeg læser til softwareingeniør på <span data-semester="ordinal">3.</span> semester på VIA University Colleges ' +
@@ -82,12 +80,12 @@
       "brænder jeg for at bygge software, der løser reelle behov.",
     "home.seeWork": "Se mit arbejde",
     "home.readCv": "Læs mit CV",
-    "home.badge": "Softwareingeniør",
     "facts.aria": "Hurtige fakta",
     "facts.fullstack": "Database, API og brugerflade, fra plan til release",
-    "facts.po": "Styrede krav og leverancer på LearnHub",
+    "facts.po": "Kundekontakt og prioritering: en rolle jeg vil udforske mere",
     "facts.freelance": "Hjemmesider til kunder og Tackly, live i begge app-butikker",
 
+    "about.eyebrow": "Om mig",
     "about.title": "Nysgerrig og praktisk.",
     "about.p1":
       "Jeg kan lide at forstå, hvorfor og hvordan ting virker, og bagefter finde ud af, om de kan gøres " +
@@ -124,12 +122,23 @@
       "så jeg (eller en agent) kan samle op præcis, hvor sidste session sluttede. Ansvaret er dog mit, jeg sørger for, " +
       "at koden faktisk hænger sammen og virker.",
 
+    "work.eyebrow": "Portfolio",
+    "work.title": "Det har jeg bygget",
+    "work.lead": "Apps, hjemmesider og spil fra mit eget firma, plus projekterne fra studiet.",
+    "gh.total": "bidrag det seneste år",
+    "gh.week": "denne uge",
+    "gh.best": "dage, længste stribe",
+    "gh.graph": "GitHub-bidragsgraf for det seneste år",
+    "gh.log": "Seneste aktivitet på GitHub",
+    "gh.one": "1 bidrag",
+    "gh.many": "{n} bidrag",
     "filter.aria": "Filtrér projekter",
     "filter.all": "Alle",
-    "filter.personal": "Freelance &amp; personlige",
+    "filter.personal": "Freelance",
     "filter.school": "Skole",
 
     "hobbies.eyebrow": "Hobbyer",
+    "hobbies.title": "Væk fra skærmen",
     "hobby.musicTitle": "Musik",
     "hobby.musicTag": "At lytte og at skabe",
     "hobby.music":
@@ -151,6 +160,8 @@
     "hobby.ball":
       "Basketball og træning holder mig sund og rydder hovedet, især i travle perioder med studier eller arbejde.",
 
+    "contact.eyebrow": "Kontakt",
+    "contact.title": "Lad os tage en snak.",
     "contact.text":
       "Søger I hjælp 2-3 dage om ugen, eller har I brug for en hjemmeside eller en lille app bygget gennem mit " +
       "firma? Jeg hører meget gerne fra jer.",
@@ -175,7 +186,6 @@
     "cv.fluent": "Flydende",
     "cv.good": "Godt",
     "cv.basic": "Grundlæggende",
-    "cv.core": "Kernestack",
     "cv.phone": "Telefon",
     "cv.h1": "Softwareingeniørstuderende",
     "cv.pdf": "Download CV som PDF",
