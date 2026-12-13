@@ -1,9 +1,11 @@
 // Live GitHub activity between the intro and the portfolio: a small contribution graph, a few numbers,
 // and the latest public activity written out like a git log.
 // The graph has no official API, so it comes from github-contributions-api.jogruber.de (reads the public
-// profile, the same count GitHub shows, and allows browsers to ask). The log comes from GitHub's own
-// public events API. Both are kept for a while in the browser session; if neither can be reached the
-// block stays hidden.
+// profile, the same count GitHub shows, and allows browsers to ask). The log comes from activity.json on
+// the activity-data branch, which a GitHub Action (.github/workflows/activity.yml, tools/gen-activity.mjs)
+// rebuilds every 4 hours from the repos themselves, private ones included but unnamed. If that file
+// can't be read, GitHub's public events feed is used instead (it lags and has no private repos).
+// Both are kept for a while in the browser session; if neither can be reached the block stays hidden.
 (function () {
   "use strict";
 
@@ -128,12 +130,14 @@
   // One line per event, in short git-like English (the same in both languages, like a terminal)
   function line(e) {
     var p = e.payload || {};
-    var repo = '<span class="r">' + esc(e.repo.name.split("/").pop()) + "</span>";
+    var hidden = e.private || !e.repo.name;
+    var repo = hidden ? 'a <span class="r">private repo</span>' : '<span class="r">' + esc(e.repo.name.split("/").pop()) + "</span>";
     var verb = function (v) { return '<span class="v">' + v + "</span> "; };
     var hash = function (h) { return '<span class="h">' + esc(h) + "</span>"; };
     var ref = function (r) { return '<span class="b">' + esc(cut(r || "", 26)) + "</span>"; };
     switch (e.type) {
       case "PushEvent":
+        if (p.size > 1) return verb("pushed") + hash(p.size + " commits") + " to " + repo;
         return verb("committed") + hash((p.head || "").slice(0, 7)) + " to " + repo;
       case "PullRequestEvent":
         var pr = hash("#" + p.number);
@@ -144,7 +148,7 @@
       case "PullRequestReviewEvent":
         return verb("reviewed") + "PR " + hash("#" + (p.pull_request ? p.pull_request.number : "")) + " in " + repo;
       case "CreateEvent":
-        if (p.ref_type === "repository") return verb("created") + "repo " + repo;
+        if (p.ref_type === "repository") return verb("created") + (hidden ? repo : "repo " + repo);
         return verb("branched") + ref(p.ref) + " in " + repo;
       case "DeleteEvent":
         return verb("deleted") + ref(p.ref) + " in " + repo;
@@ -183,7 +187,12 @@
   var hour = 36e5;
   Promise.all([
     cached("githubActivity", hour, "https://github-contributions-api.jogruber.de/v4/" + encodeURIComponent(user) + "?y=last").then(showGraph, function () { return false; }),
-    cached("githubEvents", hour / 6, "https://api.github.com/users/" + encodeURIComponent(user) + "/events/public?per_page=40").then(showLog, function () { return false; }),
+    cached("githubLog", hour / 6, "https://raw.githubusercontent.com/" + encodeURIComponent(user) + "/" + encodeURIComponent(user) + ".github.io/activity-data/activity.json")
+      .then(function (data) { return showLog(data.events || []); })
+      .catch(function () { return false; })
+      .then(function (ok) {
+        return ok || cached("githubEvents", hour / 6, "https://api.github.com/users/" + encodeURIComponent(user) + "/events/public?per_page=40").then(showLog, function () { return false; });
+      }),
   ]).then(function (ok) {
     if (!ok[0] && !ok[1]) return;
     box.classList.toggle("no-graph", !ok[0]);

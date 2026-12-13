@@ -12,7 +12,7 @@
     "cloth.js": 8,
     "story.js": 9,
     "render.js": 22,
-    "activity.js": 1,
+    "activity.js": 2,
   };
 
   function url(file) {
