@@ -25,9 +25,22 @@
 
   var here = pageIndex(location.href);
 
-  // A saved choice wins; first-time visitors always start in light mode.
+  // A choice made with the toggle wins; otherwise the page follows the browser/system setting (light or
+  // dark), also when that changes while the page is open. This runs in <head>, before the first paint.
   var savedTheme = store("localStorage", "colorTheme");
-  root.dataset.theme = savedTheme === "dark" ? "dark" : "light";
+  var systemDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function pickTheme() {
+    if (savedTheme === "dark" || savedTheme === "light") return savedTheme;
+    return systemDark && systemDark.matches ? "dark" : "light";
+  }
+  root.dataset.theme = pickTheme();
+  if (systemDark && systemDark.addEventListener) {
+    systemDark.addEventListener("change", function () {
+      if (savedTheme === "dark" || savedTheme === "light") return;
+      root.dataset.theme = pickTheme();
+      document.dispatchEvent(new CustomEvent("theme:changed"));
+    });
+  }
   var t = window.I18N ? window.I18N.t : function (key, english) {
     return english;
   };
@@ -145,10 +158,12 @@
       toggle.addEventListener("click", function () {
         var next = currentTheme() === "dark" ? "light" : "dark";
         root.dataset.theme = next;
+        savedTheme = next;
         store("localStorage", "colorTheme", next);
         labelToggle();
       });
       labelToggle();
+      document.addEventListener("theme:changed", labelToggle);
     }
 
     // Language toggle: it shows the language you'd switch to

@@ -6,7 +6,7 @@
     "style.css": 126,
     "lang.js": 32,
     "content.js": 34,
-    "script.js": 33,
+    "script.js": 34,
     "scene.js": 23,
     "rail.js": 14,
     "cloth.js": 8,
