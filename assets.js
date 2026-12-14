@@ -5,7 +5,7 @@
   var VERSIONS = {
     "style.css": 126,
     "lang.js": 32,
-    "content.js": 35,
+    "content.js": 36,
     "script.js": 34,
     "scene.js": 23,
     "rail.js": 14,

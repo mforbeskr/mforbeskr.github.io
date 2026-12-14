@@ -120,7 +120,7 @@ window.SITE = {
       link: "Showcase",
       media: { type: "video", loop: true, src: "assets/video/rainy-penthouse.mp4", poster: "assets/img/rainy-penthouse.webp", alt: "Rainy Penthouse: a dark penthouse bedroom with a fireplace, neon shelves and rain on the windows over a night skyline", width: 1280, height: 720 },
       da: {
-        desc: "En regnfuld penthouse, jeg selv har designet",
+        desc: "Live baggrund i en hyggelig setting, dagen derpå",
         media: { alt: "Rainy Penthouse: et mørkt penthouse-soveværelse med pejs, neonhylder og regn på ruderne ud mod en skyline om natten" },
       },
     },
