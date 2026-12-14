@@ -111,6 +111,20 @@ window.SITE = {
       },
     },
     {
+      title: "Rainy Penthouse",
+      url: "https://github.com/4bestudio/rainy-penthouse-showcase",
+      tags: ["personal"],
+      badge: "Live wallpaper · Blender",
+      desc: "A rainy penthouse I designed, as a live wallpaper",
+      chips: ["Blender", "Python"],
+      link: "Showcase",
+      media: { type: "video", loop: true, src: "assets/video/rainy-penthouse.mp4", poster: "assets/img/rainy-penthouse.webp", alt: "Rainy Penthouse: a dark penthouse bedroom with a fireplace, neon shelves and rain on the windows over a night skyline", width: 1280, height: 720 },
+      da: {
+        desc: "En regnfuld penthouse, jeg selv har designet",
+        media: { alt: "Rainy Penthouse: et mørkt penthouse-soveværelse med pejs, neonhylder og regn på ruderne ud mod en skyline om natten" },
+      },
+    },
+    {
       title: "Hos Qilej",
       url: "https://www.hosqilej.dk/",
       tags: ["personal", "web"],

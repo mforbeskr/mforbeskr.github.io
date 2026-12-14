@@ -55,11 +55,11 @@
       );
     }
     // Video: the card keeps its cropped poster; the play button opens the full 16:9 film in a dialog,
-    // so nothing is downloaded until someone asks for it.
+    // so nothing is downloaded until someone asks for it. loop: true plays it muted on repeat, without controls.
     if (m.type === "video") {
       return (
         '<div class="project-media has-video"><img src="' + esc(m.poster) + '" alt="' + esc(m.alt) + '" width="' + (m.width || 1280) + '" height="' + (m.height || 720) + '" loading="lazy" decoding="async" />' +
-        '<button type="button" class="play-btn" data-video="' + esc(m.src) + '" data-poster="' + esc(m.poster) + '" data-label="' + esc(m.alt) + '" aria-label="' + esc(t("video.play", "Play video")) + '">' +
+        '<button type="button" class="play-btn" data-video="' + esc(m.src) + '" data-poster="' + esc(m.poster) + '" data-label="' + esc(m.alt) + '"' + (m.loop ? " data-loop" : "") + ' aria-label="' + esc(t("video.play", "Play video")) + '">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></button></div>'
       );
     }
@@ -183,6 +183,10 @@
       video.src = btn.dataset.video;
     }
     video.setAttribute("aria-label", btn.dataset.label);
+    var loop = btn.hasAttribute("data-loop");
+    video.loop = loop;
+    video.muted = loop;
+    video.controls = !loop;
     video.currentTime = 0;
     videoDialog.showModal();
     var playing = video.play();

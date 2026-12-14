@@ -5,13 +5,13 @@
   var VERSIONS = {
     "style.css": 126,
     "lang.js": 32,
-    "content.js": 34,
+    "content.js": 35,
     "script.js": 34,
     "scene.js": 23,
     "rail.js": 14,
     "cloth.js": 8,
     "story.js": 9,
-    "render.js": 24,
+    "render.js": 25,
     "activity.js": 3,
   };
 
