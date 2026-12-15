@@ -3749,8 +3749,6 @@ img.cloth-hidden {
 
 /* ---------- Brand-word hover: a small dark "website" preview (render.js) ---------- */
 .peek {
-  --load: 200ms;
-  --bar: linear-gradient(90deg, #c2410c, #ff6a1a, #fdba74);
   position: fixed;
   top: 0;
   left: 0;
@@ -3769,7 +3767,6 @@ img.cloth-hidden {
 }
 
 :root[data-theme="dark"] .peek {
-  --bar: linear-gradient(90deg, #7c3aed, #b566ff, #e4d3ff);
   background: #0b0910;
   border-color: rgb(181 102 255 / 0.32);
   box-shadow: 0 26px 50px -18px rgb(0 0 0 / 0.9), 0 0 24px -10px rgb(181 102 255 / 0.5);
@@ -3822,34 +3819,6 @@ img.cloth-hidden {
   text-overflow: ellipsis;
 }
 
-/* Loading line under the address bar: fills during the short "load", then fades */
-.peek-progress {
-  height: 2px;
-  background: rgb(255 255 255 / 0.05);
-}
-
-.peek-progress::before {
-  content: "";
-  display: block;
-  width: 0;
-  height: 100%;
-  background: var(--bar);
-}
-
-.peek.is-open .peek-progress::before {
-  width: 100%;
-  transition: width var(--load) cubic-bezier(0.3, 0.7, 0.4, 1);
-}
-
-.peek.is-loaded .peek-progress::before {
-  opacity: 0;
-  transition: opacity 0.25s;
-}
-
-.peek-view {
-  position: relative;
-}
-
 .peek-view .project-media {
   border-bottom-color: rgb(255 255 255 / 0.06);
 }
@@ -3899,38 +3868,6 @@ img.cloth-hidden {
   color: #a9a3b8;
 }
 
-/* Placeholder blocks shown while it "loads" */
-.peek-skeleton {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: grid;
-  grid-template-rows: 1fr auto auto;
-  gap: 0.5rem;
-  padding: 0.8rem 0.85rem 0.9rem;
-  background: inherit;
-  background-color: #111018;
-  transition: opacity 0.18s;
-}
-
-:root[data-theme="dark"] .peek-skeleton {
-  background-color: #0b0910;
-}
-
-.peek-skeleton span {
-  border-radius: 6px;
-  background: #221f2d;
-  height: 10px;
-}
-
-.peek-skeleton span:first-child { height: auto; margin-bottom: 0.3rem; }
-.peek-skeleton span:nth-child(2) { width: 55%; height: 13px; }
-.peek-skeleton span:nth-child(3) { width: 80%; }
-
-.peek.is-loaded .peek-skeleton {
-  opacity: 0;
-}
-
 /* The smaller store card (App Store / Google Play links) */
 .peek.peek-small {
   width: 236px;
@@ -3961,15 +3898,6 @@ img.cloth-hidden {
 
 .peek-store .peek-text {
   padding: 0;
-}
-
-.peek-small .peek-skeleton {
-  grid-template-rows: auto auto;
-  align-content: center;
-}
-
-.peek-small .peek-skeleton span:first-child {
-  display: none;
 }
 
 @media (hover: none) {

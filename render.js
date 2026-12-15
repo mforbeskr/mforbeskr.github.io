@@ -309,12 +309,11 @@
     el.textContent = studying[el.dataset.studying];
   });
 
-  // Hovering a brand word (Hos Qilej, Tackly, LearnHub) "loads" a small dark preview of that site
-  // for 0.15-0.25 s, then shows its picture, name and tagline. Mouse/trackpad and keyboard focus only.
+  // Hovering a brand word (Hos Qilej, Tackly, LearnHub) shows a small dark preview of that site right
+  // away: its picture, name and tagline. Mouse/trackpad and keyboard focus only.
   if (window.matchMedia && window.matchMedia("(hover: hover)").matches) {
     var peek = null;
     var peekLink = null;
-    var peekTimer = 0;
 
     var findProject = function (href) {
       var key = normalizeUrl(href);
@@ -325,9 +324,8 @@
     };
 
     var hidePeek = function () {
-      clearTimeout(peekTimer);
       peekLink = null;
-      if (peek) peek.classList.remove("is-open", "is-loaded");
+      if (peek) peek.classList.remove("is-open");
     };
 
     var placePeek = function (link) {
@@ -392,20 +390,14 @@
       peek.classList.toggle("peek-small", !!store);
       peek.innerHTML =
         '<div class="peek-bar"><span class="peek-dots"><i></i><i></i><i></i></span><span class="peek-url">' + esc(host) + "</span></div>" +
-        '<div class="peek-progress"></div>' +
         '<div class="peek-view">' +
         (store
           ? storeCard(link)
           : media(p.media) + '<div class="peek-text"><strong' + (brand ? ' class="peek-brand-' + brand + '"' : "") + ">" + esc(p.title) + "</strong>" + (p.badge ? "<p>" + esc(p.badge) + "</p>" : "") + "</div>") +
-        '<div class="peek-skeleton"><span></span><span></span><span></span></div></div>';
-      var ms = Math.round(150 + Math.random() * 100);
-      peek.style.setProperty("--load", ms + "ms");
+        "</div>";
       placePeek(link);
-      void peek.offsetWidth; // start the loading line from empty
+      void peek.offsetWidth; // so moving straight to another link fades the card in again
       peek.classList.add("is-open");
-      peekTimer = setTimeout(function () {
-        peek.classList.add("is-loaded");
-      }, ms);
     };
 
     var brandLink = function (e) {
