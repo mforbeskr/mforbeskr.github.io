@@ -3,7 +3,7 @@
 // The graph has no official API, so it comes from github-contributions-api.jogruber.de (reads the public
 // profile, the same count GitHub shows, and allows browsers to ask). The log comes from activity.json on
 // the activity-data branch, which a GitHub Action (.github/workflows/activity.yml, tools/gen-activity.mjs)
-// rebuilds every 4 hours from the repos themselves, private ones included but unnamed. If that file
+// rebuilds every 30 minutes from the repos themselves, private ones included but unnamed. If that file
 // can't be read, GitHub's public events feed is used instead (it lags and has no private repos).
 // Both are kept for a while in the browser session; if neither can be reached the block stays hidden.
 (function () {

@@ -1,4 +1,4 @@
-# Rebuilds activity.json (the "git log --activity" lines on the front page) every 4 hours and puts it
+# Rebuilds activity.json (the "git log --activity" lines on the front page) every 30 minutes and puts it
 # on the activity-data branch, so main and the Pages build are never touched. See tools/gen-activity.mjs.
 # Private repos need a read-only token in the repo secrets: ACTIVITY_TOKEN (and ACTIVITY_TOKEN_ORG for
 # an organization, if the first token is fine-grained). Without them only public activity is found.
@@ -6,7 +6,7 @@ name: Activity
 
 on:
   schedule:
-    - cron: "17 */4 * * *"
+    - cron: "17,47 * * * *" # off the hour: GitHub drops fewer scheduled runs then
   workflow_dispatch:
 
 permissions:

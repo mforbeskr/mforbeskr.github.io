@@ -1,5 +1,5 @@
 // Builds activity.json for the "git log --activity" lines on the front page (activity.js).
-// Run by .github/workflows/activity.yml every 4 hours; the file goes to the activity-data branch.
+// Run by .github/workflows/activity.yml every 30 minutes; the file goes to the activity-data branch.
 // Local test: GITHUB_TOKEN=$(gh auth token) node tools/gen-activity.mjs > activity.json
 //
 // GitHub's public events feed (the old source) can lag by hours and never shows private repos, so this
