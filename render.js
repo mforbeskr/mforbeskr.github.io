@@ -166,6 +166,8 @@
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>' +
         '<video controls controlslist="nodownload" playsinline preload="none"></video>';
       document.body.appendChild(videoDialog);
+      // Films start at half volume; a volume the visitor picks is kept for the rest of the visit
+      videoDialog.querySelector("video").volume = 0.5;
       videoDialog.querySelector(".video-close").addEventListener("click", function () {
         videoDialog.close();
       });
