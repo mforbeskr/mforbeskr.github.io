@@ -6,6 +6,8 @@
 // rebuilds every 30 minutes from the repos themselves, private ones included but unnamed. If that file
 // can't be read, GitHub's public events feed is used instead (it lags and has no private repos).
 // Both are kept for a while in the browser session; if neither can be reached the block stays hidden.
+// While the tab is open and visible it stays live: the log is checked every 10 minutes and the graph
+// every 30, only what changed is redrawn, and the "5m / 2h" ages keep counting.
 (function () {
   "use strict";
 
@@ -45,9 +47,11 @@
   var graph = box.querySelector(".gh-graph");
   var weeks = [];
   var shown = 0;
+  var graphSig = "";
 
   // As many of the latest weeks as fit; the cells keep GitHub's small size
   function draw() {
+    if (!weeks.length) return;
     var gap = 3, cell = 10;
     var n = Math.max(10, Math.min(weeks.length, Math.floor((graph.clientWidth + gap) / (cell + gap))));
     if (n === shown) return;
@@ -78,6 +82,12 @@
       return d.date <= today;
     });
     if (!days.length) return false;
+    // Unchanged since the last look: keep what is drawn
+    var sig = days[0].date + days.map(function (d) { return d.count; }).join(",");
+    if (sig === graphSig) return true;
+    graphSig = sig;
+    shown = 0;
+    weeks = [];
     var week = [];
     days.forEach(function (d) {
       if (noon(d.date).getDay() === 0 && week.length) {
@@ -108,6 +118,7 @@
 
   // ---- The log: public events, newest first, one short line each ----
   var lines = box.querySelector(".gh-lines");
+  var known = null; // the lines on screen, so a refresh can tell which ones are new
 
   function ago(when) {
     var m = Math.max(1, Math.round((Date.now() - new Date(when)) / 6e4));
@@ -181,39 +192,61 @@
         if (l) picked.push({ at: e.created_at, html: l });
       });
     if (!picked.length) return false;
+    var before = known;
+    var changed = !before;
+    known = {};
+    picked.forEach(function (p) {
+      known[p.at + p.html] = true;
+      if (before && !before[p.at + p.html]) changed = true;
+    });
+    if (before && Object.keys(before).length !== picked.length) changed = true;
+    if (!changed) return true;
     var out = picked.reverse().map(function (p, i) {
-      return '<li style="--n:' + i + '"><span class="when">' + ago(p.at) + '</span><span class="what">' + p.html + "</span></li>";
+      var fresh = before && !before[p.at + p.html] ? ' class="is-new"' : "";
+      return "<li" + fresh + ' style="--n:' + i + '"><span class="when" data-at="' + esc(p.at) + '">' + ago(p.at) + '</span><span class="what">' + p.html + "</span></li>";
     });
     lines.innerHTML = out.join("") + '<li class="gh-cursor" style="--n:' + out.length + '"><span class="when"></span><span class="what">$ <i></i></span></li>';
     return true;
   }
 
+  function ages() {
+    Array.prototype.forEach.call(lines.querySelectorAll(".when[data-at]"), function (el) {
+      el.textContent = ago(el.getAttribute("data-at"));
+    });
+  }
+
   var hour = 36e5;
-  Promise.all([
-    cached("githubActivity", hour, "https://github-contributions-api.jogruber.de/v4/" + encodeURIComponent(user) + "?y=last").then(showGraph, function () { return false; }),
-    cached("githubLog", hour / 6, "https://raw.githubusercontent.com/" + encodeURIComponent(user) + "/" + encodeURIComponent(user) + ".github.io/activity-data/activity.json")
+  var GRAPH_EVERY = hour / 2;
+  var LOG_EVERY = hour / 6;
+
+  function getGraph() {
+    return cached("githubActivity", GRAPH_EVERY, "https://github-contributions-api.jogruber.de/v4/" + encodeURIComponent(user) + "?y=last").then(showGraph, function () { return false; });
+  }
+
+  function getLog() {
+    return cached("githubLog", LOG_EVERY, "https://raw.githubusercontent.com/" + encodeURIComponent(user) + "/" + encodeURIComponent(user) + ".github.io/activity-data/activity.json")
       .then(function (data) { return showLog(data.events || []); })
       .catch(function () { return false; })
       .then(function (ok) {
-        return ok || cached("githubEvents", hour / 6, "https://api.github.com/users/" + encodeURIComponent(user) + "/events/public?per_page=40").then(showLog, function () { return false; });
-      }),
-  ]).then(function (ok) {
+        return ok || cached("githubEvents", LOG_EVERY, "https://api.github.com/users/" + encodeURIComponent(user) + "/events/public?per_page=40").then(showLog, function () { return false; });
+      });
+  }
+
+  Promise.all([getGraph(), getLog()]).then(function (ok) {
     if (!ok[0] && !ok[1]) return;
     box.classList.toggle("no-graph", !ok[0]);
     box.classList.toggle("no-log", !ok[1]);
     box.hidden = false;
-    if (ok[0]) {
-      draw();
-      var queued = false;
-      window.addEventListener("resize", function () {
-        if (queued) return;
-        queued = true;
-        setTimeout(function () {
-          queued = false;
-          draw();
-        }, 150);
-      });
-    }
+    draw();
+    var queued = false;
+    window.addEventListener("resize", function () {
+      if (queued) return;
+      queued = true;
+      setTimeout(function () {
+        queued = false;
+        draw();
+      }, 150);
+    });
     // The squares light up week by week and the log types itself out, the first time it comes into view
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (entries) {
@@ -223,5 +256,29 @@
       }, { threshold: 0.3 });
       io.observe(box);
     } else box.classList.add("is-on");
+
+    // Live while the tab is visible; a hidden tab asks for nothing. A failed check keeps what is shown.
+    var next = { graph: Date.now() + GRAPH_EVERY, log: Date.now() + LOG_EVERY };
+    function tick() {
+      if (document.hidden) return;
+      var now = Date.now();
+      if (now >= next.log) {
+        next.log = now + LOG_EVERY;
+        getLog().then(function (ok) {
+          if (ok) box.classList.remove("no-log");
+        });
+      }
+      if (now >= next.graph) {
+        next.graph = now + GRAPH_EVERY;
+        getGraph().then(function (ok) {
+          if (!ok) return;
+          box.classList.remove("no-graph");
+          draw();
+        });
+      }
+      ages();
+    }
+    setInterval(tick, 6e4);
+    document.addEventListener("visibilitychange", tick);
   });
 })();

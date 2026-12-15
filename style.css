@@ -2646,6 +2646,18 @@ a.project-icon:focus-visible {
   transform: none;
 }
 
+/* A line that arrives while the page is open slides in on its own */
+.gh-lines li.is-new {
+  animation: gh-new 0.6s var(--ease-out);
+}
+
+@keyframes gh-new {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+
 .gh-lines .when {
   flex: none;
   width: 2.6em;
@@ -2704,7 +2716,8 @@ a.project-icon:focus-visible {
     transition: none;
   }
 
-  .gh-cursor i {
+  .gh-cursor i,
+  .gh-lines li.is-new {
     animation: none;
   }
 }
