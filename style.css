@@ -3749,7 +3749,7 @@ img.cloth-hidden {
 
 /* ---------- Brand-word hover: a small dark "website" preview (render.js) ---------- */
 .peek {
-  --load: 600ms;
+  --load: 200ms;
   --bar: linear-gradient(90deg, #c2410c, #ff6a1a, #fdba74);
   position: fixed;
   top: 0;
@@ -3910,7 +3910,7 @@ img.cloth-hidden {
   padding: 0.8rem 0.85rem 0.9rem;
   background: inherit;
   background-color: #111018;
-  transition: opacity 0.25s;
+  transition: opacity 0.18s;
 }
 
 :root[data-theme="dark"] .peek-skeleton {

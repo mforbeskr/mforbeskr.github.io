@@ -310,7 +310,7 @@
   });
 
   // Hovering a brand word (Hos Qilej, Tackly, LearnHub) "loads" a small dark preview of that site
-  // for 0.44-0.74 s, then shows its picture, name and tagline. Mouse/trackpad and keyboard focus only.
+  // for 0.15-0.25 s, then shows its picture, name and tagline. Mouse/trackpad and keyboard focus only.
   if (window.matchMedia && window.matchMedia("(hover: hover)").matches) {
     var peek = null;
     var peekLink = null;
@@ -398,7 +398,7 @@
           ? storeCard(link)
           : media(p.media) + '<div class="peek-text"><strong' + (brand ? ' class="peek-brand-' + brand + '"' : "") + ">" + esc(p.title) + "</strong>" + (p.badge ? "<p>" + esc(p.badge) + "</p>" : "") + "</div>") +
         '<div class="peek-skeleton"><span></span><span></span><span></span></div></div>';
-      var ms = Math.round(440 + Math.random() * 300);
+      var ms = Math.round(150 + Math.random() * 100);
       peek.style.setProperty("--load", ms + "ms");
       placePeek(link);
       void peek.offsetWidth; // start the loading line from empty
