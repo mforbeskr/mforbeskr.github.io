@@ -1,4 +1,4 @@
-// Live GitHub activity between the intro and the portfolio: a small contribution graph, a few numbers,
+// Live GitHub activity at the foot of the start screen: a small contribution graph, a few numbers,
 // and the latest public activity written out like a git log.
 // The graph has no official API, so it comes from github-contributions-api.jogruber.de (reads the public
 // profile, the same count GitHub shows, and allows browsers to ask). The log comes from activity.json on
@@ -49,10 +49,11 @@
   var shown = 0;
   var graphSig = "";
 
-  // As many of the latest weeks as fit; the cells keep GitHub's small size
+  // As many of the latest weeks as fit; the cell size and gap come from style.css (--cell, --gap)
   function draw() {
     if (!weeks.length) return;
-    var gap = 3, cell = 10;
+    var css = getComputedStyle(graph);
+    var gap = parseFloat(css.getPropertyValue("--gap")) || 3, cell = parseFloat(css.getPropertyValue("--cell")) || 10;
     var n = Math.max(10, Math.min(weeks.length, Math.floor((graph.clientWidth + gap) / (cell + gap))));
     if (n === shown) return;
     shown = n;

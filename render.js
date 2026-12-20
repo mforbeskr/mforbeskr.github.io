@@ -94,7 +94,7 @@
   // The card itself is not a link (it was unclear where a click went, and the button text crowded the tags):
   // only its icons are, plus the picture of a video card, which plays the film.
   function card(p, index, allowWide) {
-    var classes = "card project spotlight reveal" + (allowWide && p.wide ? " project-featured" : "");
+    var classes = "card project reveal" + (allowWide && p.wide ? " project-featured" : "");
     var delay = index % 3 ? ' style="--delay: ' + (index % 3) * 0.05 + 's"' : "";
     var chips = p.chips.map(function (c) {
       return '<li class="chip">' + esc(c) + "</li>";

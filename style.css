@@ -156,8 +156,8 @@ p {
   top: 0;
   z-index: 50;
   /* Invisible over the intro, so nothing cuts through the scenery. It frosts over (a faint light
-     edge, no border) when the second scene starts fading in (.scene-onward, scene.js), or on pages
-     without scenery as soon as you scroll (.is-solid, script.js). */
+     edge, no border) once the start screen's content slides under it, or on pages without scenery as soon as
+     you scroll (.is-solid, script.js), and stays so past the first scene (.scene-onward, scene.js). */
   background: transparent;
   transition: background-color 0.35s, backdrop-filter 0.35s, -webkit-backdrop-filter 0.35s, box-shadow 0.35s;
   view-transition-name: site-nav;
@@ -556,36 +556,6 @@ a .chip {
   box-shadow: 0 1px 3px rgb(40 30 15 / 0.08), 0 10px 28px -10px rgb(40 30 15 / 0.22);
 }
 
-.card.spotlight {
-  --mx: 50%;
-  --my: 50%;
-}
-
-.card.spotlight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    380px circle at var(--mx) var(--my),
-    color-mix(in srgb, var(--accent) 14%, transparent),
-    transparent 60%
-  );
-  opacity: 0;
-  transition: opacity 0.3s;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.card.spotlight:hover::before {
-  opacity: 1;
-}
-
-/* Light mode: project cards get no cursor spotlight */
-:root[data-theme="light"] .card.project.spotlight:hover::before {
-  opacity: 0;
-}
-
 /* ---------- Home: hero ---------- */
 .hero {
   display: grid;
@@ -595,67 +565,190 @@ a .chip {
   padding-block: clamp(2.5rem, 6vw, 4.75rem) clamp(2rem, 4.5vw, 3.5rem);
 }
 
-/* "Hello!" written in by hand (script.js): the script is uncovered left to right while it glides in
-   from the left, wipes off to the right once you scroll down, and writes itself in again from the
-   left when you scroll back up. Without the scroll effects (no JS, reduced motion) it simply shows.
-   The padding gives the swashes room inside the clip; the negative margin puts the letters back in line. */
-.hero-hello {
-  justify-self: start;
-  width: fit-content;
-  font-family: "Great Vibes", "Segoe Script", cursive;
+/* The intro's heading: the name as the page's monument, then the full name.
+   The letters of the GitHub handle (M, F, K, R = mforbeskr) are picked out in the accent, so the
+   name and @mforbeskr read as one. When the page opens (.is-in on .hero), the name
+   zooms in from the left and skids to a stop, the full name just after.
+   Afterwards the name follows the mouse anywhere on the page: it turns a little around an upright
+   axis through the g of Magnus (--gx) and seesaws on the g, the end nearest the cursor following it
+   up or down (--tz); the full name only slides sideways. The paragraph only fades in, so it reads
+   calmly. Everything waits, hidden, until the fonts are in (.hello-wait). Without JS or with
+   reduced motion it simply shows. */
+.hero-head {
+  margin: 0 0 1.5rem;
+}
+
+.hero-title {
+  margin: 0;
   font-weight: 400;
-  font-size: clamp(3.2rem, 7.5vw, 5.75rem);
   line-height: 1;
-  margin: 0.6rem 0 0.6rem -0.25em;
-  padding: 0.12em 0.4em 0.2em 0.25em;
 }
 
-.reveal-ready .hero-hello {
-  clip-path: inset(0 100% 0 0);
-  transform: translateX(-0.5em);
-  transition: clip-path 0.6s cubic-bezier(0.55, 0, 0.75, 0.3), transform 0.6s cubic-bezier(0.55, 0, 0.75, 0.3);
+.hero-name,
+.hero-surname {
+  display: block;
 }
 
-.reveal-ready .hero-hello.is-written {
-  clip-path: inset(0 0 0 0);
-  transform: none;
-  transition-duration: 1.4s;
-  transition-timing-function: var(--ease-out);
+/* The name: heavy Playfair, set like type cut in 3D: a short solid extrusion down and to the
+   right, no blurred shadow, so the letters stay crisp. It drifts sideways with the mouse in front of
+   the scenery and tilts a little both ways (--tx, --ty from script.js); the full name under it only
+   slides sideways, so the two read as layers. The perspective is for the letters' entrance. */
+.hero-name {
+  width: fit-content;
+  perspective: 900px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(4rem, 8.6vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  color: var(--text);
+  transform-origin: var(--gx, 50%) 50%;
+  transform: perspective(900px) rotateY(calc(var(--tx, 0) * 7deg)) rotateX(calc(var(--ty, 0) * -0.5deg)) rotateZ(calc(var(--tz, 0) * 0.8deg));
 }
 
-.reveal-ready .hero-hello.is-gone {
-  clip-path: inset(0 0 0 100%);
-  transform: translateX(0.6em);
+:root[data-theme="dark"] .hero-name {
+  --ex1: #3a2a5c;
+  --ex2: #2f2250;
+  --ex3: #241a40;
+  color: #f3ecff;
 }
 
-.reveal-ready .hero-hello.no-anim {
-  transition: none;
+.hero-name .hw {
+  text-shadow: 1px 1px 0 var(--ex1), 2px 2px 0 var(--ex1), 3px 3px 0 var(--ex2), 4px 4px 0 var(--ex2), 5px 5px 0 var(--ex3), 6px 6px 0 var(--ex3);
 }
 
-/* The motto after the intro text, just above the buttons: one quiet line of italic Garamond in the
-   theme's accent, orange by day, violet at night. Phones are too narrow for one line, so there it may wrap. */
-.hero-sub {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-style: italic;
-  font-weight: 600;
-  font-size: clamp(1.15rem, 1.75vw, 1.45rem);
-  letter-spacing: 0.015em;
-  line-height: 1.3;
+.hero-surname {
+  width: fit-content;
+  margin-top: 1.35rem;
+  perspective: 900px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 2.7vw, 2.15rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  /* up to 7px to the right; to the left it gives like a rubber band, stretching less the further
+     the mouse goes (about 3px at the right edge), so it never runs far past the M and the paragraph
+     and never stops dead */
+  transform: translateX(calc(max(var(--tx, 0) * -1, 0) * 7px - max(var(--tx, 0), 0) * 7px / (1 + 1.5 * max(var(--tx, 0), 0))));
+}
+
+:root[data-theme="dark"] .hero-surname {
+  --ex1: #3a2a5c;
+  --ex2: #2f2250;
+  color: #e9defd;
+}
+
+.hero-surname .hw {
+  text-shadow: 1px 1px 0 var(--ex1), 2px 2px 0 var(--ex2);
+}
+
+/* The handle's letters */
+.hero-title .gh {
+  color: var(--accent-deep);
+}
+
+:root[data-theme="dark"] .hero-title .gh {
   color: var(--accent);
-  margin: 0 0 1.8rem;
-  white-space: nowrap;
 }
 
-@media (max-width: 600px) {
-  .hero-sub {
-    white-space: normal;
-    text-wrap: balance;
-  }
-}
-
+/* The paragraph, set like a newspaper column: a little smaller, justified and hyphenated, opening
+   with a drop cap in the name's heavy Playfair */
 .hero .lead {
   max-width: none;
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.9rem;
+  font-size: clamp(0.95rem, 1.15vw, 1.02rem);
+  line-height: 1.7;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.hero .lead::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 3.55em;
+  line-height: 0.82;
+  margin: 0.07em 0.1em 0 0;
+  color: var(--text);
+}
+
+/* Each letter keeps its own layer from start to finish (will-change, and resting values that are
+   still transforms and filters), so nothing snaps by a pixel when the animation ends */
+.hw {
+  display: inline-block;
+  white-space: pre;
+}
+
+.reveal-ready .hero .hw {
+  will-change: transform, opacity;
+}
+
+/* The intro, before it plays */
+.hello-wait .hero-head,
+.hello-wait .hero .lead,
+.hello-wait .hero .portrait {
+  visibility: hidden;
+}
+
+
+/* The name zooms in from off the left edge like a cartoon title: leaning back with speed, it skids
+   to a stop just past its place, rocks forward, wobbles and settles. The letters at the front land a
+   beat before the ones behind (--d counts down from the right), so the word bunches up as it brakes. */
+.reveal-ready .hero-name .hw,
+.reveal-ready .hero-surname .hw {
+  opacity: 0;
+  transform-origin: 50% 100%;
+}
+
+@keyframes hero-zoom-in {
+  0% { opacity: 1; transform: translate3d(-100vw, 0, 0) skewX(22deg); filter: blur(5px); animation-timing-function: cubic-bezier(0.2, 0.75, 0.35, 1); }
+  58% { transform: translate3d(0.22em, 0, 0) skewX(-14deg); filter: blur(0); animation-timing-function: ease-in-out; }
+  74% { transform: translate3d(-0.05em, 0, 0) skewX(6deg); animation-timing-function: ease-in-out; }
+  88% { transform: translate3d(0.01em, 0, 0) skewX(-2deg); animation-timing-function: ease-out; }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) skewX(0deg); filter: blur(0); }
+}
+
+.reveal-ready .hero .lead {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.reveal-ready .hero .portrait img {
+  clip-path: inset(10% 10% 10% 10% round 40px);
+  opacity: 0;
+  transform: scale(1.04);
+}
+
+/* ...and as it plays. --d is each letter's start, from script.js */
+.reveal-ready .hero.is-in .hw {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+  transition:
+    opacity 0.45s ease var(--d),
+    transform 0.8s var(--ease-out) var(--d),
+    filter 0.5s ease var(--d);
+}
+
+.reveal-ready .hero.is-in .hero-name .hw,
+.reveal-ready .hero.is-in .hero-surname .hw {
+  transition: none;
+  animation: hero-zoom-in 0.95s var(--d) both;
+}
+
+.reveal-ready .hero.is-in .lead {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.9s ease 1.15s, transform 1s var(--ease-out) 1.15s;
+}
+
+.reveal-ready .hero.is-in .portrait img {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  transform: none;
+  transition: clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s, opacity 0.6s ease 0.3s, transform 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
 }
 
 .portrait {
@@ -710,11 +803,10 @@ a .chip {
 
 @media (max-width: 900px) {
   .hero {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       "title  photo"
       "lead   lead"
-      "sub    sub"
       "cta    cta";
     column-gap: 1.25rem;
     row-gap: 0;
@@ -725,9 +817,10 @@ a .chip {
     display: contents;
   }
 
-  .hero-hello { grid-area: title; align-self: end; }
-  .hero-sub { grid-area: sub; }
-  .hero .lead { grid-area: lead; margin-top: 0.9rem; }
+  .hero-head { grid-area: title; align-self: end; margin-bottom: 0; }
+  .hero-name { font-size: clamp(2.9rem, 14vw, 4rem); }
+  .hero-surname { font-size: clamp(0.95rem, 4.4vw, 1.2rem); margin-top: 0.8rem; }
+  .hero .lead { grid-area: lead; margin-top: 0.9rem; text-align: left; }
   .hero .btn-row { grid-area: cta; }
 
   .portrait {
@@ -1129,17 +1222,85 @@ a .chip {
 }
 
 /* Section titles: the last word swaps to the hero's italic serif, in the accent colour */
-.home-title .word:last-child > span {
-  font-family: "Instrument Serif", Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.12em;
-  line-height: 1;
+/* By day the name and the headings are a newspaper masthead: flat, crisp ink with no edge or shadow.
+   Only the capitals and key words take the accent. */
+:root:not([data-theme="dark"]) :is(.hero-name, .hero-surname, .home-title) {
+  color: #1a1512;
+}
+
+:root:not([data-theme="dark"]) :is(.hero-name, .hero-surname) .hw {
+  text-shadow: none;
+}
+
+:root:not([data-theme="dark"]) .home-title .word:last-child > span {
   color: var(--accent-deep);
 }
 
+/* The section headings are small landmarks, each on one line, with the last word a little taller and
+   in the accent: it turns with the mouse like the name in the intro (--tx, --ty, --tz from story.js).
+   By day they are printed like the name (above).
+   At night they are cut from stone. */
+.home-title {
+  container-type: inline-size;
+  font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+/* Sized down where the column is narrow, so the longest heading still fits on its line */
+.home-title .word {
+  vertical-align: baseline;
+  font-size: min(1em, 7.6cqw);
+}
+
+.home-title .word:last-child {
+  font-size: min(1.2em, 9.1cqw);
+  transform: perspective(700px) rotateY(calc(var(--tx, 0) * 12deg)) rotateX(calc(var(--ty, 0) * -3deg)) rotateZ(calc(var(--tz, 0) * 0.8deg));
+}
+
+/* Night: stone. It is the letters' own background (veins and grain over a lit-from-above gradient),
+   so the depth is stacked hard drop-shadows: a text-shadow would be painted on top of the stone.
+   The padding gives the stone room for descenders; the margin takes it back out of the layout. */
+:root[data-theme="dark"] .home-title {
+  --stone-top: #ffffff;
+  --stone-foot: #b9a6e2;
+  --side1: #57408a;
+  --side2: #3f2d69;
+  --side3: #281b47;
+  --ground: rgb(0 0 0 / 0.65);
+  --veins: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='220'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.045' numOctaves='5' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.25 0 0 0 0 0.25 1.7 0 0 0 -0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='220'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35' numOctaves='5' seed='23'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0 0 0 -0.36'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="dark"] .home-title .word > span {
+  padding: 0.08em 0.06em 0.3em;
+  margin: -0.08em -0.06em -0.3em;
+  background: var(--veins), linear-gradient(var(--stone-top) 22%, var(--stone-foot) 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(1px 1px 0 var(--side1)) drop-shadow(1px 1px 0 var(--side3)) drop-shadow(0 3px 3px var(--ground));
+}
+
+:root[data-theme="dark"] .home-title .word:last-child {
+  --stone-top: #dcc6ff;
+  --stone-foot: #8050dc;
+  --side1: #4b2c8c;
+  --side2: #38206c;
+  --side3: #25134a;
+}
+
 :root[data-theme="dark"] .home-title .word:last-child > span {
-  color: var(--accent);
+  filter:
+    drop-shadow(1px 1px 0 var(--side1)) drop-shadow(1px 1px 0 var(--side2)) drop-shadow(1px 1px 0 var(--side3))
+    drop-shadow(0 4px 4px var(--ground));
+}
+
+/* Kept on its own layer only while it is on screen and turning (story.js) */
+.home-title .word.is-turning {
+  will-change: transform;
 }
 
 .brand-word {
@@ -2435,7 +2596,7 @@ a.project-icon:focus-visible {
 }
 
 /* ---------- Home: live GitHub strip (activity.js) ---------- */
-/* A small glass strip between the intro and the portfolio: a few numbers, the contribution graph at
+/* The strip at the foot of the start screen: a few numbers, the contribution graph at
    GitHub's own size in the site's colours (orange by day, violet neon by night), and the latest public
    activity written out like a git log. The squares come on week by week and the log lines type in the
    first time the strip comes into view. */
@@ -2447,6 +2608,8 @@ a.project-icon:focus-visible {
 
 .gh-card {
   --gh: var(--accent);
+  --cell: 10px;
+  --gap: 3px;
   padding: 0.85rem 1rem 0.95rem;
   border-radius: calc(var(--radius) + 2px);
   background: linear-gradient(160deg, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.18));
@@ -2543,7 +2706,7 @@ a.project-icon:focus-visible {
 .gh-graph {
   display: flex;
   justify-content: flex-end;
-  gap: 3px;
+  gap: var(--gap);
   min-width: 0;
   overflow: hidden;
   align-self: center;
@@ -2551,11 +2714,11 @@ a.project-icon:focus-visible {
 
 .gh-week {
   display: grid;
-  grid-template-columns: 10px;
-  grid-template-rows: 0.9rem repeat(7, 10px);
-  gap: 3px;
+  grid-template-columns: var(--cell);
+  grid-template-rows: 0.9rem repeat(7, var(--cell));
+  gap: var(--gap);
   flex: none;
-  width: 10px;
+  width: var(--cell);
 }
 
 .gh-month {
@@ -2730,6 +2893,236 @@ a.project-icon:focus-visible {
   .gh-link {
     margin-left: 0;
   }
+}
+
+/* ---------- Home: the start screen ---------- */
+/* The first screen holds everything at once, straight on the scenery: the greeting and intro on the
+   left, the portrait on the right, and the live GitHub activity along the foot. The portfolio is its own place, over the edge below (edge.js). */
+.hero-stage {
+  align-content: stretch;
+  overflow-x: clip;
+  padding-block: calc(62px + 1rem) clamp(1.2rem, 4svh, 2.5rem);
+}
+
+.start {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: 100%;
+}
+
+/* A soft wash with no edges, so the text reads calmly on the scenery */
+.start::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -4rem -9rem;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 62%, transparent) 45%, transparent);
+  pointer-events: none;
+}
+
+:root[data-theme="dark"] .start::before {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 50%, transparent) 40%, transparent);
+}
+
+.start .hero {
+  align-self: center;
+  padding-block: 0;
+}
+
+.start .gh-strip {
+  margin: clamp(1.2rem, 2.6vw, 1.8rem) 0 0;
+}
+
+/* On the start screen the strip needs no glass of its own */
+.start .gh-card,
+:root[data-theme="dark"] .start .gh-card {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Where the two sit side by side, a smaller size: smaller squares, and the newest four log lines */
+@media (min-width: 901px) {
+  .start .gh-strip {
+    margin-bottom: clamp(0.5rem, 6svh, 4rem);
+  }
+
+  .start .gh-card {
+    --cell: 9px;
+    --gap: 3px;
+  }
+
+  .start .gh-top {
+    margin-bottom: 0.5rem;
+  }
+
+  .start .gh-log {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.68rem;
+    line-height: 1.55;
+  }
+
+  .start .gh-lines li:nth-last-child(n + 6) {
+    display: none;
+  }
+}
+
+/* Laptops: everything a size down, so the whole start screen fits */
+@media (min-width: 901px) and (max-height: 800px) {
+  .hero-stage {
+    padding-block: calc(62px + 0.4rem) 1rem;
+  }
+
+  .start .hero {
+    grid-template-columns: minmax(0, 1fr) 225px;
+  }
+
+  .start .hero-head {
+    margin-bottom: 0.9rem;
+  }
+
+  .start .hero-name {
+    font-size: 5rem;
+  }
+
+  .start .hero-surname {
+    margin-top: 0.9rem;
+    font-size: 1.6rem;
+  }
+
+  .start .lead {
+    margin-bottom: 1.1rem;
+    line-height: 1.6;
+  }
+
+  .start .btn {
+    padding-block: 0.55rem;
+  }
+
+  .start .gh-strip {
+    margin-top: 1rem;
+  }
+
+  .start .gh-card {
+    --cell: 8px;
+  }
+}
+
+/* Phones: the name is sized to the column beside the photo (about 74vw - 100px), so it never wraps,
+   and both buttons share a line */
+@media (max-width: 900px) {
+  .start .hero-name {
+    font-size: min(4rem, calc((74vw - 100px) / 3.95));
+    white-space: nowrap;
+  }
+
+  .start .hero-surname {
+    font-size: min(1.2rem, calc((74vw - 100px) / 11.8));
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .start .btn-row {
+    gap: 0.5rem;
+  }
+
+  .start .btn {
+    padding: 0.65rem 0.95rem;
+    font-size: 0.88rem;
+  }
+}
+
+/* ---------- Home: one long background ---------- */
+/* From the start screen to the portfolio the two scenes are one picture that follows the scroll
+   (--travel and --mix from scene.js). By day they are two storeys of the same house: the terrace floor,
+   the edge of the slab (--slab), then the ceiling of the room below. At night both look out over the
+   same lake: the waterlines are lined up and the first view melts into the second. */
+.scene {
+  --slab: 6svh;
+}
+
+/* As much room as the pictures need to keep pace with the page between the two sections */
+.floor-edge {
+  height: calc(max(100svh, 56.25vw + 27px) - 100svh + 6svh + 22px);
+}
+
+/* The whole picture, also what a wide screen crops off the top, so the ceiling is there to pass */
+.scene-day {
+  top: auto;
+  height: max(100%, 56.25vw + 27px);
+}
+
+[data-chapter="1"] .scene-day {
+  transform: translate3d(var(--pan, 0px), calc(var(--travel, 0) * -1 * (100% + var(--slab))), 0);
+}
+
+[data-chapter="2"] .scene-day {
+  transform: translate3d(var(--pan, 0px), calc((1 - var(--travel, 0)) * (100% + var(--slab))), 0);
+}
+
+[data-chapter="2"] .scene-day::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: calc(var(--slab) + 1px);
+  /* hard lines: a lit lip, the cut face of the slab, and a dark line where the ceiling starts */
+  background: linear-gradient(#7d6444 0 2px, #fffaf0 2px 7px, #d9c6a8 7px calc(100% - 5px), #4a3420 calc(100% - 5px));
+}
+
+/* Indoors: the room below lies in shade, deepest under the ceiling and out in the corners, and lightest
+   at the window. It falls once you are over the edge (--indoors from scene.js), not while you push. */
+[data-chapter="2"] .scene-day::after,
+[data-chapter="3"] .scene-day::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgb(52 34 18 / 0.34), rgb(52 34 18 / 0.08) 24%, transparent 45%),
+    radial-gradient(75% 80% at 50% 48%, rgb(62 42 24 / 0.1) 30%, rgb(52 34 18 / 0.42));
+  opacity: var(--indoors, 0);
+}
+
+/* The veil behind the text turns to warm shade on the way in, or it would wash the shadow out again;
+   the small labels go a step deeper to stay readable on it */
+:root[data-theme="light"] .scene-dim {
+  background: color-mix(in srgb, #b89a78 calc(var(--indoors, 0) * 11%), var(--bg));
+}
+
+:root[data-theme="light"] .hero-stage ~ .section .eyebrow {
+  color: var(--chip-text);
+}
+
+/* night-1's waterline sits 476px above the foot of the picture, night-2's 482px */
+[data-chapter="1"] .scene-night {
+  transform-origin: 50% 100%;
+  transform: translate3d(var(--pan, 0px), 0, 0) scale(1.0126);
+}
+
+.scene-chapter[data-chapter="2"] {
+  opacity: 1;
+  transition: none;
+}
+
+:root[data-theme="dark"] .scene-chapter[data-chapter="2"] {
+  opacity: var(--mix, 0);
+}
+
+/* Out of sight is not painted */
+.scene.is-above [data-chapter="2"],
+.scene.is-below [data-chapter="1"] {
+  visibility: hidden;
+  transition: none;
+}
+
+/* While edge.js moves the page, nothing else may ease the scroll */
+.is-tipping {
+  scroll-behavior: auto;
 }
 
 /* ---------- Hobbies: neon signs on the wall ---------- */

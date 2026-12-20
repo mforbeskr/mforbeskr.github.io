@@ -3,16 +3,17 @@
 // This file itself has no version: GitHub Pages lets browsers keep it for 10 minutes at most.
 (function () {
   var VERSIONS = {
-    "style.css": 126,
-    "lang.js": 32,
+    "style.css": 186,
+    "lang.js": 38,
     "content.js": 37,
-    "script.js": 34,
-    "scene.js": 23,
+    "script.js": 62,
+    "scene.js": 25,
     "rail.js": 14,
     "cloth.js": 8,
-    "story.js": 9,
-    "render.js": 25,
-    "activity.js": 3,
+    "story.js": 11,
+    "render.js": 26,
+    "activity.js": 4,
+    "edge.js": 5,
   };
 
   function url(file) {

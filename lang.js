@@ -73,10 +73,8 @@
     "rail.portfolio": "Portfolio",
     "rail.hobbies": "Hobbyer",
     "rail.contact": "Kontakt",
-    "home.hello": "Hej!",
-    "home.motto": "Jeg trives i rummet mellem koden og de mennesker, den er bygget til.",
     "home.lead":
-      'Mit navn er Magnus Forbes Kjær-Rasmussen, og jeg læser til softwareingeniør på <span data-semester="ordinal">3.</span> semester ' +
+      'Jeg læser til softwareingeniør på <span data-semester="ordinal">3.</span> semester ' +
       "på VIA University College. Min årgang er frontrunners for den fleksible onlinestudiemodel, hvilket giver mig stor frihed i hverdagen. " +
       "Jeg er glad for hele rejsen fra softwarearkitektur til færdig full-stack-løsning, men min største drivkraft er at bygge digitale produkter, der skaber reel værdi for dem, der bruger dem.",
     "home.seeWork": "Se mit arbejde",

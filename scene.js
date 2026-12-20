@@ -1,5 +1,9 @@
 // Front-page scenery. The landscape stays pinned behind the whole page and changes as you scroll:
 // each [data-scene] marker hands over to the next scene, which fades in over the previous one.
+// The first handover is joined up instead, and follows the scroll all the way from the start screen to
+// the portfolio (--travel, 0 to 1): by day the two pictures are two storeys of one house, and you ride
+// down past the floor edge between them; at night both are the same lake, with their waterlines lined
+// up, and one melts into the other (style.css, "One long background").
 // A scene is a background picture plus a few small layers on a 16:9 frame (tools/scene-markup.mjs):
 // animated effects (stars, mist, falling water) and cut-out foreground pieces, some of which sway
 // gently. No camera moves and no full-screen layers moving at their own pace, so it looks the same
@@ -31,6 +35,8 @@
   // The portfolio rises into the bottom of the hero stage; that overlap doesn't count as text on
   // screen, so the scene stays clear at the very top.
   var stage = document.querySelector(".hero-stage");
+  var work = document.getElementById("work");
+  var bar = document.querySelector(".site-nav");
   var canvas = scene.querySelector(".scene-fx");
   var ctx = canvas && canvas.getContext("2d");
 
@@ -81,6 +87,13 @@
   // ---------- Scroll: which scene and how much veil ----------
   // All positions are measured first and all styles written after, so the browser lays the page out
   // once per frame.
+  function workTop() {
+    var top = parseFloat(getComputedStyle(work).paddingTop) || 0;
+    for (var el = work; el; el = el.offsetParent) top += el.offsetTop;
+    return top;
+  }
+
+  var lastTravel = -1, inside = null, indoors = 0;
   function place() {
     var vh = window.innerHeight;
     var y = window.scrollY;
@@ -94,23 +107,51 @@
       covered += Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, floor));
     });
 
+    // From the foot of the start screen to where the portfolio lands (as in rail.js and edge.js)
+    var travel = 0, tip = 0;
+    if (stage && work) {
+      var from = stage.getBoundingClientRect().bottom + y - vh;
+      var to = workTop() - (bar ? bar.offsetHeight : 0) - 28;
+      var way = Math.max(1, to - Math.max(0, from));
+      travel = Math.max(0, Math.min(1, (y - Math.max(0, from)) / way));
+      tip = Math.min(0.8, (window.edgeReach || 0) * vh / way); // where edge.js tips over
+    }
+
     var next = 1;
     markers.forEach(function (m, i) {
-      if (tops[i] < vh * 0.7) next = Number(m.dataset.scene);
+      var n = Number(m.dataset.scene);
+      if (n === 2 && work ? travel >= 0.5 : tops[i] < vh * 0.7) next = n;
       if (tops[i] < vh * 2.5) load(chapters[Number(m.dataset.scene) - 1]);
     });
     if (next !== active) {
       active = next;
       chapters.forEach(function (c, i) {
         c.el.classList.toggle("is-shown", i < active);
-        c.el.classList.toggle("is-covered", i < active - 1);
+        c.el.classList.toggle("is-covered", i > 0 && i < active - 1);
       });
       // Past the first scene: the nav frosts over from here on (style.css, .site-nav)
       root.classList.toggle("scene-onward", active > 1);
     }
 
-    // Fully veiled once text fills half the screen.
-    scene.style.setProperty("--dim", Math.min(1, (covered / vh) * 2).toFixed(3));
+    if (travel !== lastTravel) {
+      lastTravel = travel;
+      scene.style.setProperty("--travel", travel.toFixed(4));
+      var mix = Math.max(0, Math.min(1, (travel - 0.08) / 0.84));
+      scene.style.setProperty("--mix", (mix * mix * (3 - 2 * mix)).toFixed(4));
+      // The darkness waits for the tipping point: pushing at the edge changes nothing, then it falls
+      // (or lifts, on the way up) during the roll. Which way you are going is settled at either end.
+      if (inside === null) inside = travel >= 0.5;
+      if (travel === 0) inside = false;
+      else if (travel === 1) inside = true;
+      var fall = Math.max(0, Math.min(1, (inside ? travel : travel - tip) / (1 - tip)));
+      indoors = fall * fall * (3 - 2 * fall);
+      scene.style.setProperty("--indoors", indoors.toFixed(4));
+      scene.classList.toggle("is-above", travel === 0);
+      scene.classList.toggle("is-below", travel === 1);
+    }
+
+    // Fully veiled once text fills half the screen, but not before you are over the edge.
+    scene.style.setProperty("--dim", (Math.min(1, (covered / vh) * 2) * (stage && work ? indoors : 1)).toFixed(3));
     scene.style.setProperty("--scrim", (1 - Math.min(1, y / vh)).toFixed(3));
   }
 
@@ -300,6 +341,7 @@
   load(chapters[0]);
   aim();
   place();
+  window.placeScene = place;
 
   if (skipMotion || !ctx) {
     if (canvas) canvas.remove();

@@ -6,6 +6,13 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var nativeTransitions = "onpagereveal" in window;
 
+  // The front page intro stays hidden from the first paint until its fonts are in, so it never
+  // flashes in a stand-in font before it plays (see startIntro below). A safety timer shows it anyway.
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    root.classList.add("hello-wait");
+    setTimeout(function () { root.classList.remove("hello-wait"); }, 3000);
+  }
+
   function store(kind, key, value) {
     try {
       if (value === undefined) return window[kind].getItem(key);
@@ -135,13 +142,14 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    // The nav is invisible at the top. On the front page the scenery decides when it frosts over
-    // (when the second scene starts fading in, .scene-onward from scene.js); on pages without
-    // scenery it frosts as soon as you scroll.
+    // The nav is invisible at the top. On the front page it frosts over once the start screen's content slides
+    // under it (and stays so from the second scene on, .scene-onward from scene.js); on pages
+    // without scenery it frosts as soon as you scroll.
     var bar = document.querySelector(".site-nav");
-    if (bar && !document.querySelector(".scene")) {
+    var start = document.querySelector(".start");
+    if (bar && (start || !document.querySelector(".scene"))) {
       var frost = function () {
-        bar.classList.toggle("is-solid", window.scrollY > 8);
+        bar.classList.toggle("is-solid", start ? start.getBoundingClientRect().top < bar.offsetHeight : window.scrollY > 8);
       };
       frost();
       window.addEventListener("scroll", frost, { passive: true });
@@ -207,52 +215,103 @@
       window.addEventListener("hashchange", sweep);
       window.addEventListener("load", sweep);
 
-      // The hero's "Hello!" writes itself in from the left, wipes off to the right once you scroll
-      // down, and comes back in from the left when you scroll up again (see .hero-hello in style.css).
-      var hello = document.querySelector(".hero-hello");
-      if (hello) {
-        var helloGone = null;
-        var placeHello = function (instant) {
-          // leaves as soon as you start scrolling; a little slack before it comes back, so it
-          // doesn't flicker at the edge
-          var away = window.scrollY > (helloGone ? 8 : 24);
-          if (away === helloGone) return;
-          if (instant) hello.classList.add("no-anim");
-          if (away) {
-            hello.classList.remove("is-written");
-            hello.classList.add("is-gone");
-          } else {
-            if (helloGone) {
-              // back to the left edge unseen, then write in from there
-              hello.classList.add("no-anim");
-              hello.classList.remove("is-gone");
-              void hello.offsetWidth;
-              if (!instant) hello.classList.remove("no-anim");
-            }
-            hello.classList.add("is-written");
-          }
-          if (instant) {
-            void hello.offsetWidth;
-            hello.classList.remove("no-anim");
-          }
-          helloGone = away;
+      // The intro plays once when the page opens (see "The intro's heading" in style.css): every
+      // letter of the heading gets its own start (--d), then .is-in on .hero sets it all going.
+      var hero = document.querySelector(".hero");
+      var heroTitle = hero && hero.querySelector(".hero-title");
+      if (heroTitle) {
+        // Wrap each character in a span, keeping the markup around it (the handle's .gh letters)
+        var splitLetters = function (el, start, step) {
+          var n = 0;
+          (function walk(node) {
+            Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+              if (child.nodeType !== 3) return walk(child);
+              var frag = document.createDocumentFragment();
+              Array.prototype.forEach.call(child.textContent.replace(/\s+/g, " "), function (ch) {
+                var span = document.createElement("span");
+                span.className = "hw";
+                span.style.setProperty("--d", start + n++ * step + "ms");
+                span.textContent = ch;
+                frag.appendChild(span);
+              });
+              child.parentNode.replaceChild(frag, child);
+            });
+          })(el);
         };
-        // Opened further down the page: it waits out of sight without playing anything
-        if (window.scrollY > 24) placeHello(true);
-        setTimeout(function () {
-          placeHello(false);
-          window.addEventListener("scroll", function () { placeHello(false); }, { passive: true });
-        }, 250);
-      }
-    }
+        // The name zooms in as one, but the letters at the front (on the right) land a beat first:
+        // their start counts down from the right. The full name comes just after the name.
+        var nameLetters = Array.from(heroTitle.querySelector(".hero-name").textContent.trim()).length;
+        var surnameLetters = Array.from(heroTitle.querySelector(".hero-surname").textContent.trim()).length;
+        splitLetters(heroTitle.querySelector(".hero-name"), 100 + (nameLetters - 1) * 14, -14);
+        splitLetters(heroTitle.querySelector(".hero-surname"), 250 + (surnameLetters - 1) * 5, -5);
 
-    document.addEventListener("pointermove", function (e) {
-      var card = e.target.closest && e.target.closest(".spotlight");
-      if (!card) return;
-      var r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", e.clientX - r.left + "px");
-      card.style.setProperty("--my", e.clientY - r.top + "px");
-    });
+        var startIntro = function () {
+          if (startIntro.done) return;
+          startIntro.done = true;
+          root.classList.remove("hello-wait");
+          hero.classList.add("is-in");
+        };
+        var fontsIn = document.fonts && document.fonts.load
+          ? Promise.all([
+            document.fonts.load('900 1em "Playfair Display"', "Magnus"),
+            document.fonts.load('800 1em "Playfair Display"', "Forbes"),
+          ])
+          : Promise.resolve();
+        var settle = new Promise(function (resolve) { setTimeout(resolve, 120); });
+        Promise.all([fontsIn, settle]).then(startIntro, startIntro);
+        setTimeout(startIntro, 2500);
+
+        // The name turns with the mouse, anywhere on the page, eased like the scenery behind it:
+        // around an upright axis through the g of Magnus, as if a rod ran down through it, plus a
+        // touch of tilt. The full name under it only slides sideways. --gx places the
+        // axis in each line; style.css turns --tx and --ty into the angles.
+        var nameLine = heroTitle.querySelector(".hero-name");
+        var surnameLine = heroTitle.querySelector(".hero-surname");
+        var placeAxis = function () {
+          var g = nameLine.querySelectorAll(".hw")[2];
+          if (!g) return;
+          var gr = g.getBoundingClientRect();
+          var center = gr.left + gr.width / 2;
+          nameLine.style.setProperty("--gx", (center - nameLine.getBoundingClientRect().left).toFixed(1) + "px");
+          surnameLine.style.setProperty("--gx", (center - surnameLine.getBoundingClientRect().left).toFixed(1) + "px");
+        };
+        placeAxis();
+        window.addEventListener("resize", placeAxis);
+        if (document.fonts) document.fonts.ready.then(placeAxis);
+        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+          // --tz is the seesaw: the end of the name nearest the cursor follows it up or down,
+          // measured from the g, so the word pivots on the g towards wherever the mouse is
+          var tx = 0, ty = 0, tz = 0, x = 0, y = 0, z = 0, tilting = null;
+          var clamp = function (v) { return Math.max(-1, Math.min(1, v)); };
+          var tilt = function () {
+            x += (tx - x) * 0.06;
+            y += (ty - y) * 0.06;
+            z += (tz - z) * 0.06;
+            heroTitle.style.setProperty("--tx", x.toFixed(4));
+            heroTitle.style.setProperty("--ty", y.toFixed(4));
+            heroTitle.style.setProperty("--tz", z.toFixed(4));
+            tilting = Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(tz - z) > 0.001 ? requestAnimationFrame(tilt) : null;
+          };
+          window.addEventListener("pointermove", function (e) {
+            if (e.pointerType !== "mouse") return;
+            tx = (e.clientX / window.innerWidth) * 2 - 1;
+            ty = (e.clientY / window.innerHeight) * 2 - 1;
+            var g = nameLine.querySelectorAll(".hw")[2];
+            if (g) {
+              var gr = g.getBoundingClientRect();
+              // measured to each screen edge, so a far corner is the same full tip on every side
+              // (the g sits high and to the left, so a plain screen measure overtipped down-right)
+              var gx = gr.left + gr.width / 2, gy = gr.top + gr.height / 2;
+              var dx = clamp((e.clientX - gx) / Math.max(1, e.clientX > gx ? window.innerWidth - gx : gx));
+              var dy = clamp((e.clientY - gy) / Math.max(1, e.clientY > gy ? window.innerHeight - gy : gy));
+              tz = dx * dy;
+            }
+            if (!tilting) tilting = requestAnimationFrame(tilt);
+          }, { passive: true });
+        }
+      }
+
+    }
 
     // Portfolio filters (tagged GitHub repos are added to the same grid later, see render.js).
     // Freelance is the default view and "All" sits last in the row; under any other filter a
