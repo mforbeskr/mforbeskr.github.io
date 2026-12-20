@@ -594,6 +594,9 @@ a .chip {
    the scenery and tilts a little both ways (--tx, --ty from script.js); the full name under it only
    slides sideways, so the two read as layers. The perspective is for the letters' entrance. */
 .hero-name {
+  --ex1: #d8cdbd;
+  --ex2: #c7b9a4;
+  --ex3: #b5a58c;
   width: fit-content;
   perspective: 900px;
   font-family: var(--font-display);
@@ -618,6 +621,8 @@ a .chip {
 }
 
 .hero-surname {
+  --ex1: #d8cdbd;
+  --ex2: #c2b39c;
   width: fit-content;
   margin-top: 1.35rem;
   perspective: 900px;
@@ -1222,25 +1227,13 @@ a .chip {
 }
 
 /* Section titles: the last word swaps to the hero's italic serif, in the accent colour */
-/* By day the name and the headings are a newspaper masthead: flat, crisp ink with no edge or shadow.
-   Only the capitals and key words take the accent. */
-:root:not([data-theme="dark"]) :is(.hero-name, .hero-surname, .home-title) {
-  color: #1a1512;
-}
-
-:root:not([data-theme="dark"]) :is(.hero-name, .hero-surname) .hw {
-  text-shadow: none;
-}
-
-:root:not([data-theme="dark"]) .home-title .word:last-child > span {
-  color: var(--accent-deep);
-}
-
-/* The section headings are small landmarks, each on one line, with the last word a little taller and
-   in the accent: it turns with the mouse like the name in the intro (--tx, --ty, --tz from story.js).
-   By day they are printed like the name (above).
-   At night they are cut from stone. */
+/* The section headings are the intro's name in small: the same heavy Playfair with the same short
+   solid side, each on one line. The last word is a little taller and in the accent, and turns with
+   the mouse like the name (--tx, --ty, --tz from story.js). */
 .home-title {
+  --ex1: #d8cdbd;
+  --ex2: #c7b9a4;
+  --ex3: #b5a58c;
   container-type: inline-size;
   font-size: clamp(1.5rem, 2.5vw, 1.9rem);
   font-weight: 900;
@@ -1260,42 +1253,24 @@ a .chip {
   transform: perspective(700px) rotateY(calc(var(--tx, 0) * 12deg)) rotateX(calc(var(--ty, 0) * -3deg)) rotateZ(calc(var(--tz, 0) * 0.8deg));
 }
 
-/* Night: stone. It is the letters' own background (veins and grain over a lit-from-above gradient),
-   so the depth is stacked hard drop-shadows: a text-shadow would be painted on top of the stone.
-   The padding gives the stone room for descenders; the margin takes it back out of the layout. */
+.home-title .word > span {
+  text-shadow: 1px 1px 0 var(--ex1), 2px 2px 0 var(--ex2);
+}
+
+.home-title .word:last-child > span {
+  color: var(--accent-deep);
+  text-shadow: 1px 1px 0 var(--ex1), 2px 2px 0 var(--ex2), 3px 3px 0 var(--ex3);
+}
+
 :root[data-theme="dark"] .home-title {
-  --stone-top: #ffffff;
-  --stone-foot: #b9a6e2;
-  --side1: #57408a;
-  --side2: #3f2d69;
-  --side3: #281b47;
-  --ground: rgb(0 0 0 / 0.65);
-  --veins: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='220'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.045' numOctaves='5' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.25 0 0 0 0 0.25 1.7 0 0 0 -0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='220'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35' numOctaves='5' seed='23'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0 0 0 -0.36'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
-}
-
-:root[data-theme="dark"] .home-title .word > span {
-  padding: 0.08em 0.06em 0.3em;
-  margin: -0.08em -0.06em -0.3em;
-  background: var(--veins), linear-gradient(var(--stone-top) 22%, var(--stone-foot) 80%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  text-shadow: none;
-  filter: drop-shadow(1px 1px 0 var(--side1)) drop-shadow(1px 1px 0 var(--side3)) drop-shadow(0 3px 3px var(--ground));
-}
-
-:root[data-theme="dark"] .home-title .word:last-child {
-  --stone-top: #dcc6ff;
-  --stone-foot: #8050dc;
-  --side1: #4b2c8c;
-  --side2: #38206c;
-  --side3: #25134a;
+  --ex1: #3a2a5c;
+  --ex2: #2f2250;
+  --ex3: #241a40;
+  color: #f3ecff;
 }
 
 :root[data-theme="dark"] .home-title .word:last-child > span {
-  filter:
-    drop-shadow(1px 1px 0 var(--side1)) drop-shadow(1px 1px 0 var(--side2)) drop-shadow(1px 1px 0 var(--side3))
-    drop-shadow(0 4px 4px var(--ground));
+  color: var(--accent);
 }
 
 /* Kept on its own layer only while it is on screen and turning (story.js) */
@@ -3071,8 +3046,11 @@ a.project-icon:focus-visible {
   position: absolute;
   inset: auto 0 100%;
   height: calc(var(--slab) + 1px);
-  /* hard lines: a lit lip, the cut face of the slab, and a dark line where the ceiling starts */
-  background: linear-gradient(#7d6444 0 2px, #fffaf0 2px 7px, #d9c6a8 7px calc(100% - 5px), #4a3420 calc(100% - 5px));
+  z-index: 1;
+  /* the lit lip of the terrace floor, the plain face of the slab, and a thin crease where the ceiling starts */
+  background: linear-gradient(#7d6444 0 1px, #fffaf0 1px 6px, #d9c6a8 6px calc(100% - 1px), #8a6a48 calc(100% - 1px));
+  /* its soft shadow on the planks */
+  box-shadow: 0 6px 12px -2px rgb(62 38 16 / 0.35);
 }
 
 /* Indoors: the room below lies in shade, deepest under the ceiling and out in the corners, and lightest

@@ -134,6 +134,15 @@
     "focus": 0.5,
     "layers": [
       {
+        "src": "day-3-ceiling.webp",
+        "box": [
+          0,
+          0,
+          2560,
+          124
+        ]
+      },
+      {
         "src": "day-3-sparkle.svg",
         "box": [
           919,
