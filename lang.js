@@ -121,6 +121,17 @@
       "så jeg (eller en agent) kan samle op præcis hvor sidste session sluttede. Ansvaret er dog mit. Jeg sørger for, " +
       "at koden faktisk hænger sammen og virker.",
 
+    "rail.trainee": "Trainee",
+    "trainee.eyebrow": "Trainee",
+    "trainee.title": "Jeg søger en traineeplads",
+    "trainee.lead": "Jeg vil gerne et sted hen med rigtige opgaver, gerne lidt over mit niveau, så jeg lærer hurtigere, end jeg ville af studiet alene.",
+    "trainee.jobTitle": "Studiejob",
+    "trainee.job": "Jobbet er bisagen. I har mig et par timer om ugen rundt om min undervisning.",
+    "trainee.meTitle": "Trainee",
+    "trainee.me": "Studiet er bisagen. Jeg er hos jer flere dage om ugen og lægger studiet rundt om jer.",
+    "trainee.note": "Min undervisning er online, og det er det, der får det til at gå op. Nysgerrig på, hvordan en uge ser ud? Så spørg bare.",
+    "trainee.cta": "Lad os tage en snak",
+
     "work.eyebrow": "Portfolio",
     "work.title": "Se hvad jeg har bygget",
     "work.lead": "Apps, hjemmesider, spil samt projekterne fra studiet.",

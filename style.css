@@ -565,100 +565,31 @@ a .chip {
   padding-block: clamp(2.5rem, 6vw, 4.75rem) clamp(2rem, 4.5vw, 3.5rem);
 }
 
-/* The intro's heading: the name as the page's monument, then the full name.
-   The letters of the GitHub handle (M, F, K, R = mforbeskr) are picked out in the accent, so the
-   name and @mforbeskr read as one. When the page opens (.is-in on .hero), the name
-   zooms in from the left and skids to a stop, the full name just after.
-   Afterwards the name follows the mouse anywhere on the page: it turns a little around an upright
-   axis through the g of Magnus (--gx) and seesaws on the g, the end nearest the cursor following it
-   up or down (--tz); the full name only slides sideways. The paragraph only fades in, so it reads
-   calmly. Everything waits, hidden, until the fonts are in (.hello-wait). Without JS or with
+/* The intro's heading: just the name, small and plain (letter-spaced capitals in the accent), so
+   the paragraph under it does the talking. When the page opens (.is-in on .hero) it fades in with
+   the paragraph. Everything waits, hidden, until the fonts are in (.hello-wait). Without JS or with
    reduced motion it simply shows. */
 .hero-head {
-  margin: 0 0 1.5rem;
+  margin: 0 0 1rem;
 }
 
 .hero-title {
   margin: 0;
-  font-weight: 400;
-  line-height: 1;
-}
-
-.hero-name,
-.hero-surname {
-  display: block;
-}
-
-/* The name: heavy Playfair, set like type cut in 3D: a short solid extrusion down and to the
-   right, no blurred shadow, so the letters stay crisp. It drifts sideways with the mouse in front of
-   the scenery and tilts a little both ways (--tx, --ty from script.js); the full name under it only
-   slides sideways, so the two read as layers. The perspective is for the letters' entrance. */
-.hero-name {
-  --ex1: #d8cdbd;
-  --ex2: #c7b9a4;
-  --ex3: #b5a58c;
-  width: fit-content;
-  perspective: 900px;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(4rem, 8.6vw, 7rem);
-  line-height: 0.95;
-  letter-spacing: 0.01em;
-  color: var(--text);
-  transform-origin: var(--gx, 50%) 50%;
-  transform: perspective(900px) rotateY(calc(var(--tx, 0) * 7deg)) rotateX(calc(var(--ty, 0) * -0.5deg)) rotateZ(calc(var(--tz, 0) * 0.8deg));
-}
-
-:root[data-theme="dark"] .hero-name {
-  --ex1: #3a2a5c;
-  --ex2: #2f2250;
-  --ex3: #241a40;
-  color: #f3ecff;
-}
-
-.hero-name .hw {
-  text-shadow: 1px 1px 0 var(--ex1), 2px 2px 0 var(--ex1), 3px 3px 0 var(--ex2), 4px 4px 0 var(--ex2), 5px 5px 0 var(--ex3), 6px 6px 0 var(--ex3);
-}
-
-.hero-surname {
-  --ex1: #d8cdbd;
-  --ex2: #c2b39c;
-  width: fit-content;
-  margin-top: 1.35rem;
-  perspective: 900px;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(1.5rem, 2.7vw, 2.15rem);
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-  color: var(--text);
-  /* up to 7px to the right; to the left it gives like a rubber band, stretching less the further
-     the mouse goes (about 3px at the right edge), so it never runs far past the M and the paragraph
-     and never stops dead */
-  transform: translateX(calc(max(var(--tx, 0) * -1, 0) * 7px - max(var(--tx, 0), 0) * 7px / (1 + 1.5 * max(var(--tx, 0), 0))));
-}
-
-:root[data-theme="dark"] .hero-surname {
-  --ex1: #3a2a5c;
-  --ex2: #2f2250;
-  color: #e9defd;
-}
-
-.hero-surname .hw {
-  text-shadow: 1px 1px 0 var(--ex1), 2px 2px 0 var(--ex2);
-}
-
-/* The handle's letters */
-.hero-title .gh {
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--accent-deep);
 }
 
-:root[data-theme="dark"] .hero-title .gh {
+:root[data-theme="dark"] .hero-title {
   color: var(--accent);
 }
 
 /* The paragraph, set like a newspaper column: a little smaller, justified and hyphenated, opening
-   with a drop cap in the name's heavy Playfair */
+   with a drop cap in heavy Playfair */
 .hero .lead {
   max-width: none;
   margin-bottom: 1.9rem;
@@ -679,17 +610,6 @@ a .chip {
   color: var(--text);
 }
 
-/* Each letter keeps its own layer from start to finish (will-change, and resting values that are
-   still transforms and filters), so nothing snaps by a pixel when the animation ends */
-.hw {
-  display: inline-block;
-  white-space: pre;
-}
-
-.reveal-ready .hero .hw {
-  will-change: transform, opacity;
-}
-
 /* The intro, before it plays */
 .hello-wait .hero-head,
 .hello-wait .hero .lead,
@@ -697,24 +617,7 @@ a .chip {
   visibility: hidden;
 }
 
-
-/* The name zooms in from off the left edge like a cartoon title: leaning back with speed, it skids
-   to a stop just past its place, rocks forward, wobbles and settles. The letters at the front land a
-   beat before the ones behind (--d counts down from the right), so the word bunches up as it brakes. */
-.reveal-ready .hero-name .hw,
-.reveal-ready .hero-surname .hw {
-  opacity: 0;
-  transform-origin: 50% 100%;
-}
-
-@keyframes hero-zoom-in {
-  0% { opacity: 1; transform: translate3d(-100vw, 0, 0) skewX(22deg); filter: blur(5px); animation-timing-function: cubic-bezier(0.2, 0.75, 0.35, 1); }
-  58% { transform: translate3d(0.22em, 0, 0) skewX(-14deg); filter: blur(0); animation-timing-function: ease-in-out; }
-  74% { transform: translate3d(-0.05em, 0, 0) skewX(6deg); animation-timing-function: ease-in-out; }
-  88% { transform: translate3d(0.01em, 0, 0) skewX(-2deg); animation-timing-function: ease-out; }
-  100% { opacity: 1; transform: translate3d(0, 0, 0) skewX(0deg); filter: blur(0); }
-}
-
+.reveal-ready .hero .hero-head,
 .reveal-ready .hero .lead {
   opacity: 0;
   transform: translateY(10px);
@@ -726,27 +629,16 @@ a .chip {
   transform: scale(1.04);
 }
 
-/* ...and as it plays. --d is each letter's start, from script.js */
-.reveal-ready .hero.is-in .hw {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-  filter: blur(0);
-  transition:
-    opacity 0.45s ease var(--d),
-    transform 0.8s var(--ease-out) var(--d),
-    filter 0.5s ease var(--d);
-}
-
-.reveal-ready .hero.is-in .hero-name .hw,
-.reveal-ready .hero.is-in .hero-surname .hw {
-  transition: none;
-  animation: hero-zoom-in 0.95s var(--d) both;
-}
-
+/* ...and as it plays */
+.reveal-ready .hero.is-in .hero-head,
 .reveal-ready .hero.is-in .lead {
   opacity: 1;
   transform: none;
-  transition: opacity 0.9s ease 1.15s, transform 1s var(--ease-out) 1.15s;
+  transition: opacity 0.9s ease 0.15s, transform 1s var(--ease-out) 0.15s;
+}
+
+.reveal-ready .hero.is-in .lead {
+  transition-delay: 0.3s;
 }
 
 .reveal-ready .hero.is-in .portrait img {
@@ -823,8 +715,6 @@ a .chip {
   }
 
   .hero-head { grid-area: title; align-self: end; margin-bottom: 0; }
-  .hero-name { font-size: clamp(2.9rem, 14vw, 4rem); }
-  .hero-surname { font-size: clamp(0.95rem, 4.4vw, 1.2rem); margin-top: 0.8rem; }
   .hero .lead { grid-area: lead; margin-top: 0.9rem; text-align: left; }
   .hero .btn-row { grid-area: cta; }
 
@@ -1227,9 +1117,8 @@ a .chip {
 }
 
 /* Section titles: the last word swaps to the hero's italic serif, in the accent colour */
-/* The section headings are the intro's name in small: the same heavy Playfair with the same short
-   solid side, each on one line. The last word is a little taller and in the accent, and turns with
-   the mouse like the name (--tx, --ty, --tz from story.js). */
+/* The section headings: heavy Playfair with a short solid side, each on one line. The last word is
+   a little taller and in the accent, and turns with the mouse (--tx, --ty, --tz from story.js). */
 .home-title {
   --ex1: #d8cdbd;
   --ex2: #c7b9a4;
@@ -2961,15 +2850,6 @@ a.project-icon:focus-visible {
     margin-bottom: 0.9rem;
   }
 
-  .start .hero-name {
-    font-size: 5rem;
-  }
-
-  .start .hero-surname {
-    margin-top: 0.9rem;
-    font-size: 1.6rem;
-  }
-
   .start .lead {
     margin-bottom: 1.1rem;
     line-height: 1.6;
@@ -2985,20 +2865,6 @@ a.project-icon:focus-visible {
 
   .start .gh-card {
     --cell: 8px;
-  }
-}
-
-/* Phones: the name is sized to the column beside the photo (about 74vw - 100px), so it never wraps,
-   and both buttons share a line */
-@media (max-width: 900px) {
-  .start .hero-name {
-    font-size: min(4rem, calc((74vw - 100px) / 3.95));
-    white-space: nowrap;
-  }
-
-  .start .hero-surname {
-    font-size: min(1.2rem, calc((74vw - 100px) / 11.8));
-    white-space: nowrap;
   }
 }
 
@@ -4298,4 +4164,49 @@ img.cloth-hidden {
 .is-jumping *::before,
 .is-jumping *::after {
   transition: none !important;
+}
+
+/* ---------- Home: trainee (a student job and a trainee spot, side by side) ---------- */
+.trainee-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.85rem, 2vw, 1.25rem);
+  max-width: 760px;
+}
+
+.trainee-card {
+  padding: 1.15rem 1.3rem 1.25rem;
+}
+
+.trainee-card h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.trainee-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.trainee-card.is-me,
+:root[data-theme="dark"] .trainee-card.is-me {
+  border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+}
+
+.trainee-card.is-me h3 {
+  color: var(--accent);
+}
+
+.trainee-note {
+  margin: 1.5rem 0 1.25rem;
+  max-width: 56ch;
+}
+
+@media (max-width: 600px) {
+  .trainee-compare {
+    grid-template-columns: 1fr;
+  }
 }

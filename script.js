@@ -215,36 +215,11 @@
       window.addEventListener("hashchange", sweep);
       window.addEventListener("load", sweep);
 
-      // The intro plays once when the page opens (see "The intro's heading" in style.css): every
-      // letter of the heading gets its own start (--d), then .is-in on .hero sets it all going.
+      // The intro plays once when the page opens (see "The intro's heading" in style.css): .is-in on
+      // .hero fades the name, the paragraph and the portrait in, once the paragraph's drop cap font
+      // is in so nothing flashes in a stand-in font.
       var hero = document.querySelector(".hero");
-      var heroTitle = hero && hero.querySelector(".hero-title");
-      if (heroTitle) {
-        // Wrap each character in a span, keeping the markup around it (the handle's .gh letters)
-        var splitLetters = function (el, start, step) {
-          var n = 0;
-          (function walk(node) {
-            Array.prototype.slice.call(node.childNodes).forEach(function (child) {
-              if (child.nodeType !== 3) return walk(child);
-              var frag = document.createDocumentFragment();
-              Array.prototype.forEach.call(child.textContent.replace(/\s+/g, " "), function (ch) {
-                var span = document.createElement("span");
-                span.className = "hw";
-                span.style.setProperty("--d", start + n++ * step + "ms");
-                span.textContent = ch;
-                frag.appendChild(span);
-              });
-              child.parentNode.replaceChild(frag, child);
-            });
-          })(el);
-        };
-        // The name zooms in as one, but the letters at the front (on the right) land a beat first:
-        // their start counts down from the right. The full name comes just after the name.
-        var nameLetters = Array.from(heroTitle.querySelector(".hero-name").textContent.trim()).length;
-        var surnameLetters = Array.from(heroTitle.querySelector(".hero-surname").textContent.trim()).length;
-        splitLetters(heroTitle.querySelector(".hero-name"), 100 + (nameLetters - 1) * 14, -14);
-        splitLetters(heroTitle.querySelector(".hero-surname"), 250 + (surnameLetters - 1) * 5, -5);
-
+      if (hero) {
         var startIntro = function () {
           if (startIntro.done) return;
           startIntro.done = true;
@@ -252,65 +227,12 @@
           hero.classList.add("is-in");
         };
         var fontsIn = document.fonts && document.fonts.load
-          ? Promise.all([
-            document.fonts.load('900 1em "Playfair Display"', "Magnus"),
-            document.fonts.load('800 1em "Playfair Display"', "Forbes"),
-          ])
+          ? document.fonts.load('900 1em "Playfair Display"', "IJ")
           : Promise.resolve();
         var settle = new Promise(function (resolve) { setTimeout(resolve, 120); });
         Promise.all([fontsIn, settle]).then(startIntro, startIntro);
         setTimeout(startIntro, 2500);
-
-        // The name turns with the mouse, anywhere on the page, eased like the scenery behind it:
-        // around an upright axis through the g of Magnus, as if a rod ran down through it, plus a
-        // touch of tilt. The full name under it only slides sideways. --gx places the
-        // axis in each line; style.css turns --tx and --ty into the angles.
-        var nameLine = heroTitle.querySelector(".hero-name");
-        var surnameLine = heroTitle.querySelector(".hero-surname");
-        var placeAxis = function () {
-          var g = nameLine.querySelectorAll(".hw")[2];
-          if (!g) return;
-          var gr = g.getBoundingClientRect();
-          var center = gr.left + gr.width / 2;
-          nameLine.style.setProperty("--gx", (center - nameLine.getBoundingClientRect().left).toFixed(1) + "px");
-          surnameLine.style.setProperty("--gx", (center - surnameLine.getBoundingClientRect().left).toFixed(1) + "px");
-        };
-        placeAxis();
-        window.addEventListener("resize", placeAxis);
-        if (document.fonts) document.fonts.ready.then(placeAxis);
-        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-          // --tz is the seesaw: the end of the name nearest the cursor follows it up or down,
-          // measured from the g, so the word pivots on the g towards wherever the mouse is
-          var tx = 0, ty = 0, tz = 0, x = 0, y = 0, z = 0, tilting = null;
-          var clamp = function (v) { return Math.max(-1, Math.min(1, v)); };
-          var tilt = function () {
-            x += (tx - x) * 0.06;
-            y += (ty - y) * 0.06;
-            z += (tz - z) * 0.06;
-            heroTitle.style.setProperty("--tx", x.toFixed(4));
-            heroTitle.style.setProperty("--ty", y.toFixed(4));
-            heroTitle.style.setProperty("--tz", z.toFixed(4));
-            tilting = Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(tz - z) > 0.001 ? requestAnimationFrame(tilt) : null;
-          };
-          window.addEventListener("pointermove", function (e) {
-            if (e.pointerType !== "mouse") return;
-            tx = (e.clientX / window.innerWidth) * 2 - 1;
-            ty = (e.clientY / window.innerHeight) * 2 - 1;
-            var g = nameLine.querySelectorAll(".hw")[2];
-            if (g) {
-              var gr = g.getBoundingClientRect();
-              // measured to each screen edge, so a far corner is the same full tip on every side
-              // (the g sits high and to the left, so a plain screen measure overtipped down-right)
-              var gx = gr.left + gr.width / 2, gy = gr.top + gr.height / 2;
-              var dx = clamp((e.clientX - gx) / Math.max(1, e.clientX > gx ? window.innerWidth - gx : gx));
-              var dy = clamp((e.clientY - gy) / Math.max(1, e.clientY > gy ? window.innerHeight - gy : gy));
-              tz = dx * dy;
-            }
-            if (!tilting) tilting = requestAnimationFrame(tilt);
-          }, { passive: true });
-        }
       }
-
     }
 
     // Portfolio filters (tagged GitHub repos are added to the same grid later, see render.js).
