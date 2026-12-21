@@ -48,6 +48,8 @@
     // effects (data-fx) on desktop only, like the rest of the motion
     Array.prototype.forEach.call(el.querySelectorAll(".scene-layer[data-src]"), function (layer) {
       if (skipMotion && layer.hasAttribute("data-fx")) return;
+      // A still stand-in for an effect (the banner on the rock) shows only where the effect does not
+      if (!skipMotion && layer.hasAttribute("data-still")) return;
       layer.style.backgroundImage = 'url("' + layer.dataset.src + '")';
     });
     // Drawn scenes: the animated overlay (stars, falling water), desktop only

@@ -233,6 +233,26 @@
         "fx": true
       },
       {
+        "src": "night-1-banner.webp",
+        "box": [
+          2189,
+          802,
+          2312,
+          1004
+        ],
+        "still": true
+      },
+      {
+        "src": "night-1-banner.svg",
+        "box": [
+          2189,
+          802,
+          2312,
+          1004
+        ],
+        "fx": true
+      },
+      {
         "src": "night-1-mist.svg",
         "box": [
           582,
