@@ -220,7 +220,7 @@
   },
   "night-1": {
     "background": "night-1.webp",
-    "focus": 0.75,
+    "focus": 0.82,
     "layers": [
       {
         "src": "night-1-halo.svg",

@@ -265,14 +265,24 @@
     function allProjects() {
       return document.querySelectorAll("[data-projects] .project[data-tags]");
     }
+    // The grid's cards only (on phones a divider label sits between the featured cards and the rest)
+    function gridCards() {
+      return grid ? Array.prototype.filter.call(grid.children, function (c) {
+        return c.classList.contains("project");
+      }) : [];
+    }
+    var divider = document.createElement("p");
+    divider.className = "grid-divider";
+    divider.setAttribute("aria-hidden", "true");
+    divider.textContent = t("work.more", "More projects");
     function filterButton(tag) {
       for (var i = 0; i < filters.length; i++) if (filters[i].dataset.filter === tag) return filters[i];
       return null;
     }
     function updateShowAll(tag) {
       if (!grid || !showAll) return;
-      var total = grid.children.length;
-      var shown = Array.prototype.filter.call(grid.children, function (p) {
+      var total = gridCards().length;
+      var shown = gridCards().filter(function (p) {
         return !p.hidden;
       }).length;
       showAll.parentElement.hidden = tag === "all" || shown === total;
@@ -288,7 +298,7 @@
     var EVEN = [[24], [12, 12], [8, 8, 8], [6, 6, 6, 6]];
     function layoutProjects(tag) {
       if (!grid) return;
-      var cards = Array.prototype.filter.call(grid.children, function (p) {
+      var cards = gridCards().filter(function (p) {
         p.removeAttribute("data-span");
         p.removeAttribute("data-wide");
         p.removeAttribute("data-fill");
@@ -326,6 +336,19 @@
         return !p.hasAttribute("data-wide");
       });
       if (halves.length % 2) halves[halves.length - 1].dataset.fill = "";
+      // Phones: every card sits two to a row, the featured ones first and taller, then a "More projects"
+      // label and the rest as smaller cards. With an odd number of featured cards the first (top priority)
+      // opens across the whole row, so the others pair up and the label never starts beside a card.
+      var big = cards.filter(function (p) {
+        p.removeAttribute("data-phone-fill");
+        return p.hasAttribute("data-featured");
+      });
+      var small = cards.filter(function (p) {
+        return !p.hasAttribute("data-featured");
+      });
+      if (big.length % 2 && small.length) big[0].dataset.phoneFill = "";
+      if (big.length && small.length) grid.insertBefore(divider, small[0]);
+      else if (divider.parentNode) divider.parentNode.removeChild(divider);
     }
     // Projects marked for "All" only carry no filter tags (content.js, render.js), so every filter skips them.
     function applyFilter(btn) {
