@@ -1,7 +1,8 @@
-// Cloth images: pictures marked [data-cloth] are redrawn with WebGL on a rippling mesh that hangs
-// from its top edge like a sheet on a line, lit so the folds catch light and shadow.
-// At rest the wave is calmer in dark mode, where the fireflies are the thing that should move;
-// on hover both themes get the same gentle swell, plus a ripple under the cursor.
+// Cloth images: pictures marked [data-cloth] are redrawn with WebGL on a rippling mesh, lit so the
+// folds catch light and shadow. The cloth hangs like a nobori banner: tied along its top edge (the
+// crossbar) and its right edge (the pole), so the free bottom left corner moves the most, and its
+// bottom edge is a little frayed. At rest the wave is calmer in dark mode; on hover both themes get
+// the same gentle swell, plus a ripple under the cursor.
 // The original <img> stays in place (invisible) for layout, screen readers and as the fallback.
 // Phones just show the plain <img>: WebGL on a budget GPU costs more than the effect is worth.
 (function () {
@@ -16,7 +17,7 @@
     "varying vec2 v_uv;",
     "varying float v_light;",
     "float pinned(vec2 uv) {",
-    "  return pow(uv.y, 1.15);",
+    "  return pow((1.0 - uv.x) * uv.y, 0.75);",
     "}",
     "float wave(vec2 uv) {",
     "  float t = u_time;",
@@ -54,6 +55,9 @@
     "  vec4 c = texture2D(u_tex, u_crop.xy + v_uv * u_crop.zw);",
     "  vec2 q = abs(v_uv * u_size - u_size * 0.5) - (u_size * 0.5 - u_radius);",
     "  float alpha = clamp(0.5 - (length(max(q, 0.0)) - u_radius), 0.0, 1.0);",
+    "  float n = fract(sin(floor(v_uv.x * 95.0) * 12.9898) * 43758.5453);",
+    "  float edge = 0.985 - n * n * 0.026 - 0.008 * sin(v_uv.x * 23.0);",
+    "  alpha *= 1.0 - smoothstep(edge - 0.002, edge + 0.002, v_uv.y);",
     "  vec3 rgb = c.rgb * v_light + max(v_light - 1.0, 0.0) * 0.25;",
     "  gl_FragColor = vec4(rgb, 1.0) * c.a * alpha;",
     "}",
@@ -108,7 +112,7 @@
 
     var self = {
       img: img, gl: gl, canvas: canvas, u: u, ready: false, visible: true,
-      amp: 0, targetAmp: 0, idle: [0.05, 0.022], hover: [0.05, 0.05], // [light, dark]
+      amp: 0, targetAmp: 0, idle: [0.065, 0.04], hover: [0.07, 0.07], // [light, dark]
       poke: [0.5, 0.5, 0], pokeTarget: 0, count: indices.length,
     };
 

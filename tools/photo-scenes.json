@@ -14,16 +14,6 @@
         "fx": true
       },
       {
-        "src": "day-1-sparkle.svg",
-        "box": [
-          306,
-          911,
-          2052,
-          1140
-        ],
-        "fx": true
-      },
-      {
         "src": "day-1-waterfall.svg",
         "box": [
           2018,
@@ -134,14 +124,13 @@
     "focus": 0.5,
     "layers": [
       {
-        "src": "day-3-sparkle.svg",
+        "src": "day-3-ceiling.webp",
         "box": [
-          919,
-          857,
-          1700,
-          1056
-        ],
-        "fx": true
+          0,
+          0,
+          2560,
+          124
+        ]
       },
       {
         "src": "day-3-waterfall.svg",
@@ -231,18 +220,8 @@
   },
   "night-1": {
     "background": "night-1.webp",
-    "focus": 0.75,
+    "focus": 0.82,
     "layers": [
-      {
-        "src": "night-1-stars.svg",
-        "box": [
-          0,
-          0,
-          2560,
-          796
-        ],
-        "fx": true
-      },
       {
         "src": "night-1-halo.svg",
         "box": [
@@ -254,22 +233,32 @@
         "fx": true
       },
       {
+        "src": "night-1-banner.webp",
+        "box": [
+          2189,
+          802,
+          2312,
+          1004
+        ],
+        "still": true
+      },
+      {
+        "src": "night-1-banner.svg",
+        "box": [
+          2189,
+          802,
+          2312,
+          1004
+        ],
+        "fx": true
+      },
+      {
         "src": "night-1-mist.svg",
         "box": [
           582,
           826,
           2560,
           1010
-        ],
-        "fx": true
-      },
-      {
-        "src": "night-1-glitter.svg",
-        "box": [
-          1761,
-          956,
-          2174,
-          1440
         ],
         "fx": true
       },
@@ -375,32 +364,12 @@
     "focus": 0.62,
     "layers": [
       {
-        "src": "night-2-stars.svg",
-        "box": [
-          459,
-          0,
-          2327,
-          643
-        ],
-        "fx": true
-      },
-      {
         "src": "night-2-mist.svg",
         "box": [
           413,
           849,
           2327,
           995
-        ],
-        "fx": true
-      },
-      {
-        "src": "night-2-glitter.svg",
-        "box": [
-          1807,
-          964,
-          2251,
-          1408
         ],
         "fx": true
       },

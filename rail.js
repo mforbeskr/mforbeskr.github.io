@@ -1,5 +1,6 @@
 // Section rail: a stripe of ticks on the right edge, one per [data-rail] section on the page.
-// The current section's tick stretches out and shows its name; clicking jumps there.
+// The current section's tick stretches out and lights up; on wide screens every name shows beside
+// its tick (see style.css). Clicking jumps there.
 (function () {
   "use strict";
 
@@ -54,8 +55,9 @@
     });
 
     // Long jumps don't glide through the page (that plays every scene change, zoom, reveal and picture
-    // on the way). The page fades to its background for a moment, jumps while hidden with all
-    // transitions off so everything lands in its final state unseen, then fades back in.
+    // on the way). The page content fades out for a moment, jumps while hidden with all transitions
+    // off so everything lands in its final state unseen, then fades back in. The scenery behind stays
+    // fully visible the whole time (it is fixed, so it does not move with the jump).
     var root = document.documentElement;
 
     // Every section lands the same way: its first line of content sits a little below the top bar.
@@ -70,10 +72,6 @@
       var bar = document.querySelector(".site-nav");
       return Math.max(0, y - (bar ? bar.offsetHeight : 0) - GAP);
     }
-    var veil = document.createElement("div");
-    veil.className = "jump-veil";
-    veil.setAttribute("aria-hidden", "true");
-    document.body.appendChild(veil);
     var jumping = false;
     function veilJump(section, i) {
       if (jumping) return;

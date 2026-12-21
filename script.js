@@ -6,6 +6,13 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var nativeTransitions = "onpagereveal" in window;
 
+  // The front page intro stays hidden from the first paint until its fonts are in, so it never
+  // flashes in a stand-in font before it plays (see startIntro below). A safety timer shows it anyway.
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    root.classList.add("hello-wait");
+    setTimeout(function () { root.classList.remove("hello-wait"); }, 3000);
+  }
+
   function store(kind, key, value) {
     try {
       if (value === undefined) return window[kind].getItem(key);
@@ -27,15 +34,20 @@
 
   // A choice made with the toggle wins; otherwise the page follows the browser/system setting (light or
   // dark), also when that changes while the page is open. This runs in <head>, before the first paint.
+  // Light mode is being reworked on its own branch. Until it is ready the site is dark only, and the
+  // theme switch just says "coming soon" and changes nothing. Set to false to bring light mode back.
+  var LIGHT_SOON = true;
   var savedTheme = store("localStorage", "colorTheme");
   var systemDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   function pickTheme() {
+    if (LIGHT_SOON) return "dark";
     if (savedTheme === "dark" || savedTheme === "light") return savedTheme;
     return systemDark && systemDark.matches ? "dark" : "light";
   }
   root.dataset.theme = pickTheme();
   if (systemDark && systemDark.addEventListener) {
     systemDark.addEventListener("change", function () {
+      if (LIGHT_SOON) return;
       if (savedTheme === "dark" || savedTheme === "light") return;
       root.dataset.theme = pickTheme();
       document.dispatchEvent(new CustomEvent("theme:changed"));
@@ -135,13 +147,14 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    // The nav is invisible at the top. On the front page the scenery decides when it frosts over
-    // (when the second scene starts fading in, .scene-onward from scene.js); on pages without
-    // scenery it frosts as soon as you scroll.
+    // The nav is invisible at the top. On the front page it frosts over once the start screen's content slides
+    // under it (and stays so from the second scene on, .scene-onward from scene.js); on pages
+    // without scenery it frosts as soon as you scroll.
     var bar = document.querySelector(".site-nav");
-    if (bar && !document.querySelector(".scene")) {
+    var start = document.querySelector(".start");
+    if (bar && (start || !document.querySelector(".scene"))) {
       var frost = function () {
-        bar.classList.toggle("is-solid", window.scrollY > 8);
+        bar.classList.toggle("is-solid", start ? start.getBoundingClientRect().top < bar.offsetHeight : window.scrollY > 8);
       };
       frost();
       window.addEventListener("scroll", frost, { passive: true });
@@ -149,7 +162,23 @@
     }
 
     var toggle = document.querySelector(".theme-toggle");
-    if (toggle) {
+    if (toggle && LIGHT_SOON) {
+      // The switch stays in place but only shows its note: on hover, on keyboard focus, or for a
+      // moment after a tap on touch screens.
+      var soon = t("theme.soon", "Light mode coming soon");
+      toggle.classList.add("is-soon");
+      toggle.dataset.soon = soon;
+      toggle.setAttribute("aria-label", soon);
+      toggle.setAttribute("aria-disabled", "true");
+      var hideSoon;
+      toggle.addEventListener("click", function () {
+        toggle.classList.add("is-showing");
+        clearTimeout(hideSoon);
+        hideSoon = setTimeout(function () {
+          toggle.classList.remove("is-showing");
+        }, 2200);
+      });
+    } else if (toggle) {
       var labelToggle = function () {
         toggle.setAttribute("aria-label", currentTheme() === "dark"
           ? t("theme.toLight", "Switch to light mode")
@@ -207,52 +236,25 @@
       window.addEventListener("hashchange", sweep);
       window.addEventListener("load", sweep);
 
-      // The hero's "Hello!" writes itself in from the left, wipes off to the right once you scroll
-      // down, and comes back in from the left when you scroll up again (see .hero-hello in style.css).
-      var hello = document.querySelector(".hero-hello");
-      if (hello) {
-        var helloGone = null;
-        var placeHello = function (instant) {
-          // leaves as soon as you start scrolling; a little slack before it comes back, so it
-          // doesn't flicker at the edge
-          var away = window.scrollY > (helloGone ? 8 : 24);
-          if (away === helloGone) return;
-          if (instant) hello.classList.add("no-anim");
-          if (away) {
-            hello.classList.remove("is-written");
-            hello.classList.add("is-gone");
-          } else {
-            if (helloGone) {
-              // back to the left edge unseen, then write in from there
-              hello.classList.add("no-anim");
-              hello.classList.remove("is-gone");
-              void hello.offsetWidth;
-              if (!instant) hello.classList.remove("no-anim");
-            }
-            hello.classList.add("is-written");
-          }
-          if (instant) {
-            void hello.offsetWidth;
-            hello.classList.remove("no-anim");
-          }
-          helloGone = away;
+      // The intro plays once when the page opens (see "The intro's heading" in style.css): .is-in on
+      // .hero fades the name, the paragraph and the portrait in, once the paragraph's drop cap font
+      // is in so nothing flashes in a stand-in font.
+      var hero = document.querySelector(".hero");
+      if (hero) {
+        var startIntro = function () {
+          if (startIntro.done) return;
+          startIntro.done = true;
+          root.classList.remove("hello-wait");
+          hero.classList.add("is-in");
         };
-        // Opened further down the page: it waits out of sight without playing anything
-        if (window.scrollY > 24) placeHello(true);
-        setTimeout(function () {
-          placeHello(false);
-          window.addEventListener("scroll", function () { placeHello(false); }, { passive: true });
-        }, 250);
+        var fontsIn = document.fonts && document.fonts.load
+          ? document.fonts.load('900 1em "Playfair Display"', "IJ")
+          : Promise.resolve();
+        var settle = new Promise(function (resolve) { setTimeout(resolve, 120); });
+        Promise.all([fontsIn, settle]).then(startIntro, startIntro);
+        setTimeout(startIntro, 2500);
       }
     }
-
-    document.addEventListener("pointermove", function (e) {
-      var card = e.target.closest && e.target.closest(".spotlight");
-      if (!card) return;
-      var r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", e.clientX - r.left + "px");
-      card.style.setProperty("--my", e.clientY - r.top + "px");
-    });
 
     // Portfolio filters (tagged GitHub repos are added to the same grid later, see render.js).
     // Freelance is the default view and "All" sits last in the row; under any other filter a
@@ -263,14 +265,24 @@
     function allProjects() {
       return document.querySelectorAll("[data-projects] .project[data-tags]");
     }
+    // The grid's cards only (on phones a divider label sits between the featured cards and the rest)
+    function gridCards() {
+      return grid ? Array.prototype.filter.call(grid.children, function (c) {
+        return c.classList.contains("project");
+      }) : [];
+    }
+    var divider = document.createElement("p");
+    divider.className = "grid-divider";
+    divider.setAttribute("aria-hidden", "true");
+    divider.textContent = t("work.more", "More projects");
     function filterButton(tag) {
       for (var i = 0; i < filters.length; i++) if (filters[i].dataset.filter === tag) return filters[i];
       return null;
     }
     function updateShowAll(tag) {
       if (!grid || !showAll) return;
-      var total = grid.children.length;
-      var shown = Array.prototype.filter.call(grid.children, function (p) {
+      var total = gridCards().length;
+      var shown = gridCards().filter(function (p) {
         return !p.hidden;
       }).length;
       showAll.parentElement.hidden = tag === "all" || shown === total;
@@ -286,7 +298,7 @@
     var EVEN = [[24], [12, 12], [8, 8, 8], [6, 6, 6, 6]];
     function layoutProjects(tag) {
       if (!grid) return;
-      var cards = Array.prototype.filter.call(grid.children, function (p) {
+      var cards = gridCards().filter(function (p) {
         p.removeAttribute("data-span");
         p.removeAttribute("data-wide");
         p.removeAttribute("data-fill");
@@ -324,6 +336,19 @@
         return !p.hasAttribute("data-wide");
       });
       if (halves.length % 2) halves[halves.length - 1].dataset.fill = "";
+      // Phones: every card sits two to a row, the featured ones first and taller, then a "More projects"
+      // label and the rest as smaller cards. With an odd number of featured cards the first (top priority)
+      // opens across the whole row, so the others pair up and the label never starts beside a card.
+      var big = cards.filter(function (p) {
+        p.removeAttribute("data-phone-fill");
+        return p.hasAttribute("data-featured");
+      });
+      var small = cards.filter(function (p) {
+        return !p.hasAttribute("data-featured");
+      });
+      if (big.length % 2 && small.length) big[0].dataset.phoneFill = "";
+      if (big.length && small.length) grid.insertBefore(divider, small[0]);
+      else if (divider.parentNode) divider.parentNode.removeChild(divider);
     }
     // Projects marked for "All" only carry no filter tags (content.js, render.js), so every filter skips them.
     function applyFilter(btn) {

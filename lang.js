@@ -53,6 +53,8 @@
     "lang.toggle": "Read in English",
     "theme.toLight": "Skift til lyst tema",
     "theme.toDark": "Skift til mørkt tema",
+    "theme.soon": "Lyst tema kommer snart",
+    "work.more": "Flere projekter",
     "rail.aria": "Afsnit på siden",
     "footer.email": "E-mail",
     "portrait.alt": "Portræt af Magnus Forbes Kjær-Rasmussen",
@@ -73,12 +75,11 @@
     "rail.portfolio": "Portfolio",
     "rail.hobbies": "Hobbyer",
     "rail.contact": "Kontakt",
-    "home.hello": "Hej!",
-    "home.motto": "Jeg trives i rummet mellem koden og de mennesker, den er bygget til.",
     "home.lead":
-      'Mit navn er Magnus Forbes Kjær-Rasmussen, og jeg læser til softwareingeniør på <span data-semester="ordinal">3.</span> semester ' +
-      "på VIA University College. Min årgang er frontrunners for den fleksible onlinestudiemodel, hvilket giver mig stor frihed i hverdagen. " +
-      "Jeg er glad for hele rejsen fra softwarearkitektur til færdig full-stack-løsning, men min største drivkraft er at bygge digitale produkter, der skaber reel værdi for dem, der bruger dem.",
+      'Jeg læser til softwareingeniør som trainee på <span data-semester="ordinal">3.</span> semester ' +
+      "på VIA University College. Min årgang er frontrunners for VIA's nye <a class=\"lead-link\" href=\"#trainee\" data-rail-jump>traineemodel</a>, og jeg søger muligheder for at arbejde som trainee. " +
+      "Jeg kan lide hvert skridt fra arkitektur til full-stack, og jeg trives bedst, når jeg bygger noget, der faktisk gør en forskel: " +
+      "en nemmere arbejdsgang, en lettere hverdag eller et værktøj, der burde have fandtes i forvejen.",
     "home.seeWork": "Se mit arbejde",
     "home.readCv": "Læs mit CV",
     "facts.aria": "Hurtige fakta",
@@ -122,6 +123,17 @@
       "Jeg bruger AI-værktøjer som Claude Code og ChatGPT. Hvert projekt har sin egen CLAUDE.md og en løbende backlog, " +
       "så jeg (eller en agent) kan samle op præcis hvor sidste session sluttede. Ansvaret er dog mit. Jeg sørger for, " +
       "at koden faktisk hænger sammen og virker.",
+
+    "rail.trainee": "Trainee",
+    "trainee.eyebrow": "Trainee",
+    "trainee.title": "Jeg søger en traineeplads",
+    "trainee.lead": "Som trainee på VIA kan jeg arbejde i jeres team ved siden af studiet. Tænk studiejob, bare med mere fleksibilitet og dedikation.",
+    "trainee.days": "<strong>Tirsdag og onsdag</strong> hos jeres team.",
+    "trainee.online": "<strong>Undervisning online</strong> og optaget, så dagene kan flyttes.",
+    "trainee.same": "<strong>Samme uddannelse</strong> og eksaminer som alle andre.",
+    "trainee.cta": "Lad os tage en snak",
+    "trainee.info": "Trainee-info",
+    "trainee.pdf": "assets/trainee-info-da.pdf",
 
     "work.eyebrow": "Portfolio",
     "work.title": "Se hvad jeg har bygget",
@@ -167,7 +179,7 @@
     "contact.eyebrow": "Kontakt",
     "contact.title": "Lad os tage en snak.",
     "contact.text":
-      "Søger I hjælp 2-3 dage om ugen, eller har I brug for at få bygget en hjemmeside eller en lille app? " +
+      "Søger I hjælp 2 dage om ugen, eller har I brug for at få bygget en hjemmeside eller en lille app? " +
       "Jeg hører meget gerne fra jer.",
     "contact.cv": "Hent mit CV",
     "contact.email": "Send mig en mail",
