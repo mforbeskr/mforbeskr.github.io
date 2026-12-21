@@ -53,6 +53,7 @@
     "lang.toggle": "Read in English",
     "theme.toLight": "Skift til lyst tema",
     "theme.toDark": "Skift til mørkt tema",
+    "theme.soon": "Lyst tema kommer snart",
     "rail.aria": "Afsnit på siden",
     "footer.email": "E-mail",
     "portrait.alt": "Portræt af Magnus Forbes Kjær-Rasmussen",

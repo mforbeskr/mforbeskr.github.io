@@ -34,15 +34,20 @@
 
   // A choice made with the toggle wins; otherwise the page follows the browser/system setting (light or
   // dark), also when that changes while the page is open. This runs in <head>, before the first paint.
+  // Light mode is being reworked on its own branch. Until it is ready the site is dark only, and the
+  // theme switch just says "coming soon" and changes nothing. Set to false to bring light mode back.
+  var LIGHT_SOON = true;
   var savedTheme = store("localStorage", "colorTheme");
   var systemDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   function pickTheme() {
+    if (LIGHT_SOON) return "dark";
     if (savedTheme === "dark" || savedTheme === "light") return savedTheme;
     return systemDark && systemDark.matches ? "dark" : "light";
   }
   root.dataset.theme = pickTheme();
   if (systemDark && systemDark.addEventListener) {
     systemDark.addEventListener("change", function () {
+      if (LIGHT_SOON) return;
       if (savedTheme === "dark" || savedTheme === "light") return;
       root.dataset.theme = pickTheme();
       document.dispatchEvent(new CustomEvent("theme:changed"));
@@ -157,7 +162,23 @@
     }
 
     var toggle = document.querySelector(".theme-toggle");
-    if (toggle) {
+    if (toggle && LIGHT_SOON) {
+      // The switch stays in place but only shows its note: on hover, on keyboard focus, or for a
+      // moment after a tap on touch screens.
+      var soon = t("theme.soon", "Light mode coming soon");
+      toggle.classList.add("is-soon");
+      toggle.dataset.soon = soon;
+      toggle.setAttribute("aria-label", soon);
+      toggle.setAttribute("aria-disabled", "true");
+      var hideSoon;
+      toggle.addEventListener("click", function () {
+        toggle.classList.add("is-showing");
+        clearTimeout(hideSoon);
+        hideSoon = setTimeout(function () {
+          toggle.classList.remove("is-showing");
+        }, 2200);
+      });
+    } else if (toggle) {
       var labelToggle = function () {
         toggle.setAttribute("aria-label", currentTheme() === "dark"
           ? t("theme.toLight", "Switch to light mode")

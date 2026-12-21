@@ -303,6 +303,59 @@ p {
   display: none;
 }
 
+/* Light mode is on its way (LIGHT_SOON in script.js): the switch stays, says so on hover, focus or a
+   tap, and changes nothing */
+.theme-toggle.is-soon {
+  position: relative;
+  cursor: default;
+}
+
+.theme-toggle.is-soon:hover {
+  transform: none;
+}
+
+.theme-toggle.is-soon::after {
+  content: attr(data-soon);
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--neon) 22%, transparent), var(--shadow);
+  color: var(--chip-text);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -4px);
+  transition: opacity 0.2s ease, transform 0.25s var(--ease-out);
+}
+
+.theme-toggle.is-soon:hover::after,
+.theme-toggle.is-soon:focus-visible::after,
+.theme-toggle.is-soon.is-showing::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 600px) {
+  .theme-toggle.is-soon::after {
+    left: auto;
+    right: 0;
+    transform: translateY(-4px);
+  }
+
+  .theme-toggle.is-soon:hover::after,
+  .theme-toggle.is-soon:focus-visible::after,
+  .theme-toggle.is-soon.is-showing::after {
+    transform: none;
+  }
+}
+
 /* Language toggle: a hairline flag and its code, showing the language you'd switch to */
 .lang-toggle {
   display: inline-grid;
@@ -684,12 +737,6 @@ a .chip {
   }
 }
 
-:root[data-theme="dark"] .portrait {
-  --tab-hi: #4f475e;
-  --tab-mid: #3d3649;
-  --tab-lo: #231f2b;
-}
-
 .banner-rig {
   position: absolute;
   z-index: 2;
@@ -700,10 +747,6 @@ a .chip {
   overflow: visible;
   pointer-events: none;
   filter: drop-shadow(0 3px 4px rgb(30 18 8 / 0.3));
-}
-
-:root[data-theme="dark"] .banner-rig {
-  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.5));
 }
 
 .banner-rig .rig-cord rect,
@@ -1092,29 +1135,6 @@ a .chip {
 .about-cta-go .reach-out {
   font-size: 1.85em;
   margin-left: 0.1em;
-}
-
-.personal-note {
-  padding: 1.5rem 1.6rem;
-  margin-top: 2rem;
-  background: var(--plant-soft);
-  border: none;
-  box-shadow: none;
-}
-
-.personal-note h3 {
-  font-size: 1.2rem;
-  margin-bottom: 0.5rem;
-}
-
-.personal-note p:last-child {
-  margin-bottom: 0;
-}
-
-.callout {
-  background: none;
-  color: var(--text);
-  font-weight: 500;
 }
 
 /* Links in the About text: no underlines. Each one is its own word mark instead, set a little
@@ -1508,19 +1528,6 @@ a .chip {
 }
 
 /* ---------- Projects ---------- */
-.section-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 2rem;
-}
-
-.section-head .section-title {
-  margin-bottom: 0;
-}
-
 .project-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
@@ -2287,27 +2294,6 @@ a.project-icon:focus-visible {
 .lang-level {
   color: var(--muted);
   font-size: 0.85rem;
-}
-
-.cert-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 0.45rem;
-  font-size: 0.875rem;
-  line-height: 1.45;
-}
-
-.cert-list li {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.cert-list li::before {
-  content: "\2713";
-  color: var(--plant);
-  font-weight: 700;
 }
 
 .check-list {
@@ -3329,7 +3315,6 @@ a.project-icon:focus-visible {
 
 /* ---------- Deep-link highlight ---------- */
 .prose p:target,
-.personal-note:target,
 .check-list li:target {
   animation: highlight 2.4s var(--ease-out);
 }

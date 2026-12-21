@@ -3,9 +3,9 @@
      to VIA's software engineering trainee model for companies. Every text is here twice, Danish and
      English; ?lang=en or ?lang=da picks one. Printed to assets/trainee-info*.pdf by
      tools/gen-trainee-pdf.mjs (run it after changing this file).
-     Look: a printed report rather than a web page. Type, hairline rules and columns carry it; no cards,
-     boxes, pills or spaced capitals, so it reads differently from the CV while keeping the site's
-     fonts, drop cap and orange accent. -->
+     Look: a printed report in the site's dark-mode colours. White pages with a dark masthead on each
+     page and a dark closing block for the contact, violet and lavender as the accent (the site's neon
+     purple), type, hairline rules and columns doing the rest: no cards, boxes, pills or spaced capitals. -->
 <html lang="da">
 <head>
 <meta charset="utf-8"/>
@@ -17,14 +17,23 @@
 <style>
   @page { size: A4; margin: 0; }
   :root {
-    --bg: #fdfcf9;
-    --text: #1c1a17;
-    --muted: #5f5a52;
-    --soft: #8a847a;
-    --line: #ddd6c9;
-    --ink: #2a2622;
-    --accent: #c2410c;
-    --accent-strong: #7c2d12;
+    --bg: #ffffff;
+    --text: #221d2e;
+    --muted: #5d566b;
+    --soft: #8b849a;
+    --line: #e4ddf0;
+    --ink: #16121f;
+    --accent: #7c3aed;          /* violet: the site's deep accent, readable on white */
+    --accent-strong: #5b21b6;
+    /* the dark blocks: the site's night background with a faint purple glow */
+    --night: #0e0b15;
+    --night-line: #2a2436;
+    --on-night: #f0eaff;
+    --on-night-muted: #b9b1cb;
+    --lavender: #b890ff;        /* the site's accent in dark mode */
+    --lavender-soft: #d7c6ff;
+    --neon: #b566ff;
+    --gut: 10mm;
     --display: "Playfair Display", Georgia, serif;
     --body: "Lora", Georgia, serif;
   }
@@ -51,64 +60,70 @@
     flex-direction: column;
   }
   .page:last-child { break-after: auto; }
-  /* one thin band of the accent along the top edge */
-  .page::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2.2mm; background: var(--accent); }
 
   h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.15; color: var(--ink); }
-  em { font-style: italic; color: var(--accent); }
+  em { font-style: normal; color: var(--accent); }
   h1 { font-size: 28pt; font-weight: 800; letter-spacing: -0.01em; max-width: 160mm; }
   h2 { font-size: 15pt; font-weight: 700; }
   h3 { font-size: 10.6pt; font-weight: 700; }
-  p { margin: 0; }
+  p { margin: 0; text-wrap: pretty; }
 
-  .byline { margin-top: 3.5mm; font-style: italic; color: var(--muted); font-size: 10pt; }
-  .byline b { font-style: normal; font-weight: 600; color: var(--ink); }
+  /* the dark band across the top of each page, ending in a thin neon line */
+  .masthead {
+    margin: -14.5mm -18mm 0; padding: 14mm 18mm 7.5mm;
+    background: radial-gradient(90% 160% at 100% 0%, rgb(124 58 237 / 0.42), transparent 60%), var(--night);
+    border-bottom: 0.7mm solid var(--neon);
+    box-shadow: 0 0.4mm 2.4mm rgb(181 102 255 / 0.45);
+  }
+  .masthead h1 { color: #fff; }
+  .masthead em { color: var(--lavender); }
+  .byline { margin-top: 3.5mm; font-style: italic; color: var(--on-night-muted); font-size: 10pt; }
+  .byline b { font-style: normal; font-weight: 600; color: #fff; }
 
   /* the opening paragraph, with the site's drop cap */
-  .lead { margin-top: 5.5mm; font-size: 11pt; line-height: 1.55; color: var(--ink); max-width: 165mm; }
+  .lead { margin-top: 5.5mm; font-size: 11pt; line-height: 1.55; color: var(--ink); }
   .lead::first-letter {
     float: left; font-family: var(--display); font-weight: 900; color: var(--accent);
     font-size: 3.6em; line-height: 0.8; margin: 0.08em 0.09em 0 0;
   }
 
-  /* three facts between two rules, split by hairlines */
-  .facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 6mm 0 0; border-top: 0.5mm solid var(--ink); border-bottom: 0.25mm solid var(--line); }
-  .facts > div { padding: 3mm 5mm 3.2mm; }
-  .facts > div + div { border-left: 0.25mm solid var(--line); }
-  .facts > div:first-child { padding-left: 0; }
+  /* three facts between two rules, in even columns with the page's gutter: no dividers, no offsets */
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gut); margin: 6mm 0 0; padding: 3mm 0 3.2mm; border-top: 0.5mm solid var(--accent); border-bottom: 0.25mm solid var(--line); }
   .facts strong { display: block; font-family: var(--display); font-size: 12.5pt; color: var(--ink); margin-bottom: 0.6mm; }
   .facts > div > span { color: var(--muted); font-size: 9.2pt; }
 
   /* a section: heading over a hairline, body below */
   .section { margin-top: 6mm; }
   .section > h2 { padding-bottom: 2.4mm; border-bottom: 0.25mm solid var(--line); margin-bottom: 4mm; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10mm; }
-  .two > div > h2 { padding-bottom: 2.4mm; border-bottom: 0.25mm solid var(--line); margin-bottom: 3.4mm; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gut); }
+  .two > div > h2 { padding-bottom: 2.4mm; border-bottom: 0.25mm solid var(--line); margin-bottom: 4mm; }
   .two p + p { margin-top: 2.4mm; }
   .muted { color: var(--muted); }
 
-  /* the benefits: a plain list, items split by hairlines */
-  .list { list-style: none; padding: 0; margin: 2.6mm 0 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 6mm; }
-  .list li { padding: 1mm 0; border-bottom: 0.25mm solid var(--line); font-weight: 600; font-size: 9.4pt; }
-  .list li::before { content: "·"; color: var(--accent); font-weight: 700; margin-right: 1.6mm; }
+  /* the benefits: a plain two-column list, small accent squares, no rules */
+  .list { list-style: none; padding: 0; margin: 2mm 0 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 6mm; row-gap: 1.2mm; }
+  .list li { position: relative; padding-left: 3.6mm; font-weight: 600; font-size: 9.4pt; }
+  .list li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 1.3mm; height: 1.3mm; background: var(--accent); }
 
   /* how it works: two columns of short entries, split by hairlines */
-  .entries { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10mm; }
+  .entries { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gut); }
   .entries > div { padding: 2.2mm 0 2.4mm; border-bottom: 0.25mm solid var(--line); }
   .entries > div:nth-last-child(-n+2) { border-bottom: 0; }
   .entries h3 { margin-bottom: 0.8mm; color: var(--accent-strong); }
   .entries p { color: var(--muted); font-size: 9pt; line-height: 1.42; }
 
   /* page 2: semesters as a table */
-  .intro { margin-top: 3mm; font-size: 10.6pt; color: var(--muted); max-width: 160mm; }
-  table { width: 100%; border-collapse: collapse; margin-top: 7mm; }
+  .intro { margin-top: 3mm; font-size: 10.6pt; color: var(--on-night-muted); max-width: 160mm; }
+  table { width: 100%; border-collapse: collapse; margin-top: 6mm; }
   thead th {
-    text-align: left; font-family: var(--body); font-style: italic; font-weight: 500; font-size: 9.4pt;
-    color: var(--muted); padding: 0 0 2mm; border-bottom: 0.5mm solid var(--ink);
+    text-align: left; font-family: var(--body); font-weight: 600; font-size: 9.2pt;
+    color: var(--lavender-soft); background: var(--night); padding: 2.2mm 0 2.2mm;
   }
-  tbody td { vertical-align: top; padding: 4.2mm 0 4.4mm; border-bottom: 0.25mm solid var(--line); }
-  tbody tr:last-child td { border-bottom: 0.5mm solid var(--ink); }
-  .num { width: 17mm; font-family: var(--display); font-weight: 800; font-size: 25pt; line-height: 0.95; color: var(--accent); }
+  thead th:first-child { padding-left: 3mm; }
+  tbody td { vertical-align: top; padding: 3.1mm 0 3.3mm; border-bottom: 0.25mm solid var(--line); }
+  tbody td.num { padding-left: 3mm; }
+  tbody tr:last-child td { border-bottom: 0.5mm solid var(--accent); }
+  .num { width: 20mm; font-family: var(--display); font-weight: 800; font-size: 25pt; line-height: 0.95; color: var(--accent); }
   .num small { display: block; font-family: var(--body); font-style: italic; font-weight: 400; font-size: 8pt; color: var(--soft); margin-top: 1.2mm; }
   .study { width: 50%; padding-right: 8mm !important; }
   .study h3 { margin-bottom: 1mm; }
@@ -129,15 +144,25 @@
   .steps h3 { margin: 1.6mm 0 1mm; }
   .steps p { font-size: 9.1pt; color: var(--muted); line-height: 1.45; }
 
-  /* contact: the closing word, over a heavier rule */
-  .contact { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10mm; margin-top: 9mm; padding-top: 5mm; border-top: 0.5mm solid var(--ink); }
-  .contact h2 { margin-bottom: 2mm; }
-  .contact p { color: var(--muted); font-size: 9.4pt; line-height: 1.5; }
-  .person { font-size: 9.4pt; line-height: 1.55; }
-  .person strong { display: block; font-family: var(--display); font-size: 12pt; color: var(--ink); margin-bottom: 0.4mm; }
-  .person .role { font-style: italic; color: var(--muted); }
-  .person a { color: var(--accent-strong); font-weight: 600; text-decoration: none; }
-  .person .k { display: inline-block; width: 12mm; color: var(--soft); }
+  /* page 2 ends in a dark block, like the masthead: the contact and the page's footer */
+  .steps-section { margin-bottom: 6.5mm; }
+  .closing {
+    margin: auto -18mm -10mm; padding: 7mm 18mm 6.5mm;
+    background: radial-gradient(80% 140% at 0% 100%, rgb(124 58 237 / 0.38), transparent 60%), var(--night);
+    border-top: 0.7mm solid var(--neon);
+    box-shadow: 0 -0.4mm 2.4mm rgb(181 102 255 / 0.45);
+    color: var(--on-night);
+  }
+  .contact h2 { margin-bottom: 2mm; color: #fff; }
+  .contact em { color: var(--lavender); }
+  .contact > p { max-width: 150mm; color: var(--on-night-muted); font-size: 9.4pt; line-height: 1.5; }
+  .people { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gut); margin-top: 4mm; }
+  .person { font-size: 9.4pt; line-height: 1.55; color: var(--on-night); }
+  .person strong { display: block; font-family: var(--display); font-size: 12pt; color: #fff; margin-bottom: 0.4mm; }
+  .person .role { font-style: italic; color: var(--on-night-muted); }
+  .person a { color: var(--lavender-soft); font-weight: 600; text-decoration: none; }
+  .closing .foot { margin-top: 5mm; border-top-color: var(--night-line); color: var(--on-night-muted); }
+  .closing .foot a { color: var(--lavender-soft); }
 
   .foot {
     margin-top: auto;
@@ -156,6 +181,7 @@
 
 <!-- ============ Page 1: the model ============ -->
 <section class="page">
+  <header class="masthead">
   <h1>
     <span lang="da">En softwarestuderende i jeres team, <em>gennem hele studiet</em></span>
     <span lang="en">A software student on your team, <em>all the way through</em></span>
@@ -164,6 +190,7 @@
     <span lang="da">Softwareingeniør som trainee hos <b>VIA University College</b>. Information til virksomheder.</span>
     <span lang="en">Software engineering as a trainee at <b>VIA University College</b>. Information for companies.</span>
   </p>
+  </header>
 
   <p class="lead">
     <span lang="da">Trainee er VIA University Colleges model, hvor en softwareingeniørstuderende arbejder i en virksomhed, mens studiet foregår online. Modellen startede i august 2024. Det er samme uddannelse og samme diplom, bare tættere på praksis fra starten.</span>
@@ -192,7 +219,7 @@
         <span lang="da">En trainee kan i praksis forstås som en studentermedhjælper. Forskellen er, at undervisningen er online og optaget, så den studerende kan planlægge studiet efter virksomhedens behov og ikke kun omvendt.</span>
         <span lang="en">In practice, a trainee works much like a student worker. The difference is that classes are online and recorded, so the student can plan their studies around the company's needs, not only the other way round.</span>
       </p>
-      <p class="muted">
+      <p>
         <span lang="da">Med en trainee får virksomheden:</span>
         <span lang="en">With a trainee, the company gets:</span>
       </p>
@@ -211,7 +238,7 @@
         <span lang="da">Traineerne er typisk ældre end på de ordinære uddannelser. Nogle har allerede erfaring fra branchen, andre skifter fag eller kommer med en gymnasial baggrund.</span>
         <span lang="en">Trainees are usually older than students on the regular programmes. Some already have industry experience, others are changing careers or come straight from upper secondary school.</span>
       </p>
-      <p class="muted">
+      <p>
         <span lang="da">Efter onboarding kan de typisk arbejde selvstændigt med afgrænsede opgaver og tage ansvar i et team, med faglig sparring fra både virksomheden og VIA.</span>
         <span lang="en">After onboarding they can usually work on their own on well-defined tasks and take responsibility in a team, with support from both the company and VIA.</span>
       </p>
@@ -256,11 +283,13 @@
 
 <!-- ============ Page 2: from study to tasks, getting started and contact ============ -->
 <section class="page">
+  <header class="masthead">
   <h1 style="font-size: 24pt"><span lang="da">Hvad kan en trainee <em>bidrage med?</em></span><span lang="en">What can a trainee <em>help with?</em></span></h1>
   <p class="intro">
     <span lang="da">Allerede efter 2. semester kan den studerende bidrage til afgrænsede udviklingsopgaver. Sådan bygges det op de første tre semestre.</span>
     <span lang="en">From the end of the 2nd semester, the student can take on well-defined development tasks. This is how the first three semesters build up.</span>
   </p>
+  </header>
 
   <table>
     <thead>
@@ -328,7 +357,7 @@
     </tbody>
   </table>
 
-  <div class="section">
+  <div class="section steps-section">
     <h2><span lang="da">Sådan kommer I <em>i gang</em></span><span lang="en">How to <em>get started</em></span></h2>
     <div class="steps">
       <div>
@@ -349,23 +378,32 @@
     </div>
   </div>
 
+  <div class="closing">
   <div class="contact">
-    <div>
-      <h2><span lang="da">Kontakt og <em>yderligere information</em></span><span lang="en">Contact and <em>more information</em></span></h2>
-      <p><span lang="da">Hvis din virksomhed er interesseret i at deltage i Ingeniørtraineeuddannelsen eller ønsker yderligere information, er I velkomne til at kontakte:</span><span lang="en">If your company would like to take part in the engineering trainee programme or wants more information, you are welcome to contact:</span></p>
-    </div>
-    <div class="person">
-      <strong>Karina Finding Højen</strong>
-      <span class="role"><span lang="da">Netværkskoordinator, Ingeniørerne</span><span lang="en">Network coordinator, Engineering</span></span><br/>
-      VIA University College<br/>
-      <span class="k"><span lang="da">T:</span><span lang="en">Phone</span></span><a href="tel:+4587554444">87 55 44 44</a><br/>
-      <span class="k"><span lang="da">M:</span><span lang="en">Email</span></span><a href="mailto:kafh@via.dk">kafh@via.dk</a>
+    <h2><span lang="da">Kontakt og <em>yderligere information</em></span><span lang="en">Contact and <em>more information</em></span></h2>
+    <p><span lang="da">Hvis din virksomhed er interesseret i at deltage i Ingeniørtraineeuddannelsen eller ønsker yderligere information, er I velkomne til at kontakte:</span><span lang="en">If your company would like to take part in the engineering trainee programme or wants more information, you are welcome to contact:</span></p>
+    <div class="people">
+      <div class="person">
+        <strong>Andreas Boesen</strong>
+        <span class="role"><span lang="da">Chefkonsulent</span><span lang="en">Chief consultant</span></span><br/>
+        VIA University College<br/>
+        <a href="tel:+4587554289">+45 87 55 42 89</a><br/>
+        <a href="mailto:anbo@via.dk">anbo@via.dk</a>
+      </div>
+      <div class="person">
+        <strong>Karina Finding Højen</strong>
+        <span class="role"><span lang="da">Netværkskoordinator, Ingeniørerne</span><span lang="en">Network coordinator, Engineering</span></span><br/>
+        VIA University College<br/>
+        <a href="tel:+4587554444">+45 87 55 44 44</a><br/>
+        <a href="mailto:kafh@via.dk">kafh@via.dk</a>
+      </div>
     </div>
   </div>
 
   <div class="foot">
     <span><span lang="da">Officiel information fra VIA:</span><span lang="en">Official information from VIA:</span> <a href="https://via.dk/ingenioertrainee-virksomhed">via.dk/ingenioertrainee-virksomhed</a></span>
     <span><span lang="da">Spørgsmål til mig?</span><span lang="en">Questions for me?</span> <a href="mailto:mforbeskr@outlook.dk">mforbeskr@outlook.dk</a> · 2 / 2</span>
+  </div>
   </div>
 </section>
 
