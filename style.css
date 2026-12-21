@@ -662,6 +662,22 @@ a .chip {
   -webkit-hyphens: auto;
 }
 
+/* "trainee model" in the intro: a quiet link down to the trainee section, no colour of its own, only a
+   faint underline that firms up on hover */
+.hero .lead .lead-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition: text-decoration-color 0.25s ease;
+}
+
+.hero .lead .lead-link:hover,
+.hero .lead .lead-link:focus-visible {
+  text-decoration-color: color-mix(in srgb, var(--accent) 85%, transparent);
+}
+
 .hero .lead::first-letter {
   float: left;
   font-family: var(--font-display);

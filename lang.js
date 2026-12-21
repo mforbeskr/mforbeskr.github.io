@@ -77,7 +77,7 @@
     "rail.contact": "Kontakt",
     "home.lead":
       'Jeg læser til softwareingeniør som trainee på <span data-semester="ordinal">3.</span> semester ' +
-      "på VIA University College. Min årgang er frontrunners for VIA's nye traineemodel, og jeg søger muligheder for at arbejde som trainee. " +
+      "på VIA University College. Min årgang er frontrunners for VIA's nye <a class=\"lead-link\" href=\"#trainee\" data-rail-jump>traineemodel</a>, og jeg søger muligheder for at arbejde som trainee. " +
       "Jeg kan lide hvert skridt fra arkitektur til full-stack, og jeg trives bedst, når jeg bygger noget, der faktisk gør en forskel: " +
       "en nemmere arbejdsgang, en lettere hverdag eller et værktøj, der burde have fandtes i forvejen.",
     "home.seeWork": "Se mit arbejde",
@@ -127,7 +127,7 @@
     "rail.trainee": "Trainee",
     "trainee.eyebrow": "Trainee",
     "trainee.title": "Jeg søger en traineeplads",
-    "trainee.lead": "Trainee er en nyere måde at læse softwareingeniør på hos VIA. Tænk på det som et studiejob med mere frihed.",
+    "trainee.lead": "Som trainee på VIA kan jeg arbejde i jeres team ved siden af studiet. Tænk studiejob, bare med mere fleksibilitet og dedikation.",
     "trainee.days": "<strong>Tirsdag og onsdag</strong> hos jeres team.",
     "trainee.online": "<strong>Undervisning online</strong> og optaget, så dagene kan flyttes.",
     "trainee.same": "<strong>Samme uddannelse</strong> og eksaminer som alle andre.",
