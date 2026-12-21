@@ -937,6 +937,16 @@ a .chip {
   will-change: transform;
 }
 
+/* Portrait phones: dark scene 1 is zoomed in a little around a point at its bottom edge, a quarter in
+   from the left, which lifts the banner on its stone up and to the right, out from behind the GitHub
+   strip. Scaling from the bottom edge keeps the screen covered: no gaps open at the sides or the foot. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .scene-chapter[data-chapter="1"] .scene-night {
+    transform: scale(1.23);
+    transform-origin: 26% 100%;
+  }
+}
+
 /* Photo scenes: the 16:9 frame the background picture fills (cover, bottom, aimed by scene.js via
    --scene-p), so the effects and foreground pieces placed on it in % line up with the picture */
 .scene-set:has(.scene-frame) {
@@ -1089,6 +1099,11 @@ a .chip {
   max-width: 68ch;
 }
 
+/* About runs as wide as the portfolio, so its text fills the column out to the same right edge */
+#about .prose {
+  max-width: none;
+}
+
 /* The opening line reads as a slightly larger intro; "why" gets the hero's italic serif */
 .prose > p:first-child {
   font-size: clamp(1.12rem, 1.5vw, 1.3rem);
@@ -1109,13 +1124,15 @@ a .chip {
   color: var(--accent);
 }
 
-/* "Need a website or a small app built?": its own block after the projects paragraph, type only */
+/* "Looking for a student developer?": its own block closing the About text, type only, centred under it */
 .about-cta {
   margin: 1.9rem 0 2.1rem;
+  text-align: center;
 }
 
 .about-cta p {
   margin: 0;
+  text-align: center;
 }
 
 .prose .about-cta-ask {
@@ -1365,24 +1382,22 @@ a .chip {
   clip-path: inset(0 0 0 0);
 }
 
-/* Dark: the letters themselves fade from a dark ember to bright orange
-   (pure black would vanish on the dark background) */
+/* Dark: solid lavender in the site's accent with a soft neon glow; hover brightens it and the pen
+   line underneath is drawn in neon violet */
 :root[data-theme="dark"] .prose a.reach-out {
-  /* Twice as wide as the word: the first half is the resting look, the second half the brighter hover look */
-  background: linear-gradient(100deg, #8a2c0c 0%, #c2410c 20%, #fb923c 50%, #fdba74 75%, #fb923c 100%) 0 0 / 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent);
+  text-shadow: 0 0 14px color-mix(in srgb, var(--neon) 45%, transparent);
 }
 
-:root[data-theme="dark"] .prose a.reach-out:hover {
-  background-position: 100% 0;
-  color: transparent;
+:root[data-theme="dark"] .prose a.reach-out:hover,
+:root[data-theme="dark"] .prose a.reach-out:focus-visible {
+  color: var(--accent-strong);
+  text-shadow: 0 0 16px color-mix(in srgb, var(--neon) 70%, transparent);
 }
 
 :root[data-theme="dark"] .reach-out::after {
-  background: #fb923c;
-  filter: drop-shadow(0 0 4px rgb(251 146 60 / 0.6));
+  background: var(--neon);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--neon) 60%, transparent));
 }
 
 @media (max-width: 900px) {
@@ -1792,14 +1807,17 @@ a.project-icon:focus-visible {
   transition-delay: var(--delay), 0s, 0s, 0s;
 }
 
-/* The portfolio runs wider than the rest of the page, but never under the side rail */
-#work.container {
+/* The portfolio, and About under it, run wider than the rest of the page, but never under the side
+   rail. Both share one width so their edges line up. */
+#work.container,
+#about.container {
   max-width: max(var(--container), min(calc(var(--container) + 10rem), calc(100vw - 380px)));
 }
 
 /* Below 1380px the rail shows only its ticks, so it needs far less room */
 @media (max-width: 1379px) {
-  #work.container {
+  #work.container,
+  #about.container {
     max-width: max(var(--container), min(calc(var(--container) + 10rem), calc(100vw - 120px)));
   }
 }
