@@ -431,6 +431,39 @@ p {
     left: clamp(0.35rem, 1.8vw, 0.6rem);
     right: clamp(0.35rem, 1.8vw, 0.6rem);
   }
+
+  /* The toggles go quiet on phones: a bare icon and the bare language code, like the links beside them */
+  .nav-inner {
+    gap: 0.25rem;
+  }
+
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    background: none;
+    color: color-mix(in srgb, var(--text) 78%, transparent);
+  }
+
+  .theme-toggle svg {
+    width: 17px;
+    height: 17px;
+    filter: drop-shadow(0 1px 4px rgb(0 0 0 / 0.6));
+  }
+
+  :root:not([data-theme="dark"]) .theme-toggle svg {
+    filter: drop-shadow(0 0 4px rgb(255 255 255 / 0.9));
+  }
+
+  .lang-toggle {
+    height: 36px;
+    margin: 0 -0.5rem 0 0;
+    padding: 0 0.5rem;
+  }
+
+  .lang-toggle svg {
+    display: none;
+  }
 }
 
 /* ---------- Page shell (this is what slides) ---------- */
