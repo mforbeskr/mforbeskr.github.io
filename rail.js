@@ -1,5 +1,6 @@
 // Section rail: a stripe of ticks on the right edge, one per [data-rail] section on the page.
-// The current section's tick stretches out and shows its name; clicking jumps there.
+// The current section's tick stretches out and lights up; on wide screens every name shows beside
+// its tick (see style.css). Clicking jumps there.
 (function () {
   "use strict";
 

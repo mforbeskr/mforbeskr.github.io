@@ -14,16 +14,6 @@
         "fx": true
       },
       {
-        "src": "day-1-sparkle.svg",
-        "box": [
-          306,
-          911,
-          2052,
-          1140
-        ],
-        "fx": true
-      },
-      {
         "src": "day-1-waterfall.svg",
         "box": [
           2018,
@@ -143,16 +133,6 @@
         ]
       },
       {
-        "src": "day-3-sparkle.svg",
-        "box": [
-          919,
-          857,
-          1700,
-          1056
-        ],
-        "fx": true
-      },
-      {
         "src": "day-3-waterfall.svg",
         "box": [
           842,
@@ -243,16 +223,6 @@
     "focus": 0.75,
     "layers": [
       {
-        "src": "night-1-stars.svg",
-        "box": [
-          0,
-          0,
-          2560,
-          796
-        ],
-        "fx": true
-      },
-      {
         "src": "night-1-halo.svg",
         "box": [
           1623,
@@ -269,16 +239,6 @@
           826,
           2560,
           1010
-        ],
-        "fx": true
-      },
-      {
-        "src": "night-1-glitter.svg",
-        "box": [
-          1761,
-          956,
-          2174,
-          1440
         ],
         "fx": true
       },
@@ -384,32 +344,12 @@
     "focus": 0.62,
     "layers": [
       {
-        "src": "night-2-stars.svg",
-        "box": [
-          459,
-          0,
-          2327,
-          643
-        ],
-        "fx": true
-      },
-      {
         "src": "night-2-mist.svg",
         "box": [
           413,
           849,
           2327,
           995
-        ],
-        "fx": true
-      },
-      {
-        "src": "night-2-glitter.svg",
-        "box": [
-          1807,
-          964,
-          2251,
-          1408
         ],
         "fx": true
       },

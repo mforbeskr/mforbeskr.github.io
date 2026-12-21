@@ -4,9 +4,9 @@
 // Each chapter of the page shows one scene per theme (SHOW). A scene is either:
 // - a photo scene, listed in tools/photo-scenes.json: a background picture with the foreground
 //   removed (assets/scene/photo/night-1.webp), then a stack of small layers placed on the 16:9 frame:
-//   animated effects (*.svg: stars, mist, falling water) and cut-out foreground pieces (*.webp:
-//   trees, pots, grass), some of them swaying. Pieces stand in front of the effects, so stars
-//   twinkle behind the trees and the lantern glows in front of the bamboo.
+//   animated effects (*.svg: mist, falling water) and cut-out foreground pieces (*.webp:
+//   trees, pots, grass), some of them swaying. Pieces stand in front of the effects, so the mist
+//   lies behind the trees and the lantern glows in front of the bamboo.
 // - a drawn scene from tools/gen-scene.mjs: one flat picture, its animated overlay and the -top
 //   picture of what stands in front of the overlay.
 import fs from "node:fs";
@@ -64,7 +64,7 @@ function sceneMarkup(indent) {
     }
     out += `${i(1)}</div>`;
   }
-  return out + `${i(1)}<canvas class="scene-fx"></canvas>${i(1)}<div class="scene-dim"></div>${i(0)}</div>${i(0)}<!-- scene:end -->`;
+  return out + `${i(1)}<div class="scene-dim"></div>${i(0)}</div>${i(0)}<!-- scene:end -->`;
 }
 
 const indexPath = path.join(REPO, "index.html");

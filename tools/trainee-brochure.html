@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<!-- The "Trainee info" brochure behind the button in the trainee section: a general, two-page guide
+     to VIA's software engineering trainee model for companies. Every text is here twice, Danish and
+     English; ?lang=en or ?lang=da picks one. Printed to assets/trainee-info*.pdf by
+     tools/gen-trainee-pdf.mjs (run it after changing this file). -->
+<html lang="da">
+<head>
+<meta charset="utf-8"/>
+<title>Softwareingeniør-trainee</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@600;700;800&display=swap"/>
+<script>
+  document.documentElement.lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "da";
+</script>
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --bg: #fbfaf6;
+    --paper: #ffffff;
+    --text: #1c1a17;
+    --muted: #625d55;
+    --line: #e7e1d6;
+    --accent: #c2410c;
+    --accent-strong: #7c2d12;
+    --accent-soft: #fff1e6;
+    --display: "Playfair Display", Georgia, serif;
+    --body: "Lora", Georgia, serif;
+  }
+  html:lang(da) [lang="en"], html:lang(en) [lang="da"] { display: none !important; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--body);
+    color: var(--text);
+    font-size: 10pt;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    padding: 16mm 17mm 14mm;
+    background: var(--bg);
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    display: flex;
+    flex-direction: column;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  /* one soft accent wash in a corner, nothing else decorative */
+  .page::before {
+    content: "";
+    position: absolute;
+    inset: -70mm -70mm auto auto;
+    width: 150mm;
+    height: 150mm;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--accent-soft), transparent);
+    z-index: 0;
+  }
+  .page > * { position: relative; z-index: 1; }
+
+  .eyebrow {
+    margin: 0 0 3mm;
+    font-size: 7.6pt;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.15; }
+  h1 { font-size: 27pt; font-weight: 800; max-width: 150mm; }
+  h1 em, h2 em { font-style: normal; color: var(--accent); }
+  h2 { font-size: 15.5pt; font-weight: 700; margin-bottom: 3mm; }
+  h3 { font-size: 10.8pt; font-weight: 700; margin-bottom: 1.2mm; }
+  p { margin: 0; }
+  .lead { margin-top: 5mm; font-size: 11.2pt; line-height: 1.55; color: var(--muted); max-width: 160mm; }
+
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 8mm 0 9mm; }
+  .tile {
+    padding: 4.2mm 4.5mm;
+    background: var(--paper);
+    border: 0.3mm solid var(--line);
+    border-radius: 3mm;
+  }
+  .tile strong { display: block; font-family: var(--display); font-size: 12pt; color: var(--accent-strong); margin-bottom: 0.8mm; }
+  .tile span { color: var(--muted); font-size: 9.2pt; line-height: 1.4; display: block; }
+
+  .cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 9mm; }
+  .muted { color: var(--muted); }
+  .dots { list-style: none; padding: 0; margin: 3mm 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm 4mm; }
+  .dots li { position: relative; padding-left: 4mm; font-weight: 600; font-size: 9.4pt; }
+  .dots li::before { content: ""; position: absolute; left: 0.4mm; top: 0.55em; width: 1.7mm; height: 1.7mm; border-radius: 50%; background: var(--accent); }
+  .stack > * + * { margin-top: 2.6mm; }
+
+  .rule { height: 0.3mm; background: var(--line); margin: 9mm 0 7mm; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5mm 9mm; }
+  .item { padding-left: 4.5mm; border-left: 0.7mm solid var(--accent); }
+  .item p { color: var(--muted); font-size: 9.4pt; line-height: 1.45; }
+
+  /* page 2 */
+  .semesters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 4mm; }
+  .sem { padding: 4.5mm; background: var(--paper); border: 0.3mm solid var(--line); border-radius: 3mm; }
+  .sem .num { font-family: var(--display); font-size: 20pt; font-weight: 800; color: var(--accent); line-height: 1; }
+  .sem h3 { margin: 1.5mm 0 2mm; }
+  .tags { display: flex; flex-wrap: wrap; gap: 1.4mm; margin-bottom: 2.4mm; }
+  .tags span { font-size: 7.8pt; font-weight: 600; padding: 0.6mm 2.2mm; border-radius: 9mm; background: var(--accent-soft); color: var(--accent-strong); }
+  .sem p { font-size: 8.9pt; color: var(--muted); line-height: 1.4; }
+
+  .tasks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm 6mm; margin-top: 5mm; }
+  .task h3 { font-size: 10pt; }
+  .task h3 b { color: var(--accent); margin-right: 1mm; }
+  .task p { font-size: 8.9pt; color: var(--muted); line-height: 1.4; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 4mm; }
+  .step { padding: 4.2mm 4.5mm; border-radius: 3mm; background: var(--accent-soft); }
+  .step h3 { color: var(--accent-strong); }
+  .step p { font-size: 8.9pt; color: var(--text); line-height: 1.4; }
+
+  .foot {
+    margin-top: auto;
+    padding-top: 5mm;
+    border-top: 0.3mm solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 8mm;
+    font-size: 8.6pt;
+    color: var(--muted);
+  }
+  .foot a { color: var(--accent-strong); font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- ============ Page 1: the model ============ -->
+<section class="page">
+  <p class="eyebrow"><span lang="da">Softwareingeniør · Trainee · VIA University College</span><span lang="en">Software engineering · Trainee · VIA University College</span></p>
+  <h1>
+    <span lang="da">En softwarestuderende i jeres team, <em>gennem hele studiet</em></span>
+    <span lang="en">A software student on your team, <em>all the way through</em></span>
+  </h1>
+  <p class="lead">
+    <span lang="da">Trainee er VIA University Colleges model, hvor en softwareingeniørstuderende arbejder i en virksomhed, mens studiet foregår online. Modellen startede i august 2024. Det er samme uddannelse og samme diplom, bare tættere på praksis fra starten.</span>
+    <span lang="en">Trainee is VIA University College's model where a software engineering student works at a company while their classes run online. It started in August 2024. It's the same degree and the same diploma, just closer to real work from the start.</span>
+  </p>
+
+  <div class="tiles">
+    <div class="tile">
+      <strong><span lang="da">Trainee ≈ studiejob</span><span lang="en">Trainee ≈ student job</span></strong>
+      <span lang="da">med mere fleksibilitet og kontinuitet</span><span lang="en">with more flexibility and continuity</span>
+    </div>
+    <div class="tile">
+      <strong><span lang="da">Samme uddannelse</span><span lang="en">Same degree</span></strong>
+      <span lang="da">samme pensum, eksaminer og diplom</span><span lang="en">same curriculum, exams and diploma</span>
+    </div>
+    <div class="tile">
+      <strong><span lang="da">Online undervisning</span><span lang="en">Online classes</span></strong>
+      <span lang="da">bliver optaget, så den kan ses senere</span><span lang="en">recorded, so they can be watched later</span>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="stack">
+      <h2><span lang="da">Konceptet</span><span lang="en">The idea</span></h2>
+      <p>
+        <span lang="da">En trainee kan i praksis forstås som en studentermedhjælper. Forskellen er, at undervisningen er online og optaget, så den studerende kan planlægge studiet efter virksomhedens behov og ikke kun omvendt.</span>
+        <span lang="en">In practice, a trainee works much like a student worker. The difference is that classes are online and recorded, so the student can plan their studies around the company's needs, not only the other way round.</span>
+      </p>
+      <p class="muted">
+        <span lang="da">Med en trainee får virksomheden:</span>
+        <span lang="en">With a trainee, the company gets:</span>
+      </p>
+      <ul class="dots">
+        <li><span lang="da">Samme uddannelse</span><span lang="en">The same degree</span></li>
+        <li><span lang="da">Større fleksibilitet</span><span lang="en">More flexibility</span></li>
+        <li><span lang="da">Tættere samarbejde</span><span lang="en">Closer teamwork</span></li>
+        <li><span lang="da">Mere kontinuitet</span><span lang="en">More continuity</span></li>
+        <li><span lang="da">Ofte erhvervserfaring</span><span lang="en">Often work experience</span></li>
+        <li><span lang="da">En langsigtet relation</span><span lang="en">A long-term relationship</span></li>
+      </ul>
+    </div>
+    <div class="stack">
+      <h2><span lang="da">Hvem er traineerne?</span><span lang="en">Who are the trainees?</span></h2>
+      <p>
+        <span lang="da">Traineerne er typisk ældre end på de ordinære uddannelser. Nogle har allerede erfaring fra branchen, andre skifter fag eller kommer med en gymnasial baggrund.</span>
+        <span lang="en">Trainees are usually older than students on the regular programmes. Some already have industry experience, others are changing careers or come straight from upper secondary school.</span>
+      </p>
+      <p class="muted">
+        <span lang="da">Efter onboarding kan de typisk arbejde selvstændigt med afgrænsede opgaver og tage ansvar i et team, med faglig sparring fra både virksomheden og VIA.</span>
+        <span lang="en">After onboarding they can usually work on their own on well-defined tasks and take responsibility in a team, with support from both the company and VIA.</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <h2><span lang="da">Samarbejdet i <em>praksis</em></span><span lang="en">How it <em>works</em></span></h2>
+  <div class="grid" style="margin-top: 4mm">
+    <div class="item">
+      <h3><span lang="da">Tid og fleksibilitet</span><span lang="en">Time and flexibility</span></h3>
+      <p><span lang="da">Tirsdag og onsdag er som udgangspunkt afsat til arbejdet, men dagene kan flyttes. Den studerende kan også være med til daglige Scrum-møder.</span><span lang="en">Tuesday and Wednesday are set aside for work by default, but the days can move. The student can also join daily Scrum meetings.</span></p>
+    </div>
+    <div class="item">
+      <h3><span lang="da">Ansættelse og løn</span><span lang="en">Contract and pay</span></h3>
+      <p><span lang="da">Ansættes som en studentermedhjælper. Tid, opgaver og løn aftales direkte. VIA foreslår IDA's vejledende timeløn for ingeniørstuderende som udgangspunkt, og uddannelsen er SU-berettiget.</span><span lang="en">Hired like a student worker. Hours, tasks and pay are agreed directly. VIA suggests IDA's recommended hourly rate for engineering students as a starting point, and students can receive SU.</span></p>
+    </div>
+    <div class="item">
+      <h3><span lang="da">Vejleder og mentor</span><span lang="en">Supervisor and mentor</span></h3>
+      <p><span lang="da">Virksomheden udpeger en vejleder med ingeniørbaggrund til de faglige spørgsmål og en mentor, der hjælper med at falde godt til.</span><span lang="en">The company names a supervisor with an engineering background for technical questions, and a mentor who helps the student settle in.</span></p>
+    </div>
+    <div class="item">
+      <h3><span lang="da">Relevante opgaver</span><span lang="en">Relevant tasks</span></h3>
+      <p><span lang="da">Opgaverne bør så vidt muligt hænge sammen med studiet, så teorien bliver brugt i virksomhedens rigtige udviklingsmiljø.</span><span lang="en">Tasks should link to the studies where possible, so the theory gets used in the company's real development setup.</span></p>
+    </div>
+    <div class="item">
+      <h3><span lang="da">VIA sætter rammen</span><span lang="en">VIA handles the framework</span></h3>
+      <p><span lang="da">VIA har ansvaret for uddannelsens kvalitet og hjælper med det formelle. I får en fast kontaktperson, og VIA kommer på besøg ved semesterstart.</span><span lang="en">VIA is responsible for the quality of the education and helps with the formal side. You get one fixed contact person, and VIA visits at the start of the semester.</span></p>
+    </div>
+    <div class="item">
+      <h3><span lang="da">Tryghed for begge</span><span lang="en">Safe for both sides</span></h3>
+      <p><span lang="da">Ansættelsen følger de almindelige regler. Hvis samarbejdet stopper, kan den studerende fortsætte og færdiggøre uddannelsen.</span><span lang="en">Employment follows the usual rules. If the collaboration ends, the student can carry on and finish the degree.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Page 2: from study to tasks, and getting started ============ -->
+<section class="page">
+  <p class="eyebrow"><span lang="da">Fra studie til opgaver</span><span lang="en">From study to tasks</span></p>
+  <h2 style="font-size: 21pt"><span lang="da">Hvad kan en trainee <em>bidrage med?</em></span><span lang="en">What can a trainee <em>help with?</em></span></h2>
+  <p class="lead" style="margin-top: 3mm; font-size: 10.4pt">
+    <span lang="da">Allerede efter 2. semester kan den studerende bidrage til afgrænsede udviklingsopgaver. Sådan bygges det op de første tre semestre.</span>
+    <span lang="en">From the end of the 2nd semester, the student can take on well-defined development tasks. This is how the first three semesters build up.</span>
+  </p>
+
+  <div class="semesters">
+    <div class="sem">
+      <div class="num">1.</div>
+      <h3><span lang="da">Programmering og modellering</span><span lang="en">Programming and modelling</span></h3>
+      <div class="tags"><span>Java</span><span>HTML/CSS</span><span>JavaScript</span><span>UML</span></div>
+      <p><span lang="da">Et praktisk fundament i kode, enkel webudvikling, modellering og projektarbejde.</span><span lang="en">A practical base in code, simple web development, modelling and project work.</span></p>
+    </div>
+    <div class="sem">
+      <div class="num">2.</div>
+      <h3><span lang="da">Systemudvikling og samarbejde</span><span lang="en">Systems and teamwork</span></h3>
+      <div class="tags"><span>SQL</span><span>PostgreSQL</span><span>MongoDB</span><span>Client-server</span><span>Test</span><span>Scrum</span></div>
+      <p><span lang="da">Databaser, test, client-server og API'er, plus agile metoder som Scrum og Unified Process.</span><span lang="en">Databases, testing, client-server and APIs, plus agile methods like Scrum and Unified Process.</span></p>
+    </div>
+    <div class="sem">
+      <div class="num">3.</div>
+      <h3><span lang="da">Distribuerede systemer</span><span lang="en">Distributed systems</span></h3>
+      <div class="tags"><span>C#</span><span>.NET</span><span>REST</span><span>Docker</span></div>
+      <p><span lang="da">C# og .NET, REST-API'er, Docker, algoritmer og datastrukturer og distribuerede systemer.</span><span lang="en">C# and .NET, REST APIs, Docker, algorithms and data structures, and distributed systems.</span></p>
+    </div>
+  </div>
+
+  <h2 style="margin-top: 9mm"><span lang="da">Typiske opgaver i virksomheden</span><span lang="en">Typical tasks at the company</span></h2>
+  <div class="tasks">
+    <div class="task">
+      <h3><b>1</b><span lang="da">Features og vedligehold</span><span lang="en">Features and upkeep</span></h3>
+      <p><span lang="da">Mindre opgaver, fejlrettelser og forbedringer i eksisterende kode.</span><span lang="en">Smaller tasks, bug fixes and improvements in existing code.</span></p>
+    </div>
+    <div class="task">
+      <h3><b>2</b><span lang="da">Integrationer og API'er</span><span lang="en">Integrations and APIs</span></h3>
+      <p><span lang="da">Client-server, dataflow og afgrænsede integrationer.</span><span lang="en">Client-server, data flow and well-defined integrations.</span></p>
+    </div>
+    <div class="task">
+      <h3><b>3</b><span lang="da">Databaser</span><span lang="en">Databases</span></h3>
+      <p><span lang="da">SQL, PostgreSQL, MongoDB og datamodeller.</span><span lang="en">SQL, PostgreSQL, MongoDB and data models.</span></p>
+    </div>
+    <div class="task">
+      <h3><b>4</b><span lang="da">Test og kvalitet</span><span lang="en">Testing and quality</span></h3>
+      <p><span lang="da">Unit-, integrations- og scenarietests.</span><span lang="en">Unit, integration and scenario tests.</span></p>
+    </div>
+    <div class="task">
+      <h3><b>5</b><span lang="da">Dokumentation og krav</span><span lang="en">Docs and requirements</span></h3>
+      <p><span lang="da">Use cases, UML og domænemodeller.</span><span lang="en">Use cases, UML and domain models.</span></p>
+    </div>
+    <div class="task">
+      <h3><b>6</b><span lang="da">Agilt teamarbejde</span><span lang="en">Agile teamwork</span></h3>
+      <p><span lang="da">Git, Scrum, UP og fælles udviklingsprojekter.</span><span lang="en">Git, Scrum, UP and shared development projects.</span></p>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <h2><span lang="da">Sådan kommer I <em>i gang</em></span><span lang="en">How to <em>get started</em></span></h2>
+  <div class="steps">
+    <div class="step">
+      <h3><span lang="da">1 · Første snak</span><span lang="en">1 · A first chat</span></h3>
+      <p><span lang="da">Tag kontakt til VIA om, hvordan jeres virksomhed kan blive traineevirksomhed.</span><span lang="en">Get in touch with VIA about how your company can become a trainee company.</span></p>
+    </div>
+    <div class="step">
+      <h3><span lang="da">2 · Stillingsopslag</span><span lang="en">2 · Job posting</span></h3>
+      <p><span lang="da">Sammen med VIA laver I et opslag, ligesom når I søger praktikanter eller studentermedhjælpere.</span><span lang="en">Together with VIA you write a posting, just like when you look for interns or student workers.</span></p>
+    </div>
+    <div class="step">
+      <h3><span lang="da">3 · Onboarding</span><span lang="en">3 · Onboarding</span></h3>
+      <p><span lang="da">VIA koordinerer forløbet, giver jer en fast kontaktperson og kommer på besøg.</span><span lang="en">VIA coordinates the process, gives you a fixed contact person and comes to visit.</span></p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span><span lang="da">Officiel information fra VIA:</span><span lang="en">Official information from VIA:</span> <a href="https://via.dk/ingenioertrainee-virksomhed">via.dk/ingenioertrainee-virksomhed</a></span>
+    <span><span lang="da">Spørgsmål?</span><span lang="en">Questions?</span> <a href="mailto:mforbeskr@outlook.dk">mforbeskr@outlook.dk</a></span>
+  </div>
+</section>
+
+</body>
+</html>

@@ -790,14 +790,6 @@ a .chip {
   opacity: max(calc(var(--dim, 0) * 0.74), calc(var(--scrim, 0) * 0.16));
 }
 
-.scene-fx {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
 /* Three scenes are stacked, each a picture per theme plus a few small layers on it; a later scene
    fades in over the previous as its part of the page arrives. Nothing scales or moves with the
    scroll (only a small sideways cursor drift): a plain cross-fade looks the same on every screen. */
@@ -812,6 +804,20 @@ a .chip {
   opacity: 1;
 }
 
+/* Dark mode: each night picture is dimmed a step, the later scenes (behind most of the text) more */
+:root[data-theme="dark"] .scene-chapter::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+:root[data-theme="dark"] .scene-chapter:not([data-chapter="1"])::after {
+  opacity: 0.28;
+}
+
 /* Once fully covered, a scene stops being painted */
 .scene-chapter.is-covered {
   visibility: hidden;
@@ -819,12 +825,10 @@ a .chip {
 }
 
 /* scene.js sets the picture (data-src) and, on screens narrower than 16:9, aims it at its focus */
-/* A little wider than the screen, so the cursor drift (--pan, desktop only) never shows an edge */
 .scene-set {
   position: absolute;
-  inset: 0 -24px;
+  inset: 0;
   background: var(--scene-x, 50%) 100% / cover no-repeat;
-  transform: translate3d(var(--pan, 0px), 0, 0);
   transition: opacity 0.9s ease, visibility 0.9s;
 }
 
@@ -1887,23 +1891,39 @@ a.project-icon:focus-visible {
 }
 
 /* ---------- Call to action ---------- */
-/* Kept quiet on purpose: a heading, one line of text and three plain links */
+/* Kept quiet on purpose: a heading, one line of text, one email button and two small links.
+   It fills the screen below the top bar, so "Let's talk" lands on it alone, with the rest of the
+   page out of view (the rail lands it 28px under the 62px bar, hence the 90px). */
 #contact {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - 90px);
   padding-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
 .cta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem 2.5rem;
+  display: grid;
+  justify-items: start;
+  gap: 1.6rem;
 }
 
 .cta p {
   max-width: 54ch;
   margin: 0;
-  font-size: 1rem;
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
+  color: var(--muted);
+}
+
+.cta-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+}
+
+.cta-address {
+  font-size: 0.9rem;
   color: var(--muted);
 }
 
@@ -1917,9 +1937,9 @@ a.project-icon:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  color: var(--text);
+  color: var(--muted);
   text-decoration: none;
   transition: color 0.2s;
 }
@@ -2761,7 +2781,7 @@ a.project-icon:focus-visible {
 
 /* ---------- Home: the start screen ---------- */
 /* The first screen holds everything at once, straight on the scenery: the greeting and intro on the
-   left, the portrait on the right, and the live GitHub activity along the foot. The portfolio is its own place, over the edge below (edge.js). */
+   left, the portrait on the right, and the live GitHub activity along the foot. */
 .hero-stage {
   align-content: stretch;
   overflow-x: clip;
@@ -2812,6 +2832,11 @@ a.project-icon:focus-visible {
 
 /* Where the two sit side by side, a smaller size: smaller squares, and the newest four log lines */
 @media (min-width: 901px) {
+  /* the intro sits a little below the middle of the space above the strip */
+  .start .hero {
+    padding-top: clamp(1.5rem, 12svh, 7rem);
+  }
+
   .start .gh-strip {
     margin-bottom: clamp(0.5rem, 6svh, 4rem);
   }
@@ -2877,96 +2902,6 @@ a.project-icon:focus-visible {
     padding: 0.65rem 0.95rem;
     font-size: 0.88rem;
   }
-}
-
-/* ---------- Home: one long background ---------- */
-/* From the start screen to the portfolio the two scenes are one picture that follows the scroll
-   (--travel and --mix from scene.js). By day they are two storeys of the same house: the terrace floor,
-   the edge of the slab (--slab), then the ceiling of the room below. At night both look out over the
-   same lake: the waterlines are lined up and the first view melts into the second. */
-.scene {
-  --slab: 6svh;
-}
-
-/* As much room as the pictures need to keep pace with the page between the two sections */
-.floor-edge {
-  height: calc(max(100svh, 56.25vw + 27px) - 100svh + 6svh + 22px);
-}
-
-/* The whole picture, also what a wide screen crops off the top, so the ceiling is there to pass */
-.scene-day {
-  top: auto;
-  height: max(100%, 56.25vw + 27px);
-}
-
-[data-chapter="1"] .scene-day {
-  transform: translate3d(var(--pan, 0px), calc(var(--travel, 0) * -1 * (100% + var(--slab))), 0);
-}
-
-[data-chapter="2"] .scene-day {
-  transform: translate3d(var(--pan, 0px), calc((1 - var(--travel, 0)) * (100% + var(--slab))), 0);
-}
-
-[data-chapter="2"] .scene-day::before {
-  content: "";
-  position: absolute;
-  inset: auto 0 100%;
-  height: calc(var(--slab) + 1px);
-  z-index: 1;
-  /* the lit lip of the terrace floor, the plain face of the slab, and a thin crease where the ceiling starts */
-  background: linear-gradient(#7d6444 0 1px, #fffaf0 1px 6px, #d9c6a8 6px calc(100% - 1px), #8a6a48 calc(100% - 1px));
-  /* its soft shadow on the planks */
-  box-shadow: 0 6px 12px -2px rgb(62 38 16 / 0.35);
-}
-
-/* Indoors: the room below lies in shade, deepest under the ceiling and out in the corners, and lightest
-   at the window. It falls once you are over the edge (--indoors from scene.js), not while you push. */
-[data-chapter="2"] .scene-day::after,
-[data-chapter="3"] .scene-day::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(rgb(52 34 18 / 0.34), rgb(52 34 18 / 0.08) 24%, transparent 45%),
-    radial-gradient(75% 80% at 50% 48%, rgb(62 42 24 / 0.1) 30%, rgb(52 34 18 / 0.42));
-  opacity: var(--indoors, 0);
-}
-
-/* The veil behind the text turns to warm shade on the way in, or it would wash the shadow out again;
-   the small labels go a step deeper to stay readable on it */
-:root[data-theme="light"] .scene-dim {
-  background: color-mix(in srgb, #b89a78 calc(var(--indoors, 0) * 11%), var(--bg));
-}
-
-:root[data-theme="light"] .hero-stage ~ .section .eyebrow {
-  color: var(--chip-text);
-}
-
-/* night-1's waterline sits 476px above the foot of the picture, night-2's 482px */
-[data-chapter="1"] .scene-night {
-  transform-origin: 50% 100%;
-  transform: translate3d(var(--pan, 0px), 0, 0) scale(1.0126);
-}
-
-.scene-chapter[data-chapter="2"] {
-  opacity: 1;
-  transition: none;
-}
-
-:root[data-theme="dark"] .scene-chapter[data-chapter="2"] {
-  opacity: var(--mix, 0);
-}
-
-/* Out of sight is not painted */
-.scene.is-above [data-chapter="2"],
-.scene.is-below [data-chapter="1"] {
-  visibility: hidden;
-  transition: none;
-}
-
-/* While edge.js moves the page, nothing else may ease the scroll */
-.is-tipping {
-  scroll-behavior: auto;
 }
 
 /* ---------- Hobbies: neon signs on the wall ---------- */
@@ -3519,7 +3454,7 @@ html[data-dir="back"]::view-transition-new(page) {
 .rail ol {
   display: grid;
   justify-items: end;
-  gap: 2px;
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -3529,7 +3464,7 @@ html[data-dir="back"]::view-transition-new(page) {
   display: flex;
   align-items: center;
   gap: 0.7rem;
-  padding: 7px 0 7px 12px;
+  padding: 4px 0 4px 12px;
   color: var(--muted);
   text-decoration: none;
 }
@@ -3579,11 +3514,26 @@ html[data-dir="back"]::view-transition-new(page) {
   box-shadow: 0 0 10px var(--neon);
 }
 
-/* There is only room for the current section's name beside wide layouts */
+/* Beside wide layouts there is room for every name: the others stay small and muted (as on
+   hover), the current one in the text colour. Narrower, only hovering shows a name. */
 @media (min-width: 1380px) {
-  .rail a[aria-current] .rail-text {
-    opacity: 1;
+  .rail-text {
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    opacity: 0.75;
     transform: none;
+    transition: opacity 0.3s, font-size 0.3s var(--ease-out), letter-spacing 0.3s var(--ease-out);
+  }
+
+  .rail a:hover .rail-text,
+  .rail a:focus-visible .rail-text {
+    opacity: 1;
+  }
+
+  .rail a[aria-current] .rail-text {
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    opacity: 1;
   }
 }
 
@@ -4166,47 +4116,34 @@ img.cloth-hidden {
   transition: none !important;
 }
 
-/* ---------- Home: trainee (a student job and a trainee spot, side by side) ---------- */
-.trainee-compare {
+/* ---------- Home: trainee (one short block: a line, three facts, one button) ---------- */
+.trainee-facts {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.85rem, 2vw, 1.25rem);
-  max-width: 760px;
-}
-
-.trainee-card {
-  padding: 1.15rem 1.3rem 1.25rem;
-}
-
-.trainee-card h3 {
-  margin: 0 0 0.35rem;
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  line-height: 1.2;
-}
-
-.trainee-card p {
-  margin: 0;
+  gap: 0.55rem;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+  font-size: 1.08rem;
   color: var(--muted);
-  line-height: 1.5;
 }
 
-.trainee-card.is-me,
-:root[data-theme="dark"] .trainee-card.is-me {
-  border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+.trainee-facts li {
+  position: relative;
+  padding-left: 1.4rem;
 }
 
-.trainee-card.is-me h3 {
-  color: var(--accent);
+.trainee-facts li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.62em;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
-.trainee-note {
-  margin: 1.5rem 0 1.25rem;
-  max-width: 56ch;
-}
-
-@media (max-width: 600px) {
-  .trainee-compare {
-    grid-template-columns: 1fr;
-  }
+.trainee-facts strong {
+  color: var(--text);
+  font-weight: 600;
 }

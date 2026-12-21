@@ -74,9 +74,10 @@
     "rail.hobbies": "Hobbyer",
     "rail.contact": "Kontakt",
     "home.lead":
-      'Jeg læser til softwareingeniør på <span data-semester="ordinal">3.</span> semester ' +
-      "på VIA University College. Min årgang er frontrunners for den fleksible onlinestudiemodel, hvilket giver mig stor frihed i hverdagen. " +
-      "Jeg er glad for hele rejsen fra softwarearkitektur til færdig full-stack-løsning, men min største drivkraft er at bygge digitale produkter, der skaber reel værdi for dem, der bruger dem.",
+      'Jeg læser til softwareingeniør som trainee på <span data-semester="ordinal">3.</span> semester ' +
+      "på VIA University College. Min årgang er frontrunners for VIA's nye traineemodel, og jeg søger muligheder for at arbejde som trainee. " +
+      "Jeg kan lide hvert skridt fra arkitektur til full-stack, og jeg trives bedst, når jeg bygger noget, der faktisk gør en forskel: " +
+      "en nemmere arbejdsgang, en lettere hverdag eller et værktøj, der burde have fandtes i forvejen.",
     "home.seeWork": "Se mit arbejde",
     "home.readCv": "Læs mit CV",
     "facts.aria": "Hurtige fakta",
@@ -124,13 +125,13 @@
     "rail.trainee": "Trainee",
     "trainee.eyebrow": "Trainee",
     "trainee.title": "Jeg søger en traineeplads",
-    "trainee.lead": "Jeg vil gerne et sted hen med rigtige opgaver, gerne lidt over mit niveau, så jeg lærer hurtigere, end jeg ville af studiet alene.",
-    "trainee.jobTitle": "Studiejob",
-    "trainee.job": "Jobbet er bisagen. I har mig et par timer om ugen rundt om min undervisning.",
-    "trainee.meTitle": "Trainee",
-    "trainee.me": "Studiet er bisagen. Jeg er hos jer flere dage om ugen og lægger studiet rundt om jer.",
-    "trainee.note": "Min undervisning er online, og det er det, der får det til at gå op. Nysgerrig på, hvordan en uge ser ud? Så spørg bare.",
+    "trainee.lead": "Trainee er en nyere måde at læse softwareingeniør på hos VIA. Tænk på det som et studiejob med mere frihed.",
+    "trainee.days": "<strong>Tirsdag og onsdag</strong> hos jeres team.",
+    "trainee.online": "<strong>Undervisning online</strong> og optaget, så dagene kan flyttes.",
+    "trainee.same": "<strong>Samme uddannelse</strong> og eksaminer som alle andre.",
     "trainee.cta": "Lad os tage en snak",
+    "trainee.info": "Trainee-info",
+    "trainee.pdf": "assets/trainee-info-da.pdf",
 
     "work.eyebrow": "Portfolio",
     "work.title": "Se hvad jeg har bygget",
@@ -176,7 +177,7 @@
     "contact.eyebrow": "Kontakt",
     "contact.title": "Lad os tage en snak.",
     "contact.text":
-      "Søger I hjælp 2-3 dage om ugen, eller har I brug for at få bygget en hjemmeside eller en lille app? " +
+      "Søger I hjælp 2 dage om ugen, eller har I brug for at få bygget en hjemmeside eller en lille app? " +
       "Jeg hører meget gerne fra jer.",
     "contact.cv": "Hent mit CV",
     "contact.email": "Send mig en mail",

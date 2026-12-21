@@ -7,8 +7,9 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Wrap each word in a mask so it can slide up; the spaces stay as text, so it reads normally.
+  // A non-breaking space keeps two words together as one (like "trainee spot", both highlighted).
   function splitWords(el, cls) {
-    var words = el.textContent.trim().split(/\s+/);
+    var words = el.textContent.trim().split(/[ \t\r\n]+/);
     el.textContent = "";
     words.forEach(function (word, i) {
       var outer = document.createElement("span");
