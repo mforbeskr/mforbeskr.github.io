@@ -28,6 +28,19 @@ const candidates = [
 const browser = candidates.find((p) => p && fs.existsSync(p));
 if (!browser) throw new Error("No Edge or Chrome found; set BROWSER=/path/to/browser");
 
+// My phone number goes on the PDFs only, never into the brochure source or this repo. It's read from
+// tools/cv-private.json (git-ignored, shared with gen-cv-pdf.mjs) and put in place of the
+// <!--PHONE--> marker in a temporary copy of the brochure that is printed and then deleted.
+const privateFile = path.join(REPO, "tools/cv-private.json");
+const phone = fs.existsSync(privateFile) ? JSON.parse(fs.readFileSync(privateFile, "utf8")).phone : "";
+if (!phone) console.warn("No phone in tools/cv-private.json: the PDFs are printed without one.");
+const brochure = fs.readFileSync(SOURCE, "utf8");
+if (!brochure.includes("<!--PHONE-->")) throw new Error("<!--PHONE--> marker not found in the brochure");
+const printable = brochure.replace("<!--PHONE-->",
+  phone ? `<a href="tel:${phone.replace(/\s/g, "")}">${phone}</a>` : "");
+const printFile = path.join(REPO, "tools/.trainee-print.html");
+fs.writeFileSync(printFile, printable);
+
 // Edge can hand off to a background process and return before the PDF is written, so wait until the
 // file exists and its size has stopped changing.
 function waitForFile(file, ms = 30000) {
@@ -54,7 +67,7 @@ for (const [lang, file] of Object.entries(OUTPUTS)) {
       "--no-pdf-header-footer",
       "--virtual-time-budget=5000",
       `--print-to-pdf=${out}`,
-      pathToFileURL(SOURCE).href + "?lang=" + lang,
+      pathToFileURL(printFile).href + "?lang=" + lang,
     ], { stdio: "ignore" });
     waitForFile(out);
   } finally {
@@ -62,3 +75,4 @@ for (const [lang, file] of Object.entries(OUTPUTS)) {
   }
   console.log(`${lang}: ${file} (${Math.round(fs.statSync(out).size / 1024)} KB)`);
 }
+fs.rmSync(printFile, { force: true });
