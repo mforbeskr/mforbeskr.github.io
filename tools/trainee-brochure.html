@@ -4,7 +4,8 @@
      English; ?lang=en or ?lang=da picks one. Printed to assets/trainee-info*.pdf by
      tools/gen-trainee-pdf.mjs (run it after changing this file).
      Look: a printed report in the site's dark-mode colours. White pages with a near-black masthead on
-     each page and a near-black closing block for the contact, violet and lavender as the accent, type,
+     each page and a near-black closing block (the school's contacts, then an invitation to write to
+     me), violet and lavender as the accent, type,
      hairline rules and columns doing the rest: no cards, boxes, pills, spaced capitals or drop cap. -->
 <html lang="da">
 <head>
@@ -112,7 +113,7 @@
   /* page 2 opens on the white page: only the table's header row is dark */
   .pagehead h1 em { color: var(--accent); }
   .intro { margin-top: 3mm; font-size: 10.6pt; color: var(--muted); max-width: 160mm; }
-  table { width: 100%; border-collapse: collapse; margin-top: 6mm; }
+  table { width: 100%; border-collapse: collapse; margin-top: 5mm; }
   thead th {
     text-align: left; font-family: var(--body); font-weight: 600; font-size: 9.2pt;
     color: var(--lavender-soft); background: var(--night); padding: 2.2mm 0 2.2mm;
@@ -120,7 +121,7 @@
   }
   thead th:first-child { padding-left: 3mm; }
   thead th:last-child { box-shadow: none; }
-  tbody td { vertical-align: top; padding: 3.1mm 0 3.3mm; border-bottom: 0.25mm solid var(--line); }
+  tbody td { vertical-align: top; padding: 2.5mm 0 2.7mm; border-bottom: 0.25mm solid var(--line); }
   tbody td.num { padding-left: 3mm; }
   tbody tr:last-child td { border-bottom: 0; }
   .num { width: 20mm; font-family: var(--display); font-weight: 800; font-size: 25pt; line-height: 0.95; color: var(--accent); }
@@ -135,32 +136,28 @@
   .work h3 b { font-family: var(--body); font-weight: 600; color: var(--accent); margin-right: 1.6mm; }
   .work p { font-size: 8.9pt; color: var(--muted); line-height: 1.4; }
 
-  /* getting started: three steps with big numerals, split by hairlines */
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); }
-  .steps > div { padding: 0 5mm; }
-  .steps > div:first-child { padding-left: 0; }
-  .steps > div + div { border-left: 0.25mm solid var(--line); }
-  .steps .n { font-family: var(--display); font-weight: 800; font-size: 22pt; line-height: 1; color: var(--accent); }
-  .steps h3 { margin: 1.6mm 0 1mm; }
-  .steps p { font-size: 9.1pt; color: var(--muted); line-height: 1.45; }
-
-  /* page 2 ends in a near-black block, like the masthead: the contact and the page's footer */
-  .steps-section { margin-bottom: 6.5mm; }
+  /* page 2 ends in a near-black block, like the masthead: the school's contacts, then me */
   .closing {
-    margin: auto -18mm -10mm; padding: 7mm 18mm 6.5mm;
+    margin: auto -18mm -10mm; padding: 6mm 18mm 7mm;
     background: radial-gradient(80% 140% at 0% 100%, rgb(124 58 237 / 0.1), transparent 60%), var(--night);
     color: var(--on-night);
   }
   .contact h2 { margin-bottom: 2mm; color: #fff; }
   .contact em { color: var(--lavender); }
   .contact > p { max-width: 150mm; color: var(--on-night-muted); font-size: 9.4pt; line-height: 1.5; }
-  .people { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gut); margin-top: 4mm; }
-  .person { font-size: 10pt; line-height: 1.6; color: var(--on-night); }
+  .people { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gut); margin-top: 3mm; }
+  .person { font-size: 10pt; line-height: 1.45; color: var(--on-night); }
   .person strong { display: block; font-family: var(--display); font-size: 14pt; color: #fff; margin-bottom: 0.6mm; }
   .person .role { font-style: italic; color: var(--on-night-muted); font-size: 9.4pt; }
   .person a { display: inline-block; margin-top: 0.4mm; color: #fff; font-weight: 700; font-size: 10.6pt; letter-spacing: 0.01em; text-decoration: none; }
-  .closing .foot { margin-top: 5mm; border-top-color: var(--night-line); color: var(--on-night-muted); }
-  .closing .foot a { color: var(--lavender-soft); }
+  .official { margin-top: 3mm; font-size: 8.6pt; color: var(--on-night-muted); }
+  .official a { color: var(--lavender-soft); font-weight: 600; text-decoration: none; }
+  /* the last word goes to me: the reader is invited to write */
+  .me { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gut); margin-top: 4mm; padding-top: 4mm; border-top: 0.25mm solid var(--night-line); }
+  .me h2 { margin-bottom: 2mm; color: #fff; }
+  .me em { color: var(--lavender); }
+  .me p { color: var(--on-night-muted); font-size: 9.4pt; line-height: 1.5; }
+  .me .person { align-self: end; }
 
   .foot {
     margin-top: auto;
@@ -283,8 +280,8 @@
   <header class="pagehead">
   <h1 style="font-size: 24pt"><span lang="da">Hvad kan en trainee <em>bidrage med?</em></span><span lang="en">What can a trainee <em>help with?</em></span></h1>
   <p class="intro">
-    <span lang="da">Kompetencerne bygges op semester for semester, og opgaverne hos jer kan vokse med. Sådan ser de første tre semestre ud.</span>
-    <span lang="en">Skills build up semester by semester, and the tasks at your company can grow with them. This is what the first three semesters look like.</span>
+    <span lang="da">Kompetencerne bygges op semester for semester, og opgaverne hos jer kan vokse med. Sådan ser de første fire semestre ud.</span>
+    <span lang="en">Skills build up semester by semester, and the tasks at your company can grow with them. This is what the first four semesters look like.</span>
   </p>
   </header>
 
@@ -351,29 +348,30 @@
           </div>
         </td>
       </tr>
+      <tr>
+        <td class="num">4.<small>semester</small></td>
+        <td class="study">
+          <h3><span lang="da">IoT, cloud og machine learning</span><span lang="en">IoT, cloud and machine learning</span></h3>
+          <p><span lang="da">Embedded C på mikrocontrollere, DevOps og CI/CD i skyen, machine learning på indsamlede data og moderne webapps i JavaScript og React. Semesterprojektet samler det i én IoT-løsning, bygget i store teams.</span><span lang="en">Embedded C on microcontrollers, DevOps and CI/CD in the cloud, machine learning on collected data, and modern web apps in JavaScript and React. The semester project ties it into one IoT solution, built in large teams.</span></p>
+          <p class="tech">C, CI/CD, scikit-learn, React, Node.js, TypeScript</p>
+        </td>
+        <td class="work">
+          <div>
+            <h3><b>7</b><span lang="da">DevOps og drift</span><span lang="en">DevOps and deployment</span></h3>
+            <p><span lang="da">Pipelines, tests og drift i skyen.</span><span lang="en">Pipelines, tests and cloud hosting.</span></p>
+          </div>
+          <div>
+            <h3><b>8</b><span lang="da">Data og machine learning</span><span lang="en">Data and machine learning</span></h3>
+            <p><span lang="da">Dataforberedelse og ML-modeller.</span><span lang="en">Data preparation and ML models.</span></p>
+          </div>
+          <div>
+            <h3><b>9</b><span lang="da">Embedded og web</span><span lang="en">Embedded and web</span></h3>
+            <p><span lang="da">C til sensorer, webapps i React.</span><span lang="en">C for sensors, web apps in React.</span></p>
+          </div>
+        </td>
+      </tr>
     </tbody>
   </table>
-
-  <div class="section steps-section">
-    <h2><span lang="da">Sådan kommer I <em>i gang</em></span><span lang="en">How to <em>get started</em></span></h2>
-    <div class="steps">
-      <div>
-        <div class="n">1</div>
-        <h3><span lang="da">Første snak</span><span lang="en">A first chat</span></h3>
-        <p><span lang="da">Tag kontakt til VIA om, hvordan I kan blive traineevirksomhed. Traineen behøver ikke starte hos jer på 1. semester.</span><span lang="en">Get in touch with VIA about becoming a trainee company. The trainee doesn't have to join you from the 1st semester.</span></p>
-      </div>
-      <div>
-        <div class="n">2</div>
-        <h3><span lang="da">Stillingsopslag</span><span lang="en">Job posting</span></h3>
-        <p><span lang="da">Sammen med VIA laver I et opslag til nye studerende eller egne medarbejdere, før fristen på optagelse.dk.</span><span lang="en">Together with VIA you post the role for new students or your own staff, before the optagelse.dk deadline.</span></p>
-      </div>
-      <div>
-        <div class="n">3</div>
-        <h3><span lang="da">Onboarding</span><span lang="en">Onboarding</span></h3>
-        <p><span lang="da">VIA koordinerer forløbet, giver jer en fast kontaktperson og kommer på besøg ved semesterstart.</span><span lang="en">VIA coordinates the process, gives you a fixed contact person and visits at the start of the semester.</span></p>
-      </div>
-    </div>
-  </div>
 
   <div class="closing">
   <div class="contact">
@@ -395,11 +393,22 @@
         <a href="mailto:kafh@via.dk">kafh@via.dk</a>
       </div>
     </div>
+    <p class="official"><span lang="da">Officiel information fra VIA:</span><span lang="en">Official information from VIA:</span> <a href="https://via.dk/ingenioertrainee-virksomhed">via.dk/ingenioertrainee-virksomhed</a></p>
   </div>
 
-  <div class="foot">
-    <span><span lang="da">Officiel information fra VIA:</span><span lang="en">Official information from VIA:</span> <a href="https://via.dk/ingenioertrainee-virksomhed">via.dk/ingenioertrainee-virksomhed</a></span>
-    <span><span lang="da">Spørgsmål til mig?</span><span lang="en">Questions for me?</span> <a href="mailto:mforbeskr@outlook.dk">mforbeskr@outlook.dk</a></span>
+  <div class="me">
+    <div>
+      <h2><span lang="da">Og så <em>mig</em></span><span lang="en">And then <em>me</em></span></h2>
+      <p>
+        <span lang="da">Jeg læser selv softwareingeniør som trainee på VIA og søger en traineeplads fra 4. semester. Lyder det som noget for jer, så skriv til mig, så finder vi ud af noget sammen.</span>
+        <span lang="en">I'm a Software Engineering trainee student at VIA myself, looking for a trainee spot from my 4th semester. If this sounds like your company, write to me and we'll work something out together.</span>
+      </p>
+    </div>
+    <div class="person">
+      <strong>Magnus Forbes Kjær-Rasmussen</strong>
+      <a href="mailto:mforbeskr@outlook.dk">mforbeskr@outlook.dk</a><br/>
+      <a href="https://mforbeskr.github.io">mforbeskr.github.io</a>
+    </div>
   </div>
   </div>
 </section>

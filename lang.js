@@ -179,8 +179,8 @@
     "contact.eyebrow": "Kontakt",
     "contact.title": "Lad os tage en snak.",
     "contact.text":
-      "Søger I hjælp 2 dage om ugen, eller har I brug for at få bygget en hjemmeside eller en lille app? " +
-      "Jeg hører meget gerne fra jer.",
+      "Søger din virksomhed hjælp 2 dage om ugen, eller har du brug for at få bygget en hjemmeside eller en lille app? " +
+      "Jeg hører meget gerne fra dig.",
     "contact.cv": "Hent mit CV",
     "contact.email": "Send mig en mail",
     "contact.linkedin": "Forbind på LinkedIn",
